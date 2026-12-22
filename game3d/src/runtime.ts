@@ -7,6 +7,7 @@ import { ScenarioView, type Frame } from "./ui/scene";
 import type { CityJson } from "./world/buildings";
 import type { DressingJson } from "./world/dressing";
 import type { GroundJson } from "./world/ground";
+import { getSeason, type Season } from "./world/season";
 import type { Stage } from "./world/stage";
 
 export class Runtime {
@@ -20,6 +21,10 @@ export class Runtime {
   running = false;
   onFrame: (() => void) | null = null;
   private prev: Frame | null = null;
+  private speed = 1;
+  private lastDrawnCurr: Frame | null = null;
+  private lastDrawnAlpha = -1;
+  private lastDrawnSeason: Season | null = null;
   private waiting: { t: number; done: () => void }[] = [];
 
   private constructor(
@@ -64,6 +69,7 @@ export class Runtime {
   }
 
   send(m: ToWorker): void {
+    if (m.type === "speed") this.speed = m.speed;
     this.worker.postMessage(m);
   }
 
@@ -127,7 +133,17 @@ export class Runtime {
   draw(): void {
     if (!this.curr) return;
     let alpha = 1;
-    if (this.prev && this.running) alpha = Math.min(1, (performance.now() - this.curr.at) / Math.max(1, this.curr.at - this.prev.at));
+    if (this.prev && this.running) {
+      const stepMs = Math.max(50, ((this.curr.time - this.prev.time) * 1000) / Math.max(0.1, this.speed));
+      alpha = Math.min(1, (performance.now() - this.curr.at) / stepMs);
+    }
+    const season = getSeason();
+    if (!this.running && alpha >= 1 && this.lastDrawnCurr === this.curr && this.lastDrawnAlpha >= 1 && this.lastDrawnSeason === season) {
+      return;
+    }
+    this.lastDrawnCurr = this.curr;
+    this.lastDrawnAlpha = alpha;
+    this.lastDrawnSeason = season;
     this.view.setVehicles(this.prev, this.curr, alpha);
     this.view.setPeople(this.prev, this.curr, alpha);
   }

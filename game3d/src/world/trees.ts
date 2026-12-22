@@ -234,17 +234,18 @@ export class Trees {
       let g = geoCache.get(key);
       if (!g) geoCache.set(key, (g = crown(s, name.length * 31 + 7, share)));
       const lMat = leafFor(s.leaf);
-      const make = (geo: THREE.BufferGeometry, mat: THREE.Material) => {
+      const make = (geo: THREE.BufferGeometry, mat: THREE.Material, castShadow = true) => {
         const inst = new THREE.InstancedMesh(geo.clone(), mat, own.length);
-        inst.castShadow = true;
+        inst.castShadow = castShadow;
         inst.receiveShadow = mat !== broadMat && mat !== fineMat && mat !== needleMat;
         const fade = new THREE.InstancedBufferAttribute(new Float32Array(own.length).fill(1), 1);
         inst.geometry.setAttribute("fade", fade);
         this.group.add(inst);
         return { inst, fade };
       };
-      const cards = make(g.cards, lMat);
-      const core = make(g.solid, coreMat!);
+      // Alpha-tested leaf cards skip the shadow pass (core + trunk cast crisp non-shimmering shadows at 6-10x lower cost)
+      const cards = make(g.cards, lMat, false);
+      const core = make(g.solid, coreMat!, true);
       if (!s.needles) {
         deciduousCores.add(core.inst);
         if (getSeason() === "winter") core.inst.visible = false;

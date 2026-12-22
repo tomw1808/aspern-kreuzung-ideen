@@ -37,6 +37,8 @@ export class Stage {
   readonly controls: OrbitControls;
   readonly quality: Quality;
   readonly calm: boolean; // the visitor asked for less motion
+  private readonly forcedQuality: boolean;
+  private readonly softwareGl: boolean;
   private sky = new Sky();
   private sun = new THREE.DirectionalLight(0xffe2b8, 5.4);
   private hemi = new THREE.HemisphereLight(0xbcd4f2, 0x94946e, 1.6);
@@ -46,11 +48,21 @@ export class Stage {
   private houses: THREE.Group | null = null;
   private flight: { t0: number; dur: number; from: [THREE.Vector3, THREE.Vector3]; to: [THREE.Vector3, THREE.Vector3]; arc: number; fov: number } | null = null;
   private fovTo = 42;
-  private labels: { el: HTMLElement; pos: THREE.Vector3; layer?: Layer; always: boolean; heatmapOnly: boolean }[] = [];
+  private labels: { el: HTMLElement; pos: THREE.Vector3; layer?: Layer; always: boolean; heatmapOnly: boolean; halfWidth: number; hidden: boolean; lx: number; ly: number }[] = [];
   showLabels = false;
   fps = 0;
   private frames = 0;
   private fpsT = performance.now();
+  private adaptTier = 0;
+  private lowFpsStreak = 0;
+  private veryLowFpsStreak = 0;
+  private viewW = 0;
+  private viewH = 0;
+  private readonly worldUp = new THREE.Vector3(0, 1, 0);
+  private tmpCenter = new THREE.Vector3();
+  private tmpRight = new THREE.Vector3();
+  private tmpUp = new THREE.Vector3();
+  private tmpLabel = new THREE.Vector3();
   readonly clayUniform = { value: 0 };
   heatmapAlpha = 0;
   onHeatmapAlpha: ((alpha: number) => void) | null = null;
@@ -66,17 +78,37 @@ export class Stage {
   ) {
     this.calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const forced = new URLSearchParams(location.search).get("qualitaet");
-    this.quality = forced === "einfach" ? "low" : forced === "hoch" ? "high" : matchMedia("(max-width: 820px), (pointer: coarse)").matches ? "low" : "high";
+    this.forcedQuality = forced === "einfach" || forced === "hoch";
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    let softwareGl = false;
+    if (!this.forcedQuality) {
+      try {
+        const gl = this.renderer.getContext();
+        const ext = gl.getExtension("WEBGL_debug_renderer_info");
+        const rendererName = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) ?? "") : String(gl.getParameter(gl.RENDERER) ?? "");
+        softwareGl = /swiftshader|llvmpipe|softpipe|mesa offscreen|basic render driver/i.test(rendererName);
+      } catch {
+        softwareGl = false;
+      }
+    }
+    this.softwareGl = softwareGl;
+    this.quality =
+      forced === "einfach"
+        ? "low"
+        : forced === "hoch"
+          ? "high"
+          : softwareGl || matchMedia("(max-width: 820px), (pointer: coarse)").matches
+            ? "low"
+            : "high";
     setMaterialQuality(this.quality);
     const high = this.quality === "high";
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, high ? 1.75 : 1.5));
+    this.renderer.setPixelRatio(softwareGl ? Math.min(devicePixelRatio, 1.0) : Math.min(devicePixelRatio, high ? 1.75 : 1.5));
     this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
-    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.enabled = !softwareGl;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    if (high) {
+    if (high && !softwareGl) {
       sunDirection(7.75 * 3600, this.sunDir, "summer");
       const env = buildSkyEnv(this.renderer, this.sunDir, "summer");
       this.envCache.set("summer", env);
@@ -87,8 +119,8 @@ export class Stage {
     this.renderer.domElement.setAttribute("aria-label", "3D-Ansicht der Kreuzung");
     this.scene.fog = new THREE.Fog(this.sky.haze, 130, 820);
     this.scene.add(this.sky.dome, this.hemi, this.sun, this.sun.target);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.setScalar(high ? 4096 : 2048);
+    this.sun.castShadow = !softwareGl;
+    this.sun.shadow.mapSize.setScalar(high ? 2048 : 1024);
     this.sun.shadow.radius = 2.2;
     this.sun.shadow.bias = -0.0004;
     this.sun.shadow.normalBias = 0.12;
@@ -127,7 +159,7 @@ export class Stage {
     this.hemi.groundColor.setHex(p.hemiGround);
     this.hemi.intensity = p.hemiIntensity;
     this.renderer.toneMappingExposure = p.exposure;
-    if (this.quality === "high") {
+    if (this.quality === "high" && !this.softwareGl) {
       let env = this.envCache.get(season);
       if (!env) {
         const refDir = sunDirection(7.75 * 3600, new THREE.Vector3(), season);
@@ -165,7 +197,7 @@ export class Stage {
     el.hidden = true;
     this.container.appendChild(el);
     const [gx, gz] = this.to(x, y);
-    this.labels.push({ el, pos: new THREE.Vector3(gx, h, gz), layer, always, heatmapOnly });
+    this.labels.push({ el, pos: new THREE.Vector3(gx, h, gz), layer, always, heatmapOnly, halfWidth: 0, hidden: true, lx: Number.NaN, ly: Number.NaN });
   }
 
   private pose(p: Pose): [THREE.Vector3, THREE.Vector3] {
@@ -193,6 +225,7 @@ export class Stage {
     this.fovTo = p.pos[2] > 5 ? 42 : this.camera.aspect < 1 ? 64 : 50;
     if (this.calm || seconds <= 0) {
       this.camera.fov = this.fovTo;
+      this.camera.updateProjectionMatrix();
       this.camera.position.copy(to[0]);
       this.controls.target.copy(to[1]);
       this.controls.update();
@@ -277,9 +310,16 @@ export class Stage {
     const w = this.container.clientWidth;
     const h = this.container.clientHeight;
     if (!w || !h) return;
+    this.viewW = w;
+    this.viewH = h;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    for (const l of this.labels) {
+      l.halfWidth = 0;
+      l.lx = Number.NaN;
+      l.ly = Number.NaN;
+    }
   }
 
   private light(clock: number): void {
@@ -293,8 +333,13 @@ export class Stage {
       const warm = THREE.MathUtils.clamp((this.sunDir.y - 0.2) / 0.5, 0, 1);
       this.sun.color.setRGB(1, 0.78 + 0.14 * warm, 0.52 + 0.28 * warm);
     }
+    if (!this.sun.castShadow) {
+      this.sun.target.position.set(this.controls.target.x, 0, this.controls.target.z);
+      this.sun.position.copy(this.sun.target.position).addScaledVector(this.sunDir, 330);
+      return;
+    }
     const dist = this.camera.position.distanceTo(this.controls.target);
-    const maxShadow = this.heatmapAlpha > 0.1 ? 420 : this.quality === "high" ? 190 : 120;
+    const maxShadow = this.heatmapAlpha > 0.1 ? 420 : this.quality === "high" ? 145 : 100;
     const half = THREE.MathUtils.clamp(dist * 0.95, 28, maxShadow);
     const cam = this.sun.shadow.camera;
     if (Math.abs(cam.right - half) > half * 0.06) {
@@ -305,11 +350,11 @@ export class Stage {
       cam.updateProjectionMatrix();
     }
     // centre a little in front of the viewer, snapped to whole shadow texels so edges do not crawl
-    const c = this.controls.target.clone().lerp(this.camera.position, 0.12);
+    const c = this.tmpCenter.copy(this.controls.target).lerp(this.camera.position, 0.12);
     c.y = 0;
     const px = (2 * cam.right) / this.sun.shadow.mapSize.x;
-    const right = new THREE.Vector3(0, 1, 0).cross(this.sunDir).normalize();
-    const up = this.sunDir.clone().cross(right);
+    const right = this.tmpRight.crossVectors(this.worldUp, this.sunDir).normalize();
+    const up = this.tmpUp.crossVectors(this.sunDir, right);
     const a = Math.round(c.dot(right) / px) * px;
     const b = Math.round(c.dot(up) / px) * px;
     c.copy(right).multiplyScalar(a).addScaledVector(up, b);
@@ -321,6 +366,7 @@ export class Stage {
   /** left and right layer with the divider at `split` (share of the width); one layer alone if `right` is null */
   render(left: Layer, right: Layer | null, split: number, clock: number): void {
     const now = performance.now();
+    let projDirty = false;
     if (this.flight) {
       const f = this.flight;
       const s = Math.min(1, (now - f.t0) / f.dur);
@@ -328,11 +374,19 @@ export class Stage {
       this.camera.position.lerpVectors(f.from[0], f.to[0], e);
       this.camera.position.y += Math.sin(Math.PI * e) * f.arc;
       this.controls.target.lerpVectors(f.from[1], f.to[1], e);
-      this.camera.fov = f.fov + (this.fovTo - f.fov) * e;
+      const nextFov = f.fov + (this.fovTo - f.fov) * e;
+      if (this.camera.fov !== nextFov) {
+        this.camera.fov = nextFov;
+        projDirty = true;
+      }
       if (s >= 1) this.flight = null;
     }
-    this.camera.near = this.camera.position.y < 8 ? 0.15 : 1;
-    this.camera.updateProjectionMatrix();
+    const wantNear = this.camera.position.y < 8 ? 0.15 : 1;
+    if (this.camera.near !== wantNear) {
+      this.camera.near = wantNear;
+      projDirty = true;
+    }
+    if (projDirty) this.camera.updateProjectionMatrix();
     this.controls.update();
     if (this.camera.position.y < 0.6) this.camera.position.y = 0.6;
     const alpha = heatmapAlpha(this.camera.position.y);
@@ -354,8 +408,8 @@ export class Stage {
     this.sky.dome.position.copy(this.camera.position);
     if (!this.calm) setWind(now / 1000);
     this.light(clock);
-    const w = this.container.clientWidth;
-    const h = this.container.clientHeight;
+    const w = this.viewW || this.container.clientWidth;
+    const h = this.viewH || this.container.clientHeight;
     const draw = (l: Layer, x0: number, x1: number) => {
       if (x1 - x0 < 1) return;
       // whatever was drawn before goes, also a state that is in neither layer any more
@@ -375,24 +429,64 @@ export class Stage {
       draw(left, 0, x);
       draw(right, x, w);
     }
-    for (const l of this.labels) {
-      const p = l.pos.clone().project(this.camera);
+    for (let i = 0; i < this.labels.length; i++) {
+      const l = this.labels[i];
+      const p = this.tmpLabel.copy(l.pos).project(this.camera);
       const px = ((p.x + 1) / 2) * w;
       const own = !l.layer || (l.layer === left && (!right || px < x)) || (l.layer === right && px >= x);
       const show = l.heatmapOnly
         ? this.heatmapAlpha > 0.35
         : this.showLabels || (l.always && this.camera.position.y > 8 && this.heatmapAlpha < 0.7);
-      l.el.hidden = !(show && own && p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1);
-      if (l.el.hidden) continue;
-      const half = l.el.offsetWidth / 2 + 8;
-      const lx = Math.max(half, Math.min(w - half, px)); // never cut off at the edge
-      l.el.style.transform = `translate(${lx}px, ${((1 - p.y) / 2) * h}px) translate(-50%, -100%)`;
+      const wantHidden = !(show && own && p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1);
+      if (wantHidden !== l.hidden) {
+        l.hidden = wantHidden;
+        l.el.hidden = wantHidden;
+      }
+      if (wantHidden) continue;
+      if (l.halfWidth === 0) l.halfWidth = l.el.offsetWidth / 2 + 8;
+      const lx = Math.round(Math.max(l.halfWidth, Math.min(w - l.halfWidth, px))); // never cut off at the edge
+      const ly = Math.round(((1 - p.y) / 2) * h);
+      if (lx !== l.lx || ly !== l.ly) {
+        l.lx = lx;
+        l.ly = ly;
+        l.el.style.transform = `translate(${lx}px, ${ly}px) translate(-50%, -100%)`;
+      }
     }
     this.frames++;
     if (now - this.fpsT > 1000) {
       this.fps = (this.frames * 1000) / (now - this.fpsT);
       this.frames = 0;
       this.fpsT = now;
+      if (!this.forcedQuality && !this.softwareGl) {
+        if (this.flying) {
+          this.lowFpsStreak = 0;
+          this.veryLowFpsStreak = 0;
+        } else if (this.adaptTier === 0) {
+          this.lowFpsStreak = this.fps < 24 ? this.lowFpsStreak + 1 : 0;
+          if (this.lowFpsStreak >= 3) {
+            this.adaptTier = 1;
+            this.lowFpsStreak = 0;
+            this.veryLowFpsStreak = 0;
+            this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.0));
+            this.renderer.setSize(w, h);
+            if (this.sun.shadow.mapSize.x > 1024) {
+              this.sun.shadow.mapSize.setScalar(1024);
+              this.sun.shadow.map?.dispose();
+              this.sun.shadow.map = null;
+            }
+          }
+        } else if (this.adaptTier === 1) {
+          this.veryLowFpsStreak = this.fps < 16 ? this.veryLowFpsStreak + 1 : 0;
+          if (this.veryLowFpsStreak >= 3) {
+            this.adaptTier = 2;
+            this.veryLowFpsStreak = 0;
+            this.renderer.shadowMap.enabled = false;
+            this.sun.castShadow = false;
+            this.sun.shadow.map?.dispose();
+            this.sun.shadow.map = null;
+          }
+        }
+      }
     }
   }
 }

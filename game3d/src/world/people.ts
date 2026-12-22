@@ -119,6 +119,7 @@ interface Look {
 
 export class PeopleLayer {
   private looks: Look[][];
+  private allLooks: Look[];
   private gaits = new Map<number, { x: number; z: number; ph: number; amp: number }>();
   private m = new THREE.Matrix4();
   private p = new THREE.Vector3();
@@ -131,17 +132,14 @@ export class PeopleLayer {
     const make = (g: THREE.BufferGeometry, colours: number[]): Look => {
       const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
       walking(mat, true);
-      const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-      walking(depth, false);
       const mesh = new THREE.InstancedMesh(g, mat, MAX);
-      mesh.customDepthMaterial = depth;
       const gait = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 2), 2);
       gait.setUsage(THREE.DynamicDrawUsage);
       g.setAttribute("gait", gait);
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.setColorAt(0, this.c.setHex(0xffffff));
       mesh.frustumCulled = false;
-      mesh.castShadow = true;
+      mesh.castShadow = false; // pedestrians already render crisp ContactShadows under their feet
       mesh.count = 0;
       parent.add(mesh);
       return { mesh, gait, n: 0, colours };
@@ -151,39 +149,55 @@ export class PeopleLayer {
       [make(person(1.24, 0.1, 0x2f6db0, 0x4b5f86, 0x6b4a30, "cap"), CLOTHES.kid), make(person(1.16, 0.104, 0xc2407a, 0x6a6f7a, 0xb08a52, "bun"), CLOTHES.kid), make(person(1.3, 0.097, 0x3d8f58, 0x3c4658, 0x3a2a20, "coat"), CLOTHES.kid)],
       [make(person(1.62, 0.08, 0x2c3038, 0x38435a, 0x4f3a2a, "plain"), CLOTHES.teen), make(person(1.55, 0.082, 0x6b4f3a, 0x50555c, 0x9a7a4c, "bun"), CLOTHES.teen)],
     ];
+    this.allLooks = this.looks.flat();
+  }
+
+  begin(): void {
+    for (let i = 0; i < this.allLooks.length; i++) this.allLooks[i].n = 0;
   }
 
   /** kind: 0 adult, 1 child, 2 teenager; y: height of the ground under the person */
-  draw(items: { id: number; x: number; z: number; y: number; a: number; kind: number }[]): void {
-    for (const l of this.looks.flat()) l.n = 0;
-    for (const it of items) {
-      let g = this.gaits.get(it.id);
-      if (!g) this.gaits.set(it.id, (g = { x: it.x, z: it.z, ph: (it.id % 7) * 0.9, amp: 0 }));
-      const d = Math.hypot(it.x - g.x, it.z - g.z);
-      g.x = it.x;
-      g.z = it.z;
-      const set = this.looks[it.kind] ?? this.looks[0];
-      const look = set[it.id % set.length];
-      const size = it.kind === 1 ? 1.24 : 1.7;
-      if (d < 3) g.ph += (d * Math.PI) / (size * 0.42);
-      g.amp += ((d > 0.002 ? 1 : 0) - g.amp) * 0.2;
-      if (look.n >= MAX) continue;
-      const i = look.n++;
-      const rnd = random(it.id * 7919 + 3);
-      const k = 0.94 + rnd() * 0.12;
-      this.p.set(it.x, it.y, it.z);
-      this.q.setFromAxisAngle(this.y, it.a);
-      this.m.compose(this.p, this.q, this.s.setScalar(k));
-      look.mesh.setMatrixAt(i, this.m);
-      look.mesh.setColorAt(i, this.c.setHex(look.colours[Math.floor(rnd() * look.colours.length)]));
-      look.gait.setXY(i, g.ph % 6.28318, g.amp);
-    }
-    for (const l of this.looks.flat()) {
+  add(id: number, x: number, z: number, y: number, a: number, kind: number): void {
+    let g = this.gaits.get(id);
+    if (!g) this.gaits.set(id, (g = { x, z, ph: (id % 7) * 0.9, amp: 0 }));
+    const d = Math.hypot(x - g.x, z - g.z);
+    g.x = x;
+    g.z = z;
+    const set = this.looks[kind] ?? this.looks[0];
+    const look = set[id % set.length];
+    const size = kind === 1 ? 1.24 : 1.7;
+    if (d < 3) g.ph += (d * Math.PI) / (size * 0.42);
+    g.amp += ((d > 0.002 ? 1 : 0) - g.amp) * 0.2;
+    if (look.n >= MAX) return;
+    const i = look.n++;
+    const rnd = random(id * 7919 + 3);
+    const k = 0.94 + rnd() * 0.12;
+    this.p.set(x, y, z);
+    this.q.setFromAxisAngle(this.y, a);
+    this.m.compose(this.p, this.q, this.s.setScalar(k));
+    look.mesh.setMatrixAt(i, this.m);
+    look.mesh.setColorAt(i, this.c.setHex(look.colours[Math.floor(rnd() * look.colours.length)]));
+    look.gait.setXY(i, g.ph % 6.28318, g.amp);
+  }
+
+  end(): void {
+    for (let i = 0; i < this.allLooks.length; i++) {
+      const l = this.allLooks[i];
       l.mesh.count = l.n;
       l.mesh.instanceMatrix.needsUpdate = true;
       if (l.mesh.instanceColor) l.mesh.instanceColor.needsUpdate = true;
       l.gait.needsUpdate = true;
     }
     if (this.gaits.size > 4000) this.gaits.clear();
+  }
+
+  /** kind: 0 adult, 1 child, 2 teenager; y: height of the ground under the person */
+  draw(items: { id: number; x: number; z: number; y: number; a: number; kind: number }[]): void {
+    this.begin();
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      this.add(it.id, it.x, it.z, it.y, it.a, it.kind);
+    }
+    this.end();
   }
 }

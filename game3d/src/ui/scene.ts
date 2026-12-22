@@ -52,6 +52,12 @@ export class ScenarioView implements Layer {
   private winterLamps!: WinterLampHandle;
   private setDressingWinter: ((v: number) => void) | null = null;
   private prevSpeed = new Map<number, number>();
+  private nextSpeed = new Map<number, number>();
+  private prevVehFrame: Frame | null = null;
+  private prevVehIdx = new Map<number, number>();
+  private prevSecIdx = new Map<number, number>();
+  private prevPedFrame: Frame | null = null;
+  private prevPedIdx = new Map<number, number>();
   private stopCoords: [number, number][] = [];
   private lineCache = new Map<number, number>();
   private signalHandle!: SignalRenderHandle;
@@ -217,15 +223,17 @@ export class ScenarioView implements Layer {
     this.layer.setLines(lines);
   }
 
+  private nearStop(x: number, y: number): boolean {
+    for (let i = 0; i < this.stopCoords.length; i++) {
+      const dx = x - this.stopCoords[i][0];
+      const dy = y - this.stopCoords[i][1];
+      if (dx * dx + dy * dy < 90.25) return true;
+    }
+    return false;
+  }
+
   /** draw vehicles interpolated between two frames (alpha 0 = prev, 1 = curr) */
   setVehicles(prev: Frame | null, curr: Frame, alpha: number): void {
-    const lerp = (x: number, y: number, a: number, px: number, py: number, pa: number): [number, number, number] => {
-      if (alpha >= 1 || Math.hypot(x - px, y - py) >= 30) return [x, y, a];
-      let da = a - pa;
-      while (da > Math.PI) da -= 2 * Math.PI;
-      while (da < -Math.PI) da += 2 * Math.PI;
-      return [px + (x - px) * alpha, py + (y - py) * alpha, pa + da * alpha];
-    };
     const L = this.layer;
     L.begin();
     this.shadows.beginVehicles();
@@ -233,10 +241,18 @@ export class ScenarioView implements Layer {
     const winter = this.stage.getSeason() === "winter";
     const dt = prev ? Math.max(0.05, curr.time - prev.time) : 0.5;
     const blinkOn = this.stage.calm || Math.floor(curr.time * 1.6) % 2 === 0;
-    const nextSpeed = new Map<number, number>();
-    const nearStop = (x: number, y: number) => this.stopCoords.some(([sx, sy]) => Math.hypot(x - sx, y - sy) < 9.5);
-    const prevIdx = new Map<number, number>();
-    if (prev) for (let i = 0; i < prev.n; i++) prevIdx.set(prev.buf[i * 6], i);
+    const nextSpeed = this.nextSpeed;
+    nextSpeed.clear();
+    if (prev !== this.prevVehFrame) {
+      this.prevVehFrame = prev;
+      this.prevVehIdx.clear();
+      this.prevSecIdx.clear();
+      if (prev) {
+        for (let i = 0; i < prev.n; i++) this.prevVehIdx.set(prev.buf[i * 6], i);
+        for (let i = 0; i < prev.nSec; i++) this.prevSecIdx.set(prev.sec[i * 6] * 8 + prev.sec[i * 6 + 2], i);
+      }
+    }
+    const prevIdx = this.prevVehIdx;
     const b = curr.buf;
     for (let i = 0; i < curr.n; i++) {
       const o = i * 6;
@@ -250,9 +266,23 @@ export class ScenarioView implements Layer {
       const pi = prevIdx.get(uid);
       if (prev && pi !== undefined) {
         const q = pi * 6;
-        const dist = Math.hypot(x - prev.buf[q + 2], y - prev.buf[q + 3]);
-        if (dist < 30) spd = dist / dt;
-        [x, y, a] = lerp(x, y, a, prev.buf[q + 2], prev.buf[q + 3], prev.buf[q + 4]);
+        const px = prev.buf[q + 2];
+        const py = prev.buf[q + 3];
+        const dx = x - px;
+        const dy = y - py;
+        const dist2 = dx * dx + dy * dy;
+        if (dist2 < 900) {
+          spd = Math.sqrt(dist2) / dt;
+          if (alpha < 1) {
+            const pa = prev.buf[q + 4];
+            let da = a - pa;
+            while (da > Math.PI) da -= 2 * Math.PI;
+            while (da < -Math.PI) da += 2 * Math.PI;
+            x = px + dx * alpha;
+            y = py + dy * alpha;
+            a = pa + da * alpha;
+          }
+        }
       }
       nextSpeed.set(uid, spd);
       const oldSpd = this.prevSpeed.get(uid) ?? spd;
@@ -284,7 +314,7 @@ export class ScenarioView implements Layer {
           if (!braking) this.lights.addTaillights(gx, gz, a, len * 0.5, 1.25, 0.85);
           this.lights.addCabinGlow(gx, gz, a, len, 2.5, 1.88);
         }
-        if (blinkOn && spd < 3.5 && nearStop(x, y)) this.lights.addBusLeftBlink(gx, gz, a, len * 0.5, 1.25);
+        if (blinkOn && spd < 3.5 && this.nearStop(x, y)) this.lights.addBusLeftBlink(gx, gz, a, len * 0.5, 1.25);
       } else if (cat === 5) {
         L.bicycle(gx, gz, a);
         if (winter) this.lights.addBikeLight(gx, gz, a);
@@ -292,8 +322,7 @@ export class ScenarioView implements Layer {
       this.shadows.addVehicle(gx, gz, a, cat === 5 ? 1.5 : len, cat === 5 ? 0.6 : wid);
     }
     // articulated sections, interpolated per (vehicle, section); bellows between consecutive sections
-    const prevSec = new Map<number, number>();
-    if (prev) for (let i = 0; i < prev.nSec; i++) prevSec.set(prev.sec[i * 6] * 8 + prev.sec[i * 6 + 2], i);
+    const prevSec = this.prevSecIdx;
     const s = curr.sec;
     let lastUid = -1;
     let rearX = 0;
@@ -309,9 +338,23 @@ export class ScenarioView implements Layer {
       const pi = prevSec.get(s[o] * 8 + s[o + 2]);
       if (prev && pi !== undefined) {
         const q = pi * 6;
-        const dist = Math.hypot(x - prev.sec[q + 3], y - prev.sec[q + 4]);
-        if (dist < 30) secSpd = dist / dt;
-        [x, y, a] = lerp(x, y, a, prev.sec[q + 3], prev.sec[q + 4], prev.sec[q + 5]);
+        const px = prev.sec[q + 3];
+        const py = prev.sec[q + 4];
+        const dx = x - px;
+        const dy = y - py;
+        const dist2 = dx * dx + dy * dy;
+        if (dist2 < 900) {
+          secSpd = Math.sqrt(dist2) / dt;
+          if (alpha < 1) {
+            const pa = prev.sec[q + 5];
+            let da = a - pa;
+            while (da > Math.PI) da -= 2 * Math.PI;
+            while (da < -Math.PI) da += 2 * Math.PI;
+            x = px + dx * alpha;
+            y = py + dy * alpha;
+            a = pa + da * alpha;
+          }
+        }
       }
       const tram = cat === 4;
       const secLen = CAT_SIZE[cat][0] / SECTIONS[cat];
@@ -329,7 +372,7 @@ export class ScenarioView implements Layer {
         if (rear && secSpd >= 0.65) this.lights.addTaillights(gx, gz, a, drawn * 0.5, 1.25, 0.85);
         this.lights.addCabinGlow(gx, gz, a, drawn, 2.5, tram ? 1.96 : 1.88);
       }
-      if (!tram && front && blinkOn && secSpd < 3.5 && nearStop(x, y)) this.lights.addBusLeftBlink(gx, gz, a, drawn * 0.5, 1.25);
+      if (!tram && front && blinkOn && secSpd < 3.5 && this.nearStop(x, y)) this.lights.addBusLeftBlink(gx, gz, a, drawn * 0.5, 1.25);
       this.shadows.addVehicle(gx, gz, a, drawn, 2.5);
       const fx = gx + Math.cos(a) * (drawn / 2);
       const fz = gz - Math.sin(a) * (drawn / 2);
@@ -344,7 +387,9 @@ export class ScenarioView implements Layer {
       rearZ = gz + Math.sin(a) * (drawn / 2);
       lastA = a;
     }
+    const oldPrev = this.prevSpeed;
     this.prevSpeed = nextSpeed;
+    this.nextSpeed = oldPrev;
     if (!this.heatmap.loaded && this.stage.heatmapAlpha > 0.02 && performance.now() - this.lastFallbackAt > 500) {
       this.lastFallbackAt = performance.now();
       const acc = new Map<string, { sum: number; n: number; spd: number }>();
@@ -393,34 +438,43 @@ export class ScenarioView implements Layer {
 
   /** draw pedestrians interpolated between two frames */
   setPeople(prev: Frame | null, curr: Frame, alpha: number): void {
-    const prevIdx = new Map<number, number>();
-    if (prev) for (let i = 0; i < prev.nPeds; i++) prevIdx.set(prev.peds[i * 5], i);
-    const items: { id: number; x: number; z: number; y: number; a: number; kind: number }[] = [];
+    if (prev !== this.prevPedFrame) {
+      this.prevPedFrame = prev;
+      this.prevPedIdx.clear();
+      if (prev) for (let i = 0; i < prev.nPeds; i++) this.prevPedIdx.set(prev.peds[i * 5], i);
+    }
+    const prevIdx = this.prevPedIdx;
+    this.people.begin();
+    this.shadows.beginPeople();
     const b = curr.peds;
     for (let i = 0; i < curr.nPeds; i++) {
       const o = i * 5;
+      const uid = b[o];
       let x = b[o + 2];
       let y = b[o + 3];
-      const pi = prevIdx.get(b[o]);
+      const pi = prevIdx.get(uid);
       if (prev && pi !== undefined && alpha < 1) {
         const px = prev.peds[pi * 5 + 2];
         const py = prev.peds[pi * 5 + 3];
-        if (Math.hypot(x - px, y - py) < 10) {
-          x = px + (x - px) * alpha;
-          y = py + (y - py) * alpha;
+        const dx = x - px;
+        const dy = y - py;
+        if (dx * dx + dy * dy < 100) {
+          x = px + dx * alpha;
+          y = py + dy * alpha;
         }
       }
       // the engine puts people who wait in a group almost on one spot: each is drawn up to 0.4 m beside it
-      const q = b[o] * 2.39996;
-      const off = 0.15 + 0.27 * ((b[o] * 0.618034) % 1);
+      const q = uid * 2.39996;
+      const off = 0.15 + 0.27 * ((uid * 0.618034) % 1);
       const gx = x - this.ox + Math.cos(q) * off;
       const gz = -(y - this.oy) + Math.sin(q) * off;
       if (gx * gx + gz * gz > 420 * 420) continue;
-      items.push({ id: b[o], x: gx, z: gz, y: this.footing(gx, gz), a: b[o + 4], kind: b[o + 1] });
+      const pyGround = this.footing(gx, gz);
+      const kind = b[o + 1];
+      this.people.add(uid, gx, gz, pyGround, b[o + 4], kind);
+      this.shadows.addPerson(gx, pyGround, gz, kind === 1 ? 0.34 : 0.42);
     }
-    this.people.draw(items);
-    this.shadows.beginPeople();
-    for (const it of items) this.shadows.addPerson(it.x, it.y, it.z, it.kind === 1 ? 0.34 : 0.42);
+    this.people.end();
     this.shadows.endPeople();
   }
 
