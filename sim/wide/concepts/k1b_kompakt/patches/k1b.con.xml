@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- written by make.py; do not edit -->
+<connections>
+    <crossing node="siegesplatz_junction" edges="k1b_sw_sb_top k1b_sw_nb_top" discard="true"/>
+    <crossing node="siegesplatz_junction" edges="-449054471#0 449054471#0" discard="true"/>
+    <crossing node="siegesplatz_junction" edges="-449054471#0 449054471#0" width="4.00" shape="994.92,596.22 996.04,605.69 995.69,614.35"/>
+    <crossing node="siegesplatz_junction" edges="-36504292#0 36504292#0" discard="true"/>
+    <crossing node="siegesplatz_junction" edges="-36504292#0 36504292#0" width="4.00" shape="984.02,623.18 978.07,621.00 971.49,619.63"/>
+    <delete from="36504292#0" to="535349100"/>
+    <delete from="36504292#0" to="56759735#1"/>
+    <delete from="449054471#0" to="56759735#1"/>
+    <delete from="449054471#0" to="535349100"/>
+    <delete from="k1b_sw_nb_top" to="56759735#1"/>
+    <delete from="k1b_sw_nb_top" to="535349100"/>
+    <delete from="k1b_sw_nb_top" to="k1b_sw_sb_top"/>
+    <delete from="-56759735#1" to="-36504292#0"/>
+    <delete from="-56759735#1" to="k1b_sw_sb_top"/>
+    <delete from="-56759735#1" to="-449054471#0"/>
+    <delete from="-56759735#1" to="56759735#1"/>
+    <delete from="36504292#0" to="-449054471#0"/>
+    <delete from="449054471#0" to="-36504292#0"/>
+    <connection from="36504292#0" to="k1b_sw_sb_top" fromLane="0" toLane="1"/>
+    <connection from="36504292#0" to="k1b_sw_sb_top" fromLane="0" toLane="2"/>
+    <connection from="36504292#0" to="-449054471#0" fromLane="1" toLane="1"/>
+    <connection from="449054471#0" to="-36504292#0" fromLane="0" toLane="0"/>
+    <connection from="449054471#0" to="k1b_sw_sb_top" fromLane="1" toLane="1"/>
+    <connection from="449054471#0" to="k1b_sw_sb_top" fromLane="2" toLane="2"/>
+    <connection from="k1b_sw_nb_top" to="-449054471#0" fromLane="1" toLane="0"/>
+    <connection from="k1b_sw_nb_top" to="-36504292#0" fromLane="2" toLane="0"/>
+    <delete from="773655062" to="30154525#0" fromLane="1" toLane="1"/>
+    <connection from="k1b_sw_sb_top" to="85704885" fromLane="1" toLane="1"/>
+    <connection from="k1b_sw_sb_top" to="85704885" fromLane="2" toLane="2"/>
+    <connection from="-85704885" to="k1b_sw_nb_top" fromLane="1" toLane="1"/>
+    <connection from="-85704885" to="k1b_sw_nb_top" fromLane="2" toLane="2"/>
+    <crossing node="k1b_x_sw_sb" edges="85704885" width="6.00"/>
+    <crossing node="k1b_x_sw_nb" edges="-85704885" width="6.00" shape="976.10,586.50 983.30,583.00"/>
+</connections>

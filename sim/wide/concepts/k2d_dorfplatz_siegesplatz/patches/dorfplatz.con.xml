@@ -1,0 +1,88 @@
+<connections>
+    <!-- Dorfplatz Aspern + Grüner Siegesplatz:
+         1-lane-per-direction village boulevard along Siegesplatz east of 4460253889, flaring only on the final
+         51 m westbound (449054471#0) into the 2-lane stop-line pocket (E_N + E_S). Main junction connections
+         and raised 25 km/h plateau are identical to k2d_dorfplatz. -->
+
+    <!-- Siegesplatz eastern tie-in (2-lane Groß-Enzersdorfer Straße merges cleanly into 1-lane Siegesplatz). -->
+    <delete from="1297599720" to="23406179#0"/>
+    <connection from="1297599720" to="23406179#0" fromLane="0" toLane="0"/>
+    <connection from="1297599720" to="23406179#0" fromLane="1" toLane="0"/>
+
+    <!-- Single-lane westbound boulevard continuity & side-street tie-ins. -->
+    <delete from="23406179#0" to="23406179#1"/>
+    <connection from="23406179#0" to="23406179#1" fromLane="0" toLane="0"/>
+    <delete from="23406179#1" to="35081420"/>
+    <connection from="23406179#1" to="35081420" fromLane="0" toLane="0"/>
+    <delete from="30154524" to="35081420"/>
+    <connection from="30154524" to="35081420" fromLane="0" toLane="0"/>
+    <delete from="35081420" to="689479944"/>
+    <connection from="35081420" to="689479944" fromLane="0" toLane="0"/>
+    <delete from="29281827#0" to="689479944"/>
+    <connection from="29281827#0" to="689479944" fromLane="0" toLane="0"/>
+    <delete from="689479944" to="961013925"/>
+    <connection from="689479944" to="961013925" fromLane="0" toLane="1"/>
+    <delete from="689479944" to="30172217"/>
+    <connection from="689479944" to="30172217" fromLane="0" toLane="1"/>
+    <delete from="29281834#1" to="961013925"/>
+    <connection from="29281834#1" to="961013925" fromLane="0" toLane="1"/>
+    <delete from="961013925" to="34747745#0"/>
+    <connection from="961013925" to="34747745#0" fromLane="1" toLane="0"/>
+    <delete from="34747745#0" to="34747745#3"/>
+    <connection from="34747745#0" to="34747745#3" fromLane="0" toLane="0"/>
+    <delete from="34747745#3" to="449056620"/>
+    <connection from="34747745#3" to="449056620" fromLane="0" toLane="0"/>
+    <delete from="449056620" to="961013926"/>
+    <connection from="449056620" to="961013926" fromLane="0" toLane="0"/>
+    <delete from="961013926" to="449054470"/>
+    <connection from="961013926" to="449054470" fromLane="0" toLane="0"/>
+
+    <!-- Short 51 m westbound turn pocket opens at 4460253889 (lane 0 -> E_N right & E_S left/bus). -->
+    <delete from="449054470" to="449054471#0"/>
+    <connection from="449054470" to="449054471#0" fromLane="0" toLane="0"/>
+    <connection from="449054470" to="449054471#0" fromLane="0" toLane="1"/>
+
+    <!-- Eastbound single-lane continuity past -961013925 (lane 1 serves straight to -689479944 and right to 30172217). -->
+    <delete from="-34747745#0" to="-961013925"/>
+    <connection from="-34747745#0" to="-961013925" fromLane="0" toLane="1"/>
+    <delete from="-961013925" to="-689479944"/>
+    <delete from="-961013925" to="30172217"/>
+    <connection from="-961013925" to="30172217" fromLane="1" toLane="1"/>
+    <connection from="-961013925" to="-689479944" fromLane="1" toLane="0"/>
+
+    <!-- Remove cycle-track vehicle crossings as in base patch. -->
+    <delete from="36504292#0" to="535349100"/>
+    <delete from="36504292#0" to="56759735#1"/>
+    <delete from="449054471#0" to="56759735#1"/>
+    <delete from="449054471#0" to="535349100"/>
+    <delete from="-85704885" to="56759735#1"/>
+    <delete from="-85704885" to="535349100"/>
+    <delete from="-85704885" to="85704885"/>
+    <delete from="-56759735#1" to="-36504292#0"/>
+    <delete from="-56759735#1" to="85704885"/>
+    <delete from="-56759735#1" to="-449054471#0"/>
+    <delete from="-56759735#1" to="56759735#1"/>
+    <delete from="535349104#0" to="-36504292#0"/>
+    <delete from="535349104#0" to="-449054471#0"/>
+    <delete from="535349104#0" to="85704885"/>
+    <delete from="36504292#0" to="85704885"/>
+    <delete from="36504292#0" to="-449054471#0"/>
+    <delete from="449054471#0" to="-36504292#0"/>
+    <delete from="449054471#0" to="85704885"/>
+    <delete from="-85704885" to="-449054471#0"/>
+    <delete from="-85704885" to="-36504292#0"/>
+
+    <!-- One lane per movement, raised village-square plateau: 25 km/h (6.94 m/s) through the junction. -->
+    <connection from="36504292#0" to="85704885" fromLane="0" toLane="1" speed="6.94"/>
+    <connection from="36504292#0" to="-449054471#0" fromLane="1" toLane="0" speed="6.94"/>
+    <connection from="449054471#0" to="-36504292#0" fromLane="0" toLane="0" speed="6.94"/>
+    <connection from="449054471#0" to="85704885" fromLane="1" toLane="1" speed="6.94"/>
+    <connection from="-85704885" to="-449054471#0" fromLane="1" toLane="0" speed="6.94"/>
+    <connection from="-85704885" to="-36504292#0" fromLane="2" toLane="0" speed="6.94"/>
+
+    <!-- SW arm southbound: single lane splits at 773655062 (site fact kerb_lane_right_only preserved). -->
+    <delete from="85704885" to="773655062"/>
+    <connection from="85704885" to="773655062" fromLane="1" toLane="1"/>
+    <connection from="85704885" to="773655062" fromLane="1" toLane="2"/>
+    <delete from="773655062" to="30154525#0" fromLane="1" toLane="1"/>
+</connections>

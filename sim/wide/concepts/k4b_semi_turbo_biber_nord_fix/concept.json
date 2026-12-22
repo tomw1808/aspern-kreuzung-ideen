@@ -1,0 +1,49 @@
+{
+ "extends": "k4b_semi_turbo_biber_nord",
+ "title": "Probe: Semi-Turbo 35 m + Biberhaufenweg-Ampel Nord (Festzeit 60 s)",
+ "description": "Fixed-synced comparison (no button) to k4b_semi_turbo_biber_nord: fixed 60 s cycle (31 s car green, 3 s amber, 2 s all-red, 12 s ped green, 12 s clearance).",
+ "behaviour": {
+  "crossings_on_call": []
+ },
+ "signals": {
+  "biber_north": {
+   "programs": {
+    "0": [
+     {
+      "dur": 31,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 12
+     }
+    ]
+   },
+   "is_light": true,
+   "groups": {
+    "V": [
+     "85704885>773655062"
+    ],
+    "P": [
+     ":3562969299_c0"
+    ]
+   }
+  }
+ }
+}

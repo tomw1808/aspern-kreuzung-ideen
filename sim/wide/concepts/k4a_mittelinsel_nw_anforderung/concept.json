@@ -1,0 +1,20 @@
+{
+ "extends": "k4a_ampel_mittelinsel",
+ "title": "K4a mit Ampel und breiter Mittelinsel am Biberhaufenweg, Ampel Nordwest nur auf Anforderung (angenähert)",
+ "description": "k4a_ampel_mittelinsel plus the remedy of k4a_nw_anforderung: the two half crossings on the north-west arm give people green only in cycles in which somebody is waiting.",
+ "behaviour": {
+  "crossings_on_call": [
+   {
+    "tls": [
+     "k4_x_nw_in",
+     "k4_x_nw_out"
+    ],
+    "cars": "V"
+   }
+  ]
+ },
+ "_assumptions": [
+  "Everything of k4a_ampel_mittelinsel.",
+  "ASSUMED: people on the north-west arm press a button (or are detected). Their green comes at the same second of the 60 s cycle as before, so nobody waits longer than with the fixed plan; in cycles without anybody waiting cars keep their green."
+ ]
+}

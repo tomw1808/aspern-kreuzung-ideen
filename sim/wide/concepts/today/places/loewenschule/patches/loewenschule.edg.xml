@@ -1,0 +1,22 @@
+<edges>
+    <!-- Löwenschule junction: Langobardenstraße westbound leaves the junction without a sidewalk in the
+         OSM import, so the corner walking area where children wait for the Asperner Friedhofweg crossing
+         lay on the start of the car lane, and right-turners from Oberdorfstraße and straight-on traffic
+         yielded to children standing on it for minutes. A kerbside sidewalk moves the waiting area off
+         the carriageway. -->
+    <edge id="89038709#0" sidewalkWidth="2.0"/>
+    <!-- The other arms had no pavement either: people walked on the car lanes, and netconvert drops a crossing over a lane
+         that people may walk on. With pavements the crossings of loewenschule-crossings.con.xml can exist. -->
+    <edge id="89038706#4" sidewalkWidth="2.0"/>
+    <edge id="-89038706#4" sidewalkWidth="2.0"/>
+    <edge id="29281228#3" sidewalkWidth="2.0"/>
+    <edge id="89038708#5" sidewalkWidth="2.0"/>
+    <edge id="172838924#2" sidewalkWidth="2.0"/>
+    <!-- Asperner Friedhofweg has no pavement on its east side (note 60): nobody walks there, also not on the car lane. -->
+    <edge id="-29281228#3" disallow="pedestrian"/>
+    <!-- Two leftovers (0.2 m each) of the mapped path at the south-east corner, inside the junction: crossing 8 replaces them.
+         Without the pavement above they cut the corner in two, and people from crossing 8 to crossing 3 stepped back into
+         the car lane between them. -->
+    <delete id="1455744405#1"/>
+    <delete id="1455744406#0"/>
+</edges>

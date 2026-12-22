@@ -1,0 +1,32 @@
+<edges>
+    <!-- Dorfplatz Aspern (ASSUMED village-square redesign, inspired by K2 Grüner Heldenplatz):
+         - Siegesplatz eastbound 2 -> 1 lane (3.25 m) along the school (frees space for Schulvorplatz, trees, cycle path)
+         - Siegesplatz westbound 3 -> 2 narrow lanes (3.0 m: right-turn E_N + left-turn/bus E_S)
+         - SW arm southbound 2 -> 1 car/bus lane (3.25 m, kerbside stop 5702) + 2.5 m sidewalk
+         - SW arm northbound: 2 narrow 3.0 m turn-pocket lanes (S_E, S_N) + 2.5 m sidewalk, pulled compactly together
+         - NW approach (36504292#0 / -36504292#0): narrow 3.0 m lanes bent in a smooth village-gateway S-curve
+           (apex NE at 982.5,636, stop-line tangent ~-101 deg SSW) so the straight line no longer points at the school wall. -->
+    <edge id="449054470" numLanes="2" width="3.0"/>
+    <edge id="449054471#0" numLanes="2" width="3.0"/>
+    <edge id="-449054471#0" numLanes="1" width="3.25"/>
+    <edge id="-449054470" numLanes="1" width="3.25"/>
+    <edge id="-961013926" numLanes="1" width="3.25"/>
+    <edge id="-449056620" numLanes="1" width="3.25"/>
+    <edge id="-34747745#3" numLanes="1" width="3.25"/>
+    <edge id="-34747745#0" numLanes="1" width="3.25"/>
+    <edge id="85704885" numLanes="2">
+        <lane index="0" width="2.50"/>
+        <lane index="1" width="3.25"/>
+    </edge>
+    <edge id="-85704885">
+        <lane index="0" width="2.50"/>
+        <lane index="1" width="3.00"/>
+        <lane index="2" width="3.00"/>
+    </edge>
+    <edge id="36504292#0" width="3.0" shape="931.7,696.4 950.0,681.0 968.0,665.0 980.0,650.0 982.5,638.0 978.5,622.0 976.5,614.0"/>
+    <edge id="-36504292#0" width="3.0" shape="976.5,614.0 978.5,622.0 982.5,638.0 980.0,650.0 968.0,665.0 950.0,681.0 931.7,696.4"/>
+    <!-- NE footway alongside the bent NW approach, curving cleanly outside the NE kerb to its OSM corner. -->
+    <edge id="1188094597#17" shape="938.5,703.9 956.0,687.0 974.0,670.0 986.0,653.0 988.0,641.0 985.5,631.0 988.41,624.80"/>
+    <!-- SE cycle path ends neatly at the narrowed SW arm's east kerb. -->
+    <edge id="535349104#0" from="5189369408" to="se_cycle_path_end" shape="956.31,504.16 970.80,564.70 980.00,591.00"/>
+</edges>

@@ -1,0 +1,260 @@
+{
+ "_note": "One entry per button on the page. Main row follows progressive order from baseline to largest intervention: Heute, Neue Ampelschaltung, Kleiner Kreisverkehr, Turbokreisverkehr, Dorfplatz Aspern. addons (optional): ids of measures combined with a main idea; such a combination is an entry of its own with its own id and data, simulated as a whole, never added up, and gets no button in the main row. base (with addons): id of its main idea; it appears in the second row under it. choice: words on its button there (the main idea has one too when it has add-ons). zebra: what the page says in words about the crossing on Biberhaufenweg. limit: what the simulation cannot show or has not proven; stands with the price. state: how far an idea is, if it is more than that (stands beside 💡 Idee). status: simulated (needs data, the folder with network, demand, ground and figures) or idea (description only). cameras: narrow (where to look) and narrowPos (where to stand) are for phones held upright. dressing: file in game3d/dressing, copied by tools/city.py.",
+ "origin": [983.4, 606.2],
+ "from": "07:40",
+ "to": "08:00",
+ "contact": "",
+ "contactName": "",
+ "issuesUrl": "https://github.com/tomw1808/aspern-kreuzung-ideen/issues",
+ "scenarios": [
+  {
+   "id": "today_school_rush",
+   "label": "Heute",
+   "status": "simulated",
+   "data": "today_school_rush",
+   "sentence": "Zum Schulbeginn treffen hier viele Kinder auf viel Verkehr. Wählen Sie eine Idee und vergleichen Sie.",
+   "zebra": "Hier gibt es bewusst keine Zahl. Vor Ort queren große Kindergruppen, und Autos stehen im Stau sogar auf dem Schutzweg. In der Simulation sind es weniger Kinder, und dieser Stau fehlt. Die wirkliche Lage ist wahrscheinlich schwieriger als in der Simulation.",
+   "cameras": {
+    "open": {"pos": [1094, 520, 66], "at": [970, 606, 4], "narrow": [979, 603, 0]},
+    "overview": {"pos": [1046, 552, 42], "at": [970, 602, 3], "narrow": [979, 603, 0]},
+    "child": {"pos": [963.3, 608.6, 1.3], "at": [984, 596, 1.2], "narrowPos": [963.5, 609.5, 1.3], "narrow": [968.9, 604.4, 0]},
+    "zebra": {"pos": [977, 450, 22], "at": [949, 473, 0]},
+    "approach": {"pos": [943.6, 669.4, 1.3], "at": [985, 598, 1.6]},
+    "conflict": {"pos": [958, 590, 9], "at": [974, 603, 0], "narrowPos": [984, 622, 14], "narrow": [970, 600, 0]},
+    "wide": {"pos": [972, 626, 16], "at": [971, 601, 0]}
+   }
+  },
+  {
+   "id": "today_eigenes_gruen_school_rush",
+   "label": "Neue Ampelschaltung",
+   "status": "simulated",
+   "data": "today_eigenes_gruen_school_rush",
+   "choice": "Eigene Kinder-Grünphase",
+   "addonGroupLabel": "Schaltung",
+   "baseCompareLabel": "der eigenen Kinder-Grünphase und der Polizei am Schutzweg",
+   "sentence": "Vor der Schule haben die Kinder eine eigene Grünphase, während die abbiegenden Autos aus dem Nordwesten Rot haben. Umgestellt wird nur die Ampel.",
+   "zebra": "Am Biberhaufenweg bleibt alles wie heute. Vor Ort queren große Kindergruppen, und Autos stehen im Stau sogar auf dem Schutzweg. In der Simulation sind es weniger Kinder, und dieser Stau fehlt.",
+   "limit": "Die Kreuzung bleibt baulich unverändert: Die Zufahrt aus dem Nordwesten zielt weiter gerade auf die Schule, und der Schutzweg bleibt so breit wie heute. Die Simulation kann keine Unfälle vorhersagen.",
+   "cameras": {
+    "child": {"pos": [963.3, 608.6, 1.3], "at": [984, 596, 1.2], "narrowPos": [961.2, 611.2, 1.3], "narrow": [968.6, 603.2, 0]}
+   }
+  },
+  {
+   "id": "k4a_kreisverkehr_school_rush",
+   "label": "Kleiner Kreisverkehr",
+   "status": "simulated",
+   "data": "k4a_kreisverkehr_school_rush",
+   "dressing": true,
+   "choice": "Mit Polizei",
+   "zebra": "Hier bleibt alles wie heute, deshalb gibt es bewusst keine Zahl. Vor Ort queren große Kindergruppen, und Autos stehen im Stau sogar auf dem Schutzweg. In der Simulation sind es weniger Kinder, und dieser Stau fehlt. Die wirkliche Lage ist wahrscheinlich schwieriger als in der Simulation.",
+   "sentence": "Ein kompakter Kreisverkehr mit grüner Mitte und einer Abkürzung vom Siegesplatz nach Nordwesten. Die Schutzwege liegen abseits des Kreises, mit Ampel und Mittelinsel.",
+   "cameras": {
+    "child": {"pos": [1011.8, 615.3, 1.25], "at": [1017, 600, 1.3], "narrowPos": [1018.6, 618.2, 1.3], "narrow": [1014.4, 610.8, 0]},
+    "zip": {"pos": [864, 758, 14], "at": [900, 723, 0], "narrow": [899, 724, 0]}
+   }
+  },
+  {
+   "id": "k4b_semi_turbo_school_rush",
+   "label": "Turbokreisverkehr",
+   "status": "simulated",
+   "data": "k4b_semi_turbo_school_rush",
+   "dressing": true,
+   "choice": "Mit Polizei",
+   "baseCompareLabel": "dem Turbokreisverkehr und der Polizei am Schutzweg",
+   "sentence": "Ein kompakter 35-m-Kreisverkehr mit versetzter Mittelinsel in Schneckenform und Vorsortierung am Siegesplatz: rechts direkt in den Bypass Richtung Aspernstraße, links über eine bauliche Trennung in den Kreis Richtung Biberhaufenweg. Die Schutzwege liegen abseits des Kreises, mit eigener Ampel und Mittelinsel.",
+   "zebra": "Am Biberhaufenweg bleibt alles wie heute. Vor Ort queren große Kindergruppen, und Autos stehen im Stau sogar auf dem Schutzweg. In der Simulation sind es weniger Kinder, und dieser Stau fehlt.",
+   "limit": "Der kompakte 35-m-Kreis lässt Kirchhofmauer und bestehende Bäume unberührt. Schleppkurven für 18 m lange Gelenkbusse sind nicht geprüft; die Simulation kann weder Spurtreue noch Unfälle vorhersagen.",
+   "cameras": {
+    "overview": {"pos": [1062, 558, 42], "at": [996, 602, 2], "narrow": [990, 603, 0]},
+    "child": {"pos": [1011.8, 615.3, 1.25], "at": [1017, 600, 1.3], "narrowPos": [1018.6, 618.2, 1.3], "narrow": [1014.4, 610.8, 0]},
+    "zip": {"pos": [864, 758, 14], "at": [900, 723, 0], "narrow": [899, 724, 0]}
+   }
+  },
+  {
+   "id": "k2d_dorfplatz_school_rush",
+   "label": "Dorfplatz Aspern",
+   "status": "simulated",
+   "data": "k2d_dorfplatz_school_rush",
+   "dressing": true,
+   "choice": "Nur Kreuzung",
+   "addonGroupLabel": "Ausbau",
+   "focusView": "overview",
+   "baseCompareLabel": "dem Dorfplatz Aspern (nur Kreuzung, mit Polizei am Schutzweg)",
+   "sentence": "Schmale Fahrbahnen, angehobenes Plateau, breiter Schulvorplatz mit Bäumen. Die Zufahrt aus Nordwest biegt vor der Schule ab.",
+   "zebra": "Am Biberhaufenweg bleibt alles wie heute. Vor Ort queren große Kindergruppen, und Autos stehen im Stau sogar auf dem Schutzweg. In der Simulation sind es weniger Kinder, und dieser Stau fehlt.",
+   "limit": "Die Simulation kann kein Dorfgefühl messen, keine Unfälle vorhersagen und nicht beweisen, ob Autos auf der engeren Straße von selbst langsamer fahren.",
+   "cameras": {
+    "overview": {"pos": [1046, 552, 42], "at": [975, 604, 3], "narrow": [979, 603, 0]},
+    "child": {"pos": [969.2, 604.6, 1.3], "at": [983.5, 597.8, 1.3], "narrowPos": [969.2, 604.8, 1.3], "narrow": [975.0, 600.4, 0]}
+   }
+  },
+  {
+   "id": "today_eigenes_gruen_ampel_school_rush",
+   "label": "Neue Ampelschaltung, Biberhaufenweg Süd",
+   "status": "simulated",
+   "data": "today_eigenes_gruen_ampel_school_rush",
+   "addons": [
+    "ampel"
+   ],
+   "base": "today_eigenes_gruen_school_rush",
+   "choice": "+ Ampel Biberhaufenweg Süd",
+   "sentence": "Vor der Schule haben die Kinder eine eigene Grünphase. Am südlichen Schutzweg am Biberhaufenweg ersetzt eine Ampel die Polizei.",
+   "zebra": "Die Autos haben Rot, während die Kinder queren. Die Grünphasen sind Annahmen.",
+   "limit": "Die Zufahrt aus dem Nordwesten bleibt gerade auf die Schule gerichtet, und der Schutzweg vor der Schule bleibt so breit wie heute. Die Simulation kann keine Unfälle vorhersagen."
+  },
+  {
+   "id": "today_eigenes_gruen_biber_nord_mit_c3_school_rush",
+   "label": "Neue Ampelschaltung, Biberhaufenweg Nord",
+   "status": "simulated",
+   "data": "today_eigenes_gruen_biber_nord_mit_c3_school_rush",
+   "addons": [
+    "biber-nord"
+   ],
+   "base": "today_eigenes_gruen_school_rush",
+   "choice": "+ Ampel Biberhaufenweg Nord",
+   "focusView": "zebra",
+   "sentence": "Vor der Schule bleibt der Schutzweg mit eigener Grünphase. Weiter südlich ersetzt eine neue Anforderungsampel direkt bei der versetzten Bushaltestelle die Polizei am Biberhaufenweg.",
+   "zebra": "Der alte Schutzweg mit Polizei fällt weg; rund 35 Meter weiter nördlich schaltet eine neue Druckknopfampel (höchstens 45 Sekunden Wartezeit) bei der versetzten Haltestelle. Ein Vorsignal hält nordwärts fahrende Autos vor der Langobardenstraße zurück.",
+   "limit": "Kinder aus den südlichen Häusern haben einen längeren Weg, und mehr Kinder queren die Langobardenstraße ohne Ampel. Die Zufahrt aus dem Nordwesten bleibt unverändert; die Simulation kann keine Unfälle vorhersagen.",
+   "cameras": {
+    "zebra": {"pos": [974, 466, 26], "at": [950, 514, 0]}
+   }
+  },
+  {
+   "id": "k4a_ohne_polizeizebra_school_rush",
+   "label": "Kreisverkehr, Schutzweg entfällt",
+   "status": "simulated",
+   "data": "k4a_ohne_polizeizebra_school_rush",
+   "dressing": true,
+   "addons": [
+    "schutzweg-entfaellt"
+   ],
+   "base": "k4a_kreisverkehr_school_rush",
+   "choice": "Ohne Schutzweg",
+   "sentence": "Der Schutzweg mit Polizei fällt weg. Die Kinder queren an der Hauptkreuzung oder über die Langobardenstraße.",
+   "zebra": "Diesen Schutzweg gibt es hier nicht mehr. Die Kinder aus den Häusern daneben nehmen einen anderen Weg.",
+   "limit": "Ob Kinder die Straße hier trotzdem queren, kann die Simulation nicht zeigen. In ihr benützen alle nur Schutzwege."
+  },
+  {
+   "id": "k4a_ampel_mittelinsel_school_rush",
+   "label": "Kreisverkehr, Ampel mit Insel",
+   "status": "simulated",
+   "data": "k4a_ampel_mittelinsel_school_rush",
+   "dressing": true,
+   "addons": [
+    "ampel-mittelinsel"
+   ],
+   "base": "k4a_kreisverkehr_school_rush",
+   "choice": "Ampel mit breiter Mittelinsel",
+   "sentence": "Eine Ampel ersetzt die Polizei. Die Kinder queren in zwei Schritten, mit einer breiten Mittelinsel dazwischen.",
+   "zebra": "Die Autos haben Rot, während die Kinder queren. Auf dem Weg zur Schule folgen die beiden Grünphasen aufeinander. In der Gegenrichtung wartet man bis zu 45 Sekunden auf der Insel. Grünphasen und Breiten sind Annahmen.",
+   "limit": "Nicht nachgewiesen ist, ob 12 Meter lange Busse neben der Insel rechts abbiegen können."
+  },
+  {
+   "id": "k4a_kreisverkehr_biber_nord_school_rush",
+   "label": "Kreisverkehr, Biberhaufenweg Nord",
+   "status": "simulated",
+   "data": "k4a_kreisverkehr_biber_nord_school_rush",
+   "dressing": true,
+   "addons": [
+    "biber-nord"
+   ],
+   "base": "k4a_kreisverkehr_school_rush",
+   "choice": "Ampel Biberhaufenweg Nord",
+   "focusView": "zebra",
+   "sentence": "Der kleine Kreisverkehr kombiniert mit einer einzigen neuen Anforderungsampel bei der versetzten Bushaltestelle am Biberhaufenweg statt Polizei-Schutzweg und Südwest-Übergang.",
+   "zebra": "Ein gemeinsamer, voll gesicherter Übergang mit Druckknopfampel (höchstens 45 Sekunden Wartezeit) ersetzt Polizei-Schutzweg und oberen Südwest-Übergang. Ein Vorsignal vor der Langobardenstraße hält die Kreuzung dahinter frei.",
+   "limit": "In den Nebenstraßen bleibt der Ausweichverkehr deutlich höher als beim Turbokreisverkehr; Kinder aus den südlichen Häusern gehen etwas weiter, und mehr Kinder queren die Langobardenstraße ohne Ampel. Die Simulation kann keine Unfälle vorhersagen.",
+   "cameras": {
+    "child": {"pos": [1011.8, 615.3, 1.25], "at": [1017, 600, 1.3], "narrowPos": [1018.6, 618.2, 1.3], "narrow": [1014.4, 610.8, 0]},
+    "zebra": {"pos": [974, 466, 26], "at": [950, 514, 0]},
+    "zip": {"pos": [864, 758, 14], "at": [900, 723, 0], "narrow": [899, 724, 0]}
+   }
+  },
+  {
+   "id": "k4b_semi_turbo_biber_nord_school_rush",
+   "label": "Turbokreisverkehr, Biberhaufenweg Nord",
+   "status": "simulated",
+   "data": "k4b_semi_turbo_biber_nord_school_rush",
+   "dressing": true,
+   "addons": [
+    "biber-nord"
+   ],
+   "base": "k4b_semi_turbo_school_rush",
+   "choice": "Ampel Biberhaufenweg Nord",
+   "focusView": "zebra",
+   "sentence": "Der 35-m-Turbokreisverkehr kombiniert mit einer einzigen neuen Anforderungsampel direkt bei der versetzten Bushaltestelle am Biberhaufenweg statt Polizei-Schutzweg und Südwest-Übergang.",
+   "zebra": "Ein gemeinsamer, voll gesicherter Übergang mit Druckknopfampel (höchstens 45 Sekunden Wartezeit) ersetzt Polizei-Schutzweg und oberen Südwest-Übergang. Ein Vorsignal vor der Langobardenstraße hält die Kreuzung dahinter frei.",
+   "limit": "Kinder aus den südlichen Häusern gehen etwas weiter, und mehr Kinder queren die Langobardenstraße ohne Ampel. Schleppkurven für 18 m lange Gelenkbusse sind nicht geprüft; die Simulation kann keine Unfälle vorhersagen.",
+   "cameras": {
+    "overview": {"pos": [1062, 558, 42], "at": [996, 602, 2], "narrow": [990, 603, 0]},
+    "child": {"pos": [1011.8, 615.3, 1.25], "at": [1017, 600, 1.3], "narrowPos": [1018.6, 618.2, 1.3], "narrow": [1014.4, 610.8, 0]},
+    "zebra": {"pos": [974, 466, 26], "at": [950, 514, 0]},
+    "zip": {"pos": [864, 758, 14], "at": [900, 723, 0], "narrow": [899, 724, 0]}
+   }
+  },
+  {
+   "id": "k2d_dorfplatz_biber_nord_mit_c3_school_rush",
+   "label": "Dorfplatz Aspern, Biberhaufenweg Nord",
+   "status": "simulated",
+   "data": "k2d_dorfplatz_biber_nord_mit_c3_school_rush",
+   "dressing": true,
+   "addons": [
+    "biber-nord"
+   ],
+   "base": "k2d_dorfplatz_school_rush",
+   "choice": "+ Ampel Biberhaufenweg Nord",
+   "focusView": "zebra",
+   "sentence": "Dorfplatz Aspern an der Hauptkreuzung, dazu eine neue Anforderungsampel direkt bei der versetzten Bushaltestelle am Biberhaufenweg statt der Polizei.",
+   "zebra": "Der Schutzweg vor der Schule bleibt erhalten. Am Biberhaufenweg ersetzt eine Druckknopfampel (höchstens 45 Sekunden Wartezeit) bei der versetzten Haltestelle die Polizei, samt Vorsignal vor der Langobardenstraße.",
+   "limit": "Kinder aus den südlichen Häusern gehen weiter, und mehr Kinder queren die Langobardenstraße ohne Ampel. Die Simulation kann weder Dorfgefühl noch Unfälle vorhersagen.",
+   "cameras": {
+    "overview": {"pos": [1046, 552, 42], "at": [975, 604, 3], "narrow": [979, 603, 0]},
+    "child": {"pos": [969.2, 604.6, 1.3], "at": [983.5, 597.8, 1.3], "narrowPos": [969.2, 604.8, 1.3], "narrow": [975.0, 600.4, 0]},
+    "zebra": {"pos": [974, 466, 26], "at": [950, 514, 0]}
+   }
+  },
+  {
+   "id": "k2d_dorfplatz_siegesplatz_school_rush",
+   "label": "Dorfplatz Aspern, Grüner Siegesplatz",
+   "status": "simulated",
+   "data": "k2d_dorfplatz_siegesplatz_school_rush",
+   "dressing": true,
+   "addons": [
+    "gruener-siegesplatz"
+   ],
+   "base": "k2d_dorfplatz_school_rush",
+   "choice": "+ Grüner Siegesplatz",
+   "focusView": "boulevard",
+   "sentence": "Der Siegesplatz wird zum begrünten Boulevard mit doppelter Baumallee, baulich getrenntem Zweirichtungsradweg samt Buskap sowie Platz für einen Café-Schanigarten und den Freitags-Bauernmarkt.",
+   "zebra": "Am Biberhaufenweg bleibt alles wie heute. Entlang des Siegesplatzes halbiert sich der Schutzweg in der Mitte durch die schmalere Fahrbahn.",
+   "limit": "Die schmalere Fahrbahn bremst Autos und Busse entlang des Siegesplatzes. Die Simulation kann weder Dorfgefühl noch Unfälle vorhersagen.",
+   "cameras": {
+    "boulevard": {"pos": [982, 608, 29], "at": [1088, 586, 1], "narrowPos": [976, 614, 34], "narrow": [1086, 586, 1]},
+    "overview": {"pos": [982, 608, 29], "at": [1088, 586, 1], "narrowPos": [976, 614, 34], "narrow": [1086, 586, 1]}
+   }
+  },
+  {
+   "id": "k2d_dorfplatz_siegesplatz_biber_nord_mit_c3_school_rush",
+   "label": "Dorfplatz, Grüner Siegesplatz & Ampel",
+   "status": "simulated",
+   "data": "k2d_dorfplatz_siegesplatz_biber_nord_mit_c3_school_rush",
+   "dressing": true,
+   "addons": [
+    "gruener-siegesplatz",
+    "biber-nord"
+   ],
+   "base": "k2d_dorfplatz_school_rush",
+   "choice": "+ Beides",
+   "focusView": "boulevard",
+   "sentence": "Dorfplatz Aspern samt begrüntem Siegesplatz (doppelte Baumallee, getrennter Radweg mit Buskap, Café-Schanigarten und Platz für den Bauernmarkt) sowie neuer Anforderungsampel am Biberhaufenweg.",
+   "zebra": "Am Siegesplatz schrumpft der Schutzweg auf die halbe Breite; am Biberhaufenweg ersetzt eine Druckknopfampel (höchstens 45 Sekunden Wartezeit) mit Vorsignal die Polizei.",
+   "limit": "Die schmalere Fahrbahn am Siegesplatz bremst Autos und Busse, und mehr Kinder queren die Langobardenstraße ohne Ampel. Die Simulation kann weder Dorfgefühl noch Unfälle vorhersagen.",
+   "cameras": {
+    "boulevard": {"pos": [982, 608, 29], "at": [1088, 586, 1], "narrowPos": [976, 614, 34], "narrow": [1086, 586, 1]},
+    "overview": {"pos": [982, 608, 29], "at": [1088, 586, 1], "narrowPos": [976, 614, 34], "narrow": [1086, 586, 1]},
+    "zebra": {"pos": [974, 466, 26], "at": [950, 514, 0]}
+   }
+  }
+ ]
+}

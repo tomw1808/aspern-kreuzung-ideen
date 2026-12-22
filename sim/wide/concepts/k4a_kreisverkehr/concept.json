@@ -1,0 +1,662 @@
+{
+ "crossings_not_mapped": {
+  ":k4_x_*": "the idea's own half crossings, away from the circle"
+ },
+ "extends": "today",
+ "site_facts_changed": {
+  "main_junction_crossings": "the idea: the junction with its three crossings is replaced by the circle and its own crossings"
+ },
+ "title": "K4a Kleiner Kreisverkehr (erste Probe, angenähert)",
+ "description": "First sample of K4 (idea 3 in concepts/ideas.md): compact one-lane circle, 35 m across, at the main junction; one lane in and one lane out on every arm; kerbed right-turn lane Siegesplatz -> north-west that gives way at its end; signalled crossings 15-35 m outside the circle, in two steps over a middle island. Not the K4 study.",
+ "drop_patches": [
+  "siegesplatz.edg.xml",
+  "siegesplatz.con.xml",
+  "corrections.con.xml",
+  "three-general.con.xml",
+  "three-general.edg.xml",
+  "se-cycle-path-end.con.xml",
+  "true-crossings.nod.xml",
+  "true-crossings.edg.xml",
+  "true-crossings.con.xml",
+  "northbound.con.xml"
+ ],
+ "behaviour": {
+  "merge_courtesy": null
+ },
+ "bus_stops": {
+  "heldenplatz_5702": {
+   "lane": "85704885_1",
+   "startPos": "15.5",
+   "endPos": "29.0"
+  }
+ },
+ "model_overrides": {
+  "centre_node": "k4_r_nw_in",
+  "box_junction": "k4_r_e_in",
+  "box_junctions": [
+   "k4_r_e_out",
+   "k4_r_e_in",
+   "k4_r_nw_out",
+   "k4_r_nw_in",
+   "k4_r_sw_out",
+   "k4_r_sw_in",
+   "k4_x_e_in",
+   "k4_x_e_out",
+   "k4_x_nw_in",
+   "k4_x_nw_out",
+   "k4_x_sw_out",
+   "k4_x_sw_in"
+  ],
+  "approaches": {
+   "aspernstrasse": {
+    "stop_edge": "k4_nw_entry"
+   },
+   "siegesplatz": {
+    "stop_edge": "k4_e_entry"
+   },
+   "sw_arm_north": {
+    "stop_edge": "k4_sw_entry"
+   }
+  },
+  "frontage": {
+   "sw_southbound": {
+    "edge": "k4_sw_arm",
+    "position_m": 12
+   },
+   "b3_eastbound": {
+    "edge": "-449054471#0",
+    "position_m": 18
+   }
+  },
+  "blocking_check": {
+   "signal": "k4_x_sw_out",
+   "crossing_group": "P",
+   "crossings": [
+    ":k4_x_sw_out_c0"
+   ],
+   "into_edge": "k4_sw_arm",
+   "from_edge": "-85704885",
+   "slip_to_edge": "-449054471#0",
+   "arm_chain": [
+    "k4_sw_arm",
+    "85704885",
+    "773655062",
+    "30154525#0"
+   ]
+  },
+  "bike_entry_ASSUMED": null,
+  "cycle_path_end_ASSUMED": {
+   "bike_south": {
+    "ride": [
+     "-56759735#2",
+     "-56759735#1"
+    ],
+    "walk_from": "56759735#1",
+    "walk_to": "535349103#3",
+    "ride_speed_ms": 5.0
+   }
+  },
+  "pedestrian_demand_ASSUMED": {
+   "crossing_choice": {
+    "main_route": [
+     [
+      ":k4_x_e_in_c0",
+      ":k4_x_e_out_c0"
+     ],
+     [
+      ":k4_x_sw_out_c0",
+      ":k4_x_sw_in_c0"
+     ]
+    ]
+   }
+  },
+  "pt_bursts_ASSUMED": {
+   "stops": {
+    "heldenplatz_5702": {
+     "spawn": [
+      "85704885",
+      9.8,
+      23.3
+     ]
+    }
+   }
+  }
+ },
+ "base_model_overrides": {
+  "movements": {
+   "church_to_school": {
+    "depart_pos_m": 48
+   },
+   "school_to_church": {
+    "arrival_pos_m": 50
+   },
+   "west_to_siegesplatz_north": {
+    "depart_pos_m": 52,
+    "arrival_pos_m": 8
+   },
+   "siegesplatz_north_to_west": {
+    "depart_pos_m": 8,
+    "arrival_pos_m": 52
+   },
+   "north_to_school": {
+    "depart_pos_m": 12
+   },
+   "school_to_north": {
+    "arrival_pos_m": 12
+   },
+   "southwest_to_school": {
+    "depart_pos_m": 2
+   },
+   "class_church_to_school": {
+    "walk": null,
+    "edges": [
+     "535349103#2",
+     "1188094589#2"
+    ]
+   },
+   "class_siegesplatz_to_school": {
+    "walk": null,
+    "edges": [
+     "1188094597#1",
+     "1188094589#2"
+    ],
+    "depart_pos_m": 12
+   },
+   "class_southwest_to_school": {
+    "walk": null,
+    "edges": [
+     "535349103#3",
+     "1188094589#2"
+    ],
+    "depart_pos_m": 2
+   }
+  }
+ },
+ "_assumptions": [
+  "First sample, not the K4 study. Everything below is ASSUMED until a survey, real counts and a design office confirm it.",
+  "ASSUMED geometry: circle 35 m across, one circulating lane of 5 m, brick ring 4.5 m wide for long vehicles, green centre 16 m across; centre 6 m west and 6 m south of today's junction node. Read off OpenStreetMap and the city's base map, not surveyed. The turning path of the 18 m bus is not proven by a design tool.",
+  "ASSUMED land: the circle and its western footpath take a strip of about 3-4 m on the church side and about 1 m of the school forecourt's corner.",
+  "ASSUMED lanes: one in and one out on the north-west and south-west arms; a kerbed right-turn lane Siegesplatz to north-west that gives way at its end.",
+  "ASSUMED speeds: 25 km/h in the circle, 30 km/h on its entries and exits; the arms keep today's speeds.",
+  "ASSUMED crossings: 6 m wide, set back 15-35 m from the circle, in two steps over a middle island for about 30 people (the north-west island is only about 3 m deep). Signals, not zebras: a steady stream of children on a zebra would hold every car and the queue would reach back into the circle.",
+  "ASSUMED signals: each half crossing has its own signal, 60 s cycle, 14 s green for people, 5-8 s clearance, 3 s amber, 2 s all red; the second half follows 10 s later on the way to school. People may wait on the island.",
+  "ASSUMED bus stop 5702: a bay for buses beside the one through lane; 30 s dwell as today. Buses leave the bay under the same rule as today.",
+  "ASSUMED merge rule off (behaviour.merge_courtesy): with one through lane no car merges on the SW arm any more. Checked in all five seeds: the only lane changes there are the buses leaving the bay.",
+  "ASSUMED cyclists southbound push their bicycle across, as at today's end of the cycle path.",
+  "ASSUMED walks: start and end points of the groups of children at the main junction are moved by a few metres to 50 m, because footpaths were cut or rebuilt. Trip lengths of these groups are therefore not comparable with today; waits at the junction are.",
+  "Walks between the same start and end points as today; SUMO takes the shortest way, so some people use other crossings than today. A crossing that netconvert guessed at the bus stop position node 3562969299 is removed (none on the map); today's network has it too, but nobody uses it there.",
+  "ASSUMED footpath from the south-west crossing to the school: 6 m wide, as wide as the crossing. On 2 m, people walking both ways blocked each other in one of five runs.",
+  "Unchanged from today: demand, seeds, police zebra on Biberhaufenweg, stops' dwell times and the assignment method. Drivers may choose other routes; many do.",
+  "Löwenschule junction (Langobardenstraße / Oberdorfstraße / Asperner Friedhofweg): netconvert's guessed 90 s programme plus, in the school rush, a 20 s pedestrian-only phase for the school crossings (ASSUMED; time on site).",
+  "Police-managed zebra on Biberhaufenweg (Thomas notes 3, 11, 12): own node 22 m south of the junction; outside 07:35-08:05 a zebra (cars yield); 07:35-07:45 and 07:58-08:05 the officer stops both directions 25 s and releases 20 s, 07:45-07:58 stops 30 s and releases 12 s; 200 children in groups of 4, peak 07:50. All ASSUMED for the site count. Sensitivity today_police60: stop 20 s every 60 s.",
+  "Side zebras at the Biberhaufenweg junction (note 14): across western Asperner Heldenplatz and across Benjowskigasse, zebra priority, 110 children each 07:35-08:05 (ASSUMED, range 80-150).",
+  "Morning tide 70/30 towards the city on both B3 arms (note 15, flows.csv); junction OD = inbound counts x outbound weights.",
+  "Trucks: 5 % of through car trips, 10 m long (ASSUMED from the MA 46 station 1215 heavy-vehicle series, about 6 % of all motor vehicles incl. buses); counted with cars as motor traffic (Kfz). Buses 12 m (solo buses, ASSUMED for all lines)."
+ ],
+ "signals": {
+  "siegesplatz_junction": null,
+  "k4_x_e_in": {
+   "groups": {
+    "V": [
+     "449054471#0>k4_bypass",
+     "449054471#0>k4_e_entry"
+    ],
+    "P": [
+     ":k4_x_e_in_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 8
+     },
+     {
+      "dur": 33,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 8
+     },
+     {
+      "dur": 33,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     }
+    ]
+   }
+  },
+  "k4_x_e_out": {
+   "groups": {
+    "V": [
+     "k4_e_exit>-449054471#0"
+    ],
+    "P": [
+     ":k4_x_e_out_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 5,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 31,
+      "G": [
+       "V"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 5,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 31,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_nw_in": {
+   "groups": {
+    "V": [
+     "36504292#0>k4_nw_entry"
+    ],
+    "P": [
+     ":k4_x_nw_in_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 2,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 36,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 2,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 36,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_nw_out": {
+   "groups": {
+    "V": [
+     "k4_nw_out>-36504292#0"
+    ],
+    "P": [
+     ":k4_x_nw_out_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 7,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 36,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 7,
+      "G": [
+       "P"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 7,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 36,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 7,
+      "G": [
+       "P"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_sw_out": {
+   "groups": {
+    "V": [
+     "k4_sw_exit>k4_sw_arm"
+    ],
+    "P": [
+     ":k4_x_sw_out_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 25,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 11,
+      "G": [
+       "V"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 25,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 11,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_sw_in": {
+   "groups": {
+    "V": [
+     "-85704885>k4_sw_entry"
+    ],
+    "P": [
+     ":k4_x_sw_in_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 35,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 1,
+      "G": [
+       "V"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 35,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 1,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "geometry_sketch": {
+  "centre": [
+   977.4,
+   600.2
+  ],
+  "r_out_m": 17.5,
+  "lane_m": 5.0,
+  "r_green_m": 8.0,
+  "arms_deg": {
+   "e_out": -22,
+   "e_in": 38,
+   "nw_out": 62,
+   "nw_in": 127,
+   "sw_out": 222,
+   "sw_in": 275
+  },
+  "_note": "read by game3d/ for the render-only dressing"
+ }
+}

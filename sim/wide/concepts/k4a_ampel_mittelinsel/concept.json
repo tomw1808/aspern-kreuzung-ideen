@@ -1,0 +1,117 @@
+{
+ "extends": "k4a_kreisverkehr",
+ "title": "K4a Kleiner Kreisverkehr, Ampel mit Mittelinsel am Schutzweg Biberhaufenweg (angenähert)",
+ "description": "The small roundabout, and a traffic light at the police zebra whose two halves have their own green, with a middle island wide enough for a group.",
+ "signals": {
+  "police_zebra": {
+   "_note": "ASSUMED traffic light, no officer, 60 s cycle in step with the roundabout's south-west crossing. Two halves with their own green (V, P: southbound lane and its half; N, Q: northbound lane and its half) and a middle island 3.75 m deep and 5 m wide, room for about 25 children at 0.75 m2 each. People 14 s per half, for a group of about 40. Clearance: west half 9 s (4.5 m lane plus 2.3 m cycle strip at a child's 0.8 m/s = 8.5 s), east half 5 s (3.25 m = 4.1 s). Cars 3 s amber, 2 s all red. West half 35-49, east half 45-59: whoever starts last in the west reaches the east half in time (about 9 s at 1.15 m/s), so on the way to school nobody waits on the island. The other way round people wait there up to 45 s. Southbound green 58-30: cars leave the circle over k4_x_sw_out from 49 to 25 and need about 8 s. Northbound green 4-40. One fixed programme all day, no button.",
+   "is_light": true,
+   "groups": {
+    "V": [
+     "30154525#0>30154525#0_s"
+    ],
+    "N": [
+     "-30154525#0_s>-30154525#0"
+    ],
+    "P": [
+     ":police_zebra_c1"
+    ],
+    "Q": [
+     ":police_zebra_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 4,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 26,
+      "G": [
+       "V",
+       "N"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N"
+      ],
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "N"
+      ]
+     },
+     {
+      "dur": 5,
+      "G": [
+       "P",
+       "N"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "P"
+      ],
+      "y": [
+       "N"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 4,
+      "G": [
+       "P",
+       "Q"
+      ]
+     },
+     {
+      "dur": 9,
+      "G": [
+       "Q"
+      ]
+     },
+     {
+      "dur": 1,
+      "G": [
+       "Q",
+       "V"
+      ]
+     },
+     {
+      "dur": 1,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "_assumptions": [
+  "Everything of k4a_kreisverkehr.",
+  "ASSUMED widths, read off the aerial photo and not surveyed: the 11.5 m of the cars' part become 4.5 m southbound, 3.75 m island, 3.25 m northbound. The cycle strips stay.",
+  "ASSUMED: 12 m buses (93A, 98A) can turn right from Langobardenstraße into the 4.5 m lane beside the island, 18 m buses (92A) go straight on. Not proven by a design tool.",
+  "ASSUMED light: see signals.police_zebra._note. Limit: people in the model use crossings only."
+ ],
+ "crossings_not_mapped": {
+  ":police_zebra_c0": "the east half of the mapped police zebra: the idea splits it in two at a middle island"
+ },
+ "site_facts_changed": {
+  "police_zebra": "the idea: the mapped zebra stays in its place but is split into two halves by a wide middle island, so the check finds two crossings"
+ }
+}

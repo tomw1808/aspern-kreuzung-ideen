@@ -1,0 +1,4962 @@
+{
+ "concept": "today_ampel_polizeizebra",
+ "scenario": "school_rush",
+ "title": "Heute, Ampel am Schutzweg Biberhaufenweg (angenähert)",
+ "children_level": "present",
+ "window": [
+  "07:20",
+  "08:10"
+ ],
+ "seeds": [
+  3876
+ ],
+ "car_trips_scheduled_total": 2110,
+ "assignment_iterations": 8,
+ "routes_chosen_with": "signals of the run",
+ "against_arrow": [
+  {
+   "name": "Aspernstraße to Erzherzog-Karl-Straße, at the petrol station",
+   "from": "-1324721875",
+   "from_lane": 0,
+   "to": "23410161#0",
+   "to_lane": 0,
+   "legal_for": [
+    "bus"
+   ],
+   "sign": [
+    "half right + right, buses also straight on",
+    "straight on",
+    "left"
+   ]
+  }
+ ],
+ "records": {
+  "folder": "build/final5/assign_s2/today_ampel_polizeizebra",
+  "sha256": {
+   "3876": "5dc027e85b26115bda0ecb5eb4d49bc7eddce1e33c313be657b9a3606b6f4edc"
+  }
+ },
+ "summary": {
+  "model_check": {
+   "_stands_over_limit": "standing still longer than 120 s, or behind a signal longer than its cycle + 10 s",
+   "bus_teleport_places": [],
+   "bus_teleports": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "junction_blockers": {
+    "_why": "ASSUMED: vehicles that stood this long inside a junction, whole run, waits at a red inside the junction included; from then on other vehicles no longer wait for them",
+    "ignore_after_s": {
+     "mean": 30,
+     "min": 30,
+     "max": 30
+    },
+    "main_junction": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    "other_junctions": {
+     "mean": 67,
+     "min": 67,
+     "max": 67
+    },
+    "other_junctions_top_places": {
+     "1905931555": {
+      "mean": 20,
+      "min": 20,
+      "max": 20
+     },
+     "28150536": {
+      "mean": 11,
+      "min": 11,
+      "max": 11
+     },
+     "5384191825": {
+      "mean": 10,
+      "min": 10,
+      "max": 10
+     },
+     "90193061": {
+      "mean": 6,
+      "min": 6,
+      "max": 6
+     },
+     "cluster_13351099499_13351099500": {
+      "mean": 7,
+      "min": 7,
+      "max": 7
+     }
+    },
+    "police_zebra_junction": {
+     "mean": 3,
+     "min": 3,
+     "max": 3
+    }
+   },
+   "stands_over_120s": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "stands_over_limit": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "stands_over_limit_top_places": {},
+   "teleports": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "teleports_by_reason": {},
+   "ways": {
+    "siegesplatz_to_north_west": {
+     "direct": {
+      "mean": 609,
+      "min": 609,
+      "max": 609
+     }
+    }
+   }
+  },
+  "people": {
+   "box_blocking_veh_s": {
+    "mean": 350.5,
+    "min": 350.5,
+    "max": 350.5
+   },
+   "box_blocking_with_people_veh_s": {
+    "mean": 350.5,
+    "min": 350.5,
+    "max": 350.5
+   },
+   "bus_at_stop_during_officer_stop_s": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "child_seconds_waiting": {
+    ":13120839215_c0": {
+     "mean": 144,
+     "min": 144,
+     "max": 144
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 1142,
+     "min": 1142,
+     "max": 1142
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 1170,
+     "min": 1170,
+     "max": 1170
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 1496,
+     "min": 1496,
+     "max": 1496
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+     "mean": 1,
+     "min": 1,
+     "max": 1
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":police_zebra_c0": {
+     "mean": 1695,
+     "min": 1695,
+     "max": 1695
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 2658,
+     "min": 2658,
+     "max": 2658
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 4391,
+     "min": 4391,
+     "max": 4391
+    }
+   },
+   "child_wait_mean_s": {
+    ":13120839215_c0": {
+     "mean": 1.3,
+     "min": 1.3,
+     "max": 1.3
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 31.7,
+     "min": 31.7,
+     "max": 31.7
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 12.2,
+     "min": 12.2,
+     "max": 12.2
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 15.4,
+     "min": 15.4,
+     "max": 15.4
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":police_zebra_c0": {
+     "mean": 22.6,
+     "min": 22.6,
+     "max": 22.6
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 36.4,
+     "min": 36.4,
+     "max": 36.4
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 36.9,
+     "min": 36.9,
+     "max": 36.9
+    }
+   },
+   "children": {
+    "child_crossings": {
+     "mean": 515,
+     "min": 515,
+     "max": 515
+    },
+    "conflicts": {
+     "mean": 150,
+     "min": 150,
+     "max": 150
+    },
+    "conflicts_per_100_children": {
+     "mean": 29.1,
+     "min": 29.1,
+     "max": 29.1
+    },
+    "conflicts_turning": {
+     "mean": 74,
+     "min": 74,
+     "max": 74
+    },
+    "own_line": {
+     "loewenschule": {
+      "child_kerb_wait_mean_s": {
+       "mean": 16.6,
+       "min": 16.6,
+       "max": 16.6
+      },
+      "children": {
+       "mean": 229,
+       "min": 229,
+       "max": 229
+      },
+      "conflicts": {
+       "mean": 5,
+       "min": 5,
+       "max": 5
+      },
+      "conflicts_with_children": {
+       "mean": 5,
+       "min": 5,
+       "max": 5
+      },
+      "people": {
+       "mean": 229,
+       "min": 229,
+       "max": 229
+      }
+     }
+    },
+    "people_stuck": {},
+    "per_crossing": {
+     ":11032330375_c0": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null
+     },
+     ":11032330375_c1": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null
+     },
+     ":13120839215_c0": {
+      "child_kerb_wait_median_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 5.1,
+       "min": 5.1,
+       "max": 5.1
+      },
+      "children": {
+       "mean": 114,
+       "min": 114,
+       "max": 114
+      },
+      "conflicts": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      },
+      "conflicts_by_10_min": {
+       "07:50": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       }
+      },
+      "conflicts_by_movement": {
+       "-1424798761#1>-1424798761#0 (straight)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       }
+      },
+      "conflicts_per_100_children": {
+       "mean": 0.9,
+       "min": 0.9,
+       "max": 0.9
+      },
+      "conflicts_straight": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      },
+      "conflicts_with_children_by_movement": {
+       "-1424798761#1>-1424798761#0 (straight)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       }
+      },
+      "people": {
+       "mean": 238,
+       "min": 238,
+       "max": 238
+      },
+      "share_children_fully_protected": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     ":13368083480_c0": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 33,
+       "min": 33,
+       "max": 33
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 13,
+       "min": 13,
+       "max": 13
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null,
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      }
+     },
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+      "child_kerb_wait_median_s": {
+       "mean": 30.75,
+       "min": 30.75,
+       "max": 30.75
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 58.2,
+       "min": 58.2,
+       "max": 58.2
+      },
+      "children": {
+       "mean": 36,
+       "min": 36,
+       "max": 36
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 41,
+       "min": 41,
+       "max": 41
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 36,
+       "min": 36,
+       "max": 36
+      },
+      "share_children_fully_protected": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 2,
+       "min": 2,
+       "max": 2
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 0.05,
+       "min": 0.05,
+       "max": 0.05
+      }
+     },
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+      "child_kerb_wait_median_s": {
+       "mean": 15.0,
+       "min": 15.0,
+       "max": 15.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 26.1,
+       "min": 26.1,
+       "max": 26.1
+      },
+      "children": {
+       "mean": 96,
+       "min": 96,
+       "max": 96
+      },
+      "conflicts": {
+       "mean": 3,
+       "min": 3,
+       "max": 3
+      },
+      "conflicts_by_10_min": {
+       "07:30": {
+        "mean": 3,
+        "min": 3,
+        "max": 3
+       }
+      },
+      "conflicts_by_movement": {
+       "-29281228#3>89038709#0 (turning)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "-89038706#4>29281228#3 (straight)": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+       }
+      },
+      "conflicts_per_100_children": {
+       "mean": 3.1,
+       "min": 3.1,
+       "max": 3.1
+      },
+      "conflicts_straight": {
+       "mean": 2,
+       "min": 2,
+       "max": 2
+      },
+      "conflicts_turning": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      },
+      "conflicts_with_children": {
+       "mean": 3,
+       "min": 3,
+       "max": 3
+      },
+      "conflicts_with_children_by_movement": {
+       "-29281228#3>89038709#0 (turning)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "-89038706#4>29281228#3 (straight)": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+       }
+      },
+      "greens": {
+       "mean": 82,
+       "min": 82,
+       "max": 82
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 96,
+       "min": 96,
+       "max": 96
+      },
+      "share_children_fully_protected": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 3,
+       "min": 3,
+       "max": 3
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 0.23,
+       "min": 0.23,
+       "max": 0.23
+      }
+     },
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+      "child_kerb_wait_median_s": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 55.5,
+       "min": 55.5,
+       "max": 55.5
+      },
+      "children": {
+       "mean": 97,
+       "min": 97,
+       "max": 97
+      },
+      "conflicts": {
+       "mean": 2,
+       "min": 2,
+       "max": 2
+      },
+      "conflicts_by_10_min": {
+       "07:50": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "08:00": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       }
+      },
+      "conflicts_by_movement": {
+       "-89038706#4>172838924#2 (turning)": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+       }
+      },
+      "conflicts_per_100_children": {
+       "mean": 2.1,
+       "min": 2.1,
+       "max": 2.1
+      },
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 2,
+       "min": 2,
+       "max": 2
+      },
+      "conflicts_with_children": {
+       "mean": 2,
+       "min": 2,
+       "max": 2
+      },
+      "conflicts_with_children_by_movement": {
+       "-89038706#4>172838924#2 (turning)": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+       }
+      },
+      "greens": {
+       "mean": 41,
+       "min": 41,
+       "max": 41
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 97,
+       "min": 97,
+       "max": 97
+      },
+      "share_children_fully_protected": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 0.02,
+       "min": 0.02,
+       "max": 0.02
+      }
+     },
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+      "child_kerb_wait_median_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 0.1,
+       "min": 0.1,
+       "max": 0.1
+      },
+      "children": {
+       "mean": 18,
+       "min": 18,
+       "max": 18
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": null,
+      "left_over_per_green_mean": null,
+      "people": {
+       "mean": 72,
+       "min": 72,
+       "max": 72
+      },
+      "share_children_fully_protected": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0
+      },
+      "share_greens_with_left_over": null,
+      "waiting_at_green_start_max": null,
+      "waiting_at_green_start_mean": null
+     },
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+      "child_kerb_wait_median_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "children": {
+       "mean": 18,
+       "min": 18,
+       "max": 18
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": null,
+      "left_over_per_green_mean": null,
+      "people": {
+       "mean": 44,
+       "min": 44,
+       "max": 44
+      },
+      "share_children_fully_protected": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0
+      },
+      "share_greens_with_left_over": null,
+      "waiting_at_green_start_max": null,
+      "waiting_at_green_start_mean": null
+     },
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+      "child_kerb_wait_median_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "children": {
+       "mean": 22,
+       "min": 22,
+       "max": 22
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": null,
+      "left_over_per_green_mean": null,
+      "people": {
+       "mean": 25,
+       "min": 25,
+       "max": 25
+      },
+      "share_children_fully_protected": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "share_greens_with_left_over": null,
+      "waiting_at_green_start_max": null,
+      "waiting_at_green_start_mean": null
+     },
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+      "child_kerb_wait_median_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "children": {
+       "mean": 52,
+       "min": 52,
+       "max": 52
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": null,
+      "left_over_per_green_mean": null,
+      "people": {
+       "mean": 254,
+       "min": 254,
+       "max": 254
+      },
+      "share_children_fully_protected": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0
+      },
+      "share_greens_with_left_over": null,
+      "waiting_at_green_start_max": null,
+      "waiting_at_green_start_mean": null
+     },
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+      "child_kerb_wait_median_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "children": {
+       "mean": 24,
+       "min": 24,
+       "max": 24
+      },
+      "conflicts": {
+       "mean": 71,
+       "min": 71,
+       "max": 71
+      },
+      "conflicts_by_10_min": {
+       "07:20": {
+        "mean": 14,
+        "min": 14,
+        "max": 14
+       },
+       "07:30": {
+        "mean": 15,
+        "min": 15,
+        "max": 15
+       },
+       "07:40": {
+        "mean": 17,
+        "min": 17,
+        "max": 17
+       },
+       "07:50": {
+        "mean": 17,
+        "min": 17,
+        "max": 17
+       },
+       "08:00": {
+        "mean": 8,
+        "min": 8,
+        "max": 8
+       }
+      },
+      "conflicts_by_movement": {
+       "-1424798761#0>4895013#1 (straight)": {
+        "mean": 4,
+        "min": 4,
+        "max": 4
+       },
+       "-30154525#0>4895013#1 (turning)": {
+        "mean": 25,
+        "min": 25,
+        "max": 25
+       },
+       "-4895013#1>-773655062 (turning)": {
+        "mean": 14,
+        "min": 14,
+        "max": 14
+       },
+       "-4895013#1>1424798761#0 (straight)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "-4895013#1>30154525#0 (turning)": {
+        "mean": 6,
+        "min": 6,
+        "max": 6
+       },
+       "773655062>4895013#1 (turning)": {
+        "mean": 21,
+        "min": 21,
+        "max": 21
+       }
+      },
+      "conflicts_per_100_children": {
+       "mean": 295.8,
+       "min": 295.8,
+       "max": 295.8
+      },
+      "conflicts_straight": {
+       "mean": 5,
+       "min": 5,
+       "max": 5
+      },
+      "conflicts_turning": {
+       "mean": 66,
+       "min": 66,
+       "max": 66
+      },
+      "conflicts_with_children": {
+       "mean": 8,
+       "min": 8,
+       "max": 8
+      },
+      "conflicts_with_children_by_movement": {
+       "-30154525#0>4895013#1 (turning)": {
+        "mean": 4,
+        "min": 4,
+        "max": 4
+       },
+       "-4895013#1>-773655062 (turning)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "-4895013#1>30154525#0 (turning)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "773655062>4895013#1 (turning)": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+       }
+      },
+      "greens": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": null,
+      "left_over_per_green_mean": null,
+      "people": {
+       "mean": 169,
+       "min": 169,
+       "max": 169
+      },
+      "share_children_fully_protected": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "share_greens_with_left_over": null,
+      "waiting_at_green_start_max": null,
+      "waiting_at_green_start_mean": null
+     },
+     ":cluster_13522633411_13522633412_4964998329_c0": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 34,
+       "min": 34,
+       "max": 34
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null,
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      }
+     },
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c0": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null
+     },
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 170,
+       "min": 170,
+       "max": 170
+      },
+      "share_children_fully_protected": null
+     },
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 8,
+       "min": 8,
+       "max": 8
+      },
+      "conflicts_by_10_min": {
+       "07:20": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "07:40": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "07:50": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "08:00": {
+        "mean": 5,
+        "min": 5,
+        "max": 5
+       }
+      },
+      "conflicts_by_movement": {
+       "1342549055>-679519698#2 (turning)": {
+        "mean": 6,
+        "min": 6,
+        "max": 6
+       },
+       "30154525#2>-679519698#2 (turning)": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+       }
+      },
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 8,
+       "min": 8,
+       "max": 8
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 259,
+       "min": 259,
+       "max": 259
+      },
+      "share_children_fully_protected": null
+     },
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c3": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null
+     },
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c4": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null
+     },
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c5": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "people": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "share_children_fully_protected": null
+     },
+     ":police_zebra_c0": {
+      "child_kerb_wait_median_s": {
+       "mean": 9.0,
+       "min": 9.0,
+       "max": 9.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 53.1,
+       "min": 53.1,
+       "max": 53.1
+      },
+      "children": {
+       "mean": 75,
+       "min": 75,
+       "max": 75
+      },
+      "conflicts": {
+       "mean": 2,
+       "min": 2,
+       "max": 2
+      },
+      "conflicts_by_10_min": {
+       "07:40": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       },
+       "07:50": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       }
+      },
+      "conflicts_by_movement": {
+       "30154525#0>30154525#0_s (straight)": {
+        "mean": 2,
+        "min": 2,
+        "max": 2
+       }
+      },
+      "conflicts_per_100_children": {
+       "mean": 2.7,
+       "min": 2.7,
+       "max": 2.7
+      },
+      "conflicts_straight": {
+       "mean": 2,
+       "min": 2,
+       "max": 2
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      },
+      "conflicts_with_children_by_movement": {
+       "30154525#0>30154525#0_s (straight)": {
+        "mean": 1,
+        "min": 1,
+        "max": 1
+       }
+      },
+      "greens": {
+       "mean": 45,
+       "min": 45,
+       "max": 45
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 5,
+       "min": 5,
+       "max": 5
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 311,
+       "min": 311,
+       "max": 311
+      },
+      "share_children_fully_protected": {
+       "mean": 1.0,
+       "min": 1.0,
+       "max": 1.0
+      },
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 33,
+       "min": 33,
+       "max": 33
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 2.44,
+       "min": 2.44,
+       "max": 2.44
+      }
+     },
+     ":siegesplatz_junction_c0": {
+      "child_kerb_wait_median_s": null,
+      "child_kerb_wait_p95_s": null,
+      "children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": null,
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 22,
+       "min": 22,
+       "max": 22
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 44,
+       "min": 44,
+       "max": 44
+      },
+      "share_children_fully_protected": null,
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 0.05,
+       "min": 0.05,
+       "max": 0.05
+      }
+     },
+     ":siegesplatz_junction_c1": {
+      "child_kerb_wait_median_s": {
+       "mean": 28.5,
+       "min": 28.5,
+       "max": 28.5
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 92.9,
+       "min": 92.9,
+       "max": 92.9
+      },
+      "children": {
+       "mean": 73,
+       "min": 73,
+       "max": 73
+      },
+      "conflicts": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_by_10_min": {},
+      "conflicts_by_movement": {},
+      "conflicts_per_100_children": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "conflicts_straight": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children_by_movement": {},
+      "greens": {
+       "mean": 22,
+       "min": 22,
+       "max": 22
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 153,
+       "min": 153,
+       "max": 153
+      },
+      "share_children_fully_protected": {
+       "mean": 0.94,
+       "min": 0.945,
+       "max": 0.945
+      },
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 14,
+       "min": 14,
+       "max": 14
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 2.14,
+       "min": 2.14,
+       "max": 2.14
+      }
+     },
+     ":siegesplatz_junction_c3": {
+      "child_kerb_wait_median_s": {
+       "mean": 40.0,
+       "min": 40.0,
+       "max": 40.0
+      },
+      "child_kerb_wait_p95_s": {
+       "mean": 86.5,
+       "min": 86.5,
+       "max": 86.5
+      },
+      "children": {
+       "mean": 119,
+       "min": 119,
+       "max": 119
+      },
+      "conflicts": {
+       "mean": 68,
+       "min": 68,
+       "max": 68
+      },
+      "conflicts_by_10_min": {
+       "07:20": {
+        "mean": 16,
+        "min": 16,
+        "max": 16
+       },
+       "07:30": {
+        "mean": 15,
+        "min": 15,
+        "max": 15
+       },
+       "07:40": {
+        "mean": 16,
+        "min": 16,
+        "max": 16
+       },
+       "07:50": {
+        "mean": 9,
+        "min": 9,
+        "max": 9
+       },
+       "08:00": {
+        "mean": 12,
+        "min": 12,
+        "max": 12
+       }
+      },
+      "conflicts_by_movement": {
+       "36504292#0>85704885 (straight)": {
+        "mean": 68,
+        "min": 68,
+        "max": 68
+       }
+      },
+      "conflicts_per_100_children": {
+       "mean": 57.1,
+       "min": 57.1,
+       "max": 57.1
+      },
+      "conflicts_straight": {
+       "mean": 68,
+       "min": 68,
+       "max": 68
+      },
+      "conflicts_turning": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "conflicts_with_children": {
+       "mean": 46,
+       "min": 46,
+       "max": 46
+      },
+      "conflicts_with_children_by_movement": {
+       "36504292#0>85704885 (straight)": {
+        "mean": 46,
+        "min": 46,
+        "max": 46
+       }
+      },
+      "greens": {
+       "mean": 23,
+       "min": 23,
+       "max": 23
+      },
+      "greens_with_car_standing_on_crossing_at_start": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_max": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "left_over_per_green_mean": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "people": {
+       "mean": 177,
+       "min": 177,
+       "max": 177
+      },
+      "share_children_fully_protected": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "share_greens_with_left_over": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "waiting_at_green_start_max": {
+       "mean": 12,
+       "min": 12,
+       "max": 12
+      },
+      "waiting_at_green_start_mean": {
+       "mean": 2.65,
+       "min": 2.65,
+       "max": 2.65
+      }
+     }
+    },
+    "share_children_fully_protected": {
+     "mean": 0.45,
+     "min": 0.45,
+     "max": 0.45
+    },
+    "used_but_not_counted": {}
+   },
+   "conflict_exposure_entries": {
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 3,
+     "min": 3,
+     "max": 3
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 2,
+     "min": 2,
+     "max": 2
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 2,
+     "min": 2,
+     "max": 2
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 9,
+     "min": 9,
+     "max": 9
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 73,
+     "min": 73,
+     "max": 73
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+     "mean": 10,
+     "min": 10,
+     "max": 10
+    },
+    ":police_zebra_c0": {
+     "mean": 2,
+     "min": 2,
+     "max": 2
+    },
+    ":siegesplatz_junction_c0": {
+     "mean": 112,
+     "min": 112,
+     "max": 112
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 6,
+     "min": 6,
+     "max": 6
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 2,
+     "min": 2,
+     "max": 2
+    }
+   },
+   "crossing_blocked_at_ped_green": {
+    "box_vehicle_s_from_sw_spillback": {
+     "mean": 405.0,
+     "min": 405.0,
+     "max": 405.0
+    },
+    "children_crossing_while_blocked": {
+     "mean": 105,
+     "min": 105,
+     "max": 105
+    },
+    "green_phases": {
+     "mean": 23,
+     "min": 23,
+     "max": 23
+    },
+    "nw_s_turning_conflicts_c3": {
+     "mean": 107,
+     "min": 107,
+     "max": 107
+    },
+    "share_green_phases_blocked": {
+     "mean": 0.83,
+     "min": 0.826,
+     "max": 0.826
+    },
+    "share_green_phases_blocked_by_direction": {
+     "northbound_or_other": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "southbound": {
+      "mean": 0.83,
+      "min": 0.826,
+      "max": 0.826
+     }
+    },
+    "vehicle_s_by_direction": {
+     "northbound_or_other": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "southbound": {
+      "mean": 404.0,
+      "min": 404.0,
+      "max": 404.0
+     }
+    },
+    "vehicle_s_on_crossing_during_green": {
+     "mean": 404.0,
+     "min": 404.0,
+     "max": 404.0
+    }
+   },
+   "crossing_length_m": {
+    ":11032330375_c0": {
+     "mean": 4.1,
+     "min": 4.1,
+     "max": 4.1
+    },
+    ":11032330375_c1": {
+     "mean": 5.0,
+     "min": 5.0,
+     "max": 5.0
+    },
+    ":13120839215_c0": {
+     "mean": 6.8,
+     "min": 6.8,
+     "max": 6.8
+    },
+    ":13368083480_c0": {
+     "mean": 17.8,
+     "min": 17.8,
+     "max": 17.8
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 8.8,
+     "min": 8.8,
+     "max": 8.8
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 7.2,
+     "min": 7.2,
+     "max": 7.2
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 10.3,
+     "min": 10.3,
+     "max": 10.3
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 6.8,
+     "min": 6.8,
+     "max": 6.8
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 12.3,
+     "min": 12.3,
+     "max": 12.3
+    },
+    ":cluster_13522633411_13522633412_4964998329_c0": {
+     "mean": 16.0,
+     "min": 16.0,
+     "max": 16.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c0": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+     "mean": 10.3,
+     "min": 10.3,
+     "max": 10.3
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c3": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c4": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c5": {
+     "mean": 6.4,
+     "min": 6.4,
+     "max": 6.4
+    },
+    ":police_zebra_c0": {
+     "mean": 11.5,
+     "min": 11.5,
+     "max": 11.5
+    },
+    ":siegesplatz_junction_c0": {
+     "mean": 13.1,
+     "min": 13.1,
+     "max": 13.1
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 18.2,
+     "min": 18.2,
+     "max": 18.2
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 23.6,
+     "min": 23.6,
+     "max": 23.6
+    }
+   },
+   "crossings_observed": {
+    ":13120839215_c0": {
+     "mean": 238,
+     "min": 238,
+     "max": 238
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 36,
+     "min": 36,
+     "max": 36
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 96,
+     "min": 96,
+     "max": 96
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 97,
+     "min": 97,
+     "max": 97
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+     "mean": 72,
+     "min": 72,
+     "max": 72
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+     "mean": 44,
+     "min": 44,
+     "max": 44
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 25,
+     "min": 25,
+     "max": 25
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+     "mean": 254,
+     "min": 254,
+     "max": 254
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 169,
+     "min": 169,
+     "max": 169
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": {
+     "mean": 170,
+     "min": 170,
+     "max": 170
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+     "mean": 259,
+     "min": 259,
+     "max": 259
+    },
+    ":police_zebra_c0": {
+     "mean": 311,
+     "min": 311,
+     "max": 311
+    },
+    ":siegesplatz_junction_c0": {
+     "mean": 44,
+     "min": 44,
+     "max": 44
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 153,
+     "min": 153,
+     "max": 153
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 177,
+     "min": 177,
+     "max": 177
+    }
+   },
+   "frontage_speed": {
+    "above_30": {
+     "mean": 0.64,
+     "min": 0.644,
+     "max": 0.644
+    },
+    "above_40": {
+     "mean": 0.25,
+     "min": 0.254,
+     "max": 0.254
+    },
+    "above_50": {
+     "mean": 0.04,
+     "min": 0.036,
+     "max": 0.036
+    },
+    "by_direction": {
+     "b3_eastbound": {
+      "above_30": {
+       "mean": 0.91,
+       "min": 0.914,
+       "max": 0.914
+      },
+      "above_40": {
+       "mean": 0.1,
+       "min": 0.104,
+       "max": 0.104
+      },
+      "above_50": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "mean": {
+       "mean": 35.1,
+       "min": 35.1,
+       "max": 35.1
+      },
+      "n": {
+       "mean": 280,
+       "min": 280,
+       "max": 280
+      },
+      "v85": {
+       "mean": 39.2,
+       "min": 39.2,
+       "max": 39.2
+      }
+     },
+     "b3_westbound": {
+      "above_30": {
+       "mean": 0.54,
+       "min": 0.538,
+       "max": 0.538
+      },
+      "above_40": {
+       "mean": 0.31,
+       "min": 0.313,
+       "max": 0.313
+      },
+      "above_50": {
+       "mean": 0.05,
+       "min": 0.05,
+       "max": 0.05
+      },
+      "mean": {
+       "mean": 32.1,
+       "min": 32.1,
+       "max": 32.1
+      },
+      "n": {
+       "mean": 715,
+       "min": 715,
+       "max": 715
+      },
+      "v85": {
+       "mean": 45.5,
+       "min": 45.5,
+       "max": 45.5
+      }
+     },
+     "nw_approach": {
+      "above_30": {
+       "mean": 0.79,
+       "min": 0.794,
+       "max": 0.794
+      },
+      "above_40": {
+       "mean": 0.55,
+       "min": 0.551,
+       "max": 0.551
+      },
+      "above_50": {
+       "mean": 0.05,
+       "min": 0.053,
+       "max": 0.053
+      },
+      "mean": {
+       "mean": 37.6,
+       "min": 37.6,
+       "max": 37.6
+      },
+      "n": {
+       "mean": 374,
+       "min": 374,
+       "max": 374
+      },
+      "v85": {
+       "mean": 46.9,
+       "min": 46.9,
+       "max": 46.9
+      }
+     },
+     "sw_southbound": {
+      "above_30": {
+       "mean": 0.88,
+       "min": 0.881,
+       "max": 0.881
+      },
+      "above_40": {
+       "mean": 0.09,
+       "min": 0.086,
+       "max": 0.086
+      },
+      "above_50": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "mean": {
+       "mean": 33.6,
+       "min": 33.6,
+       "max": 33.6
+      },
+      "n": {
+       "mean": 370,
+       "min": 370,
+       "max": 370
+      },
+      "v85": {
+       "mean": 38.4,
+       "min": 38.4,
+       "max": 38.4
+      }
+     }
+    },
+    "mean": {
+     "mean": 32.9,
+     "min": 32.9,
+     "max": 32.9
+    },
+    "n": {
+     "mean": 995,
+     "min": 995,
+     "max": 995
+    },
+    "v85": {
+     "mean": 43.1,
+     "min": 43.1,
+     "max": 43.1
+    }
+   },
+   "longest_ped_red_s": {
+    ":13368083480_c0": {
+     "mean": 54,
+     "min": 54,
+     "max": 54
+    },
+    ":5384191824_c0": {
+     "mean": 54,
+     "min": 54,
+     "max": 54
+    },
+    ":692205585_c0": {
+     "mean": 54,
+     "min": 54,
+     "max": 54
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c0": {
+     "mean": 60,
+     "min": 60,
+     "max": 60
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c1": {
+     "mean": 52,
+     "min": 52,
+     "max": 52
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 60,
+     "min": 60,
+     "max": 60
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 27,
+     "min": 27,
+     "max": 27
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 60,
+     "min": 60,
+     "max": 60
+    },
+    ":police_zebra_c0": {
+     "mean": 54,
+     "min": 54,
+     "max": 54
+    },
+    ":siegesplatz_junction_c0": {
+     "mean": 110,
+     "min": 110,
+     "max": 110
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 113,
+     "min": 113,
+     "max": 113
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 91,
+     "min": 91,
+     "max": 91
+    }
+   },
+   "officer_stops_with_bus_at_stop": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "ped_wait_max_s": {
+    ":13120839215_c0": {
+     "mean": 30.0,
+     "min": 30.0,
+     "max": 30.0
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 59.0,
+     "min": 59.0,
+     "max": 59.0
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 27.0,
+     "min": 27.0,
+     "max": 27.0
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 59.5,
+     "min": 59.5,
+     "max": 59.5
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+     "mean": 0.5,
+     "min": 0.5,
+     "max": 0.5
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 0.5,
+     "min": 0.5,
+     "max": 0.5
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 1.5,
+     "min": 1.5,
+     "max": 1.5
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": {
+     "mean": 1.5,
+     "min": 1.5,
+     "max": 1.5
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+     "mean": 0.5,
+     "min": 0.5,
+     "max": 0.5
+    },
+    ":police_zebra_c0": {
+     "mean": 60.5,
+     "min": 60.5,
+     "max": 60.5
+    },
+    ":siegesplatz_junction_c0": {
+     "mean": 109.0,
+     "min": 109.0,
+     "max": 109.0
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 112.5,
+     "min": 112.5,
+     "max": 112.5
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 92.5,
+     "min": 92.5,
+     "max": 92.5
+    }
+   },
+   "ped_wait_mean_s": {
+    ":13120839215_c0": {
+     "mean": 0.8,
+     "min": 0.8,
+     "max": 0.8
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 31.7,
+     "min": 31.7,
+     "max": 31.7
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 12.2,
+     "min": 12.2,
+     "max": 12.2
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 15.4,
+     "min": 15.4,
+     "max": 15.4
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":police_zebra_c0": {
+     "mean": 21.3,
+     "min": 21.3,
+     "max": 21.3
+    },
+    ":siegesplatz_junction_c0": {
+     "mean": 35.3,
+     "min": 35.3,
+     "max": 35.3
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 44.5,
+     "min": 44.5,
+     "max": 44.5
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 36.1,
+     "min": 36.1,
+     "max": 36.1
+    }
+   },
+   "ped_wait_p95_s": {
+    ":13120839215_c0": {
+     "mean": 2.0,
+     "min": 2.0,
+     "max": 2.0
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+     "mean": 58.2,
+     "min": 58.2,
+     "max": 58.2
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+     "mean": 26.1,
+     "min": 26.1,
+     "max": 26.1
+    },
+    ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+     "mean": 55.5,
+     "min": 55.5,
+     "max": 55.5
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    ":police_zebra_c0": {
+     "mean": 51.8,
+     "min": 51.8,
+     "max": 51.8
+    },
+    ":siegesplatz_junction_c0": {
+     "mean": 90.0,
+     "min": 90.0,
+     "max": 90.0
+    },
+    ":siegesplatz_junction_c1": {
+     "mean": 101.5,
+     "min": 101.5,
+     "max": 101.5
+    },
+    ":siegesplatz_junction_c3": {
+     "mean": 86.5,
+     "min": 86.5,
+     "max": 86.5
+    }
+   },
+   "police_officer_stops": null,
+   "sw_crossing_at_green_onset": {
+    "at_onset": {
+     "primary_cause_share": {
+      "follow_in_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_siegesplatz": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "slip_lane_or_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "spillback_south": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     "share_any_vehicle_on_crossing": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "share_by_cause": {
+      "follow_in_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_siegesplatz": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "slip_lane_or_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "spillback_south": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      }
+     },
+     "share_greens_with_vehicles_standing": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "standing_vehicles_by_cause": {
+      "follow_in_north": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "follow_in_other": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "follow_in_siegesplatz": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "other": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "slip_lane_or_north": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "spillback_south": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      }
+     }
+    },
+    "during_green": {
+     "primary_cause_share": {
+      "follow_in_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_siegesplatz": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "slip_lane_or_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "spillback_south": {
+       "mean": 0.04,
+       "min": 0.043,
+       "max": 0.043
+      }
+     },
+     "share_by_cause": {
+      "follow_in_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "follow_in_siegesplatz": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "other": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "slip_lane_or_north": {
+       "mean": 0.0,
+       "min": 0.0,
+       "max": 0.0
+      },
+      "spillback_south": {
+       "mean": 0.04,
+       "min": 0.043,
+       "max": 0.043
+      }
+     },
+     "share_greens_with_vehicles_standing": {
+      "mean": 0.04,
+      "min": 0.043,
+      "max": 0.043
+     },
+     "standing_vehicles_by_cause": {
+      "follow_in_north": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "follow_in_other": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "follow_in_siegesplatz": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "other": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "slip_lane_or_north": {
+       "mean": 0,
+       "min": 0,
+       "max": 0
+      },
+      "spillback_south": {
+       "mean": 1,
+       "min": 1,
+       "max": 1
+      }
+     }
+    },
+    "green_phases": {
+     "mean": 23,
+     "min": 23,
+     "max": 23
+    },
+    "sight_blocked": {
+     "greens": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "seconds_until_clear_max": null,
+     "seconds_until_clear_mean": null,
+     "share_greens_bus_or_truck_on_slip_lane": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "southbound_queue_at_onset": {
+     "greens": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "head_beyond_biberhaufenweg_junction": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "head_m_mean": null,
+     "head_on_sw_arm_merge_or_stop": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "southbound_spillback_head_m_histogram_s": {
+     "000": {
+      "mean": 240.5,
+      "min": 240.5,
+      "max": 240.5
+     }
+    },
+    "southbound_spillback_s": {
+     "beyond_biberhaufenweg_junction": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "box_only": {
+      "mean": 240.5,
+      "min": 240.5,
+      "max": 240.5
+     },
+     "merge_or_stop": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "through_lane_courtesy_stop_s": {
+     "mean": 46.5,
+     "min": 46.5,
+     "max": 46.5
+    },
+    "through_lane_courtesy_stops": {
+     "mean": 3,
+     "min": 3,
+     "max": 3
+    }
+   },
+   "turner_wait_at_zebra_veh_s": {
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+     "mean": 40.5,
+     "min": 40.5,
+     "max": 40.5
+    },
+    ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+     "mean": 324.0,
+     "min": 324.0,
+     "max": 324.0
+    }
+   }
+  },
+  "place": {
+   "asphalt_to_people_m2": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "frontage_flow_veh_h": {
+    "mean": 1156,
+    "min": 1156,
+    "max": 1156
+   },
+   "new_trees": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "noise_proxy_dBA_frontage": {
+    "mean": 59.4,
+    "min": 59.4,
+    "max": 59.4
+   },
+   "notes": "today"
+  },
+  "signal_design": {
+   "car_red_by_group_s": {
+    "E_N": {
+     "mean": 75,
+     "min": 75,
+     "max": 75
+    },
+    "E_S": {
+     "mean": 105,
+     "min": 105,
+     "max": 105
+    },
+    "N_E": {
+     "mean": 75,
+     "min": 75,
+     "max": 75
+    },
+    "N_S": {
+     "mean": 75,
+     "min": 75,
+     "max": 75
+    },
+    "S_E": {
+     "mean": 105,
+     "min": 105,
+     "max": 105
+    },
+    "S_N": {
+     "mean": 104,
+     "min": 104,
+     "max": 104
+    }
+   },
+   "cars_waiting_over_one_cycle": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   },
+   "cars_waiting_over_one_cycle_by_approach": {},
+   "longest_car_red_in_run_s": {
+    "mean": 105.0,
+    "min": 105.0,
+    "max": 105.0
+   },
+   "longest_car_red_movement": "E_S",
+   "longest_car_red_s": {
+    "mean": 105,
+    "min": 105,
+    "max": 105
+   },
+   "main_cycle_s": {
+    "mean": 135.0,
+    "min": 135.0,
+    "max": 135.0
+   }
+  },
+  "traffic": {
+   "approach_delay": {
+    "aspernstrasse": {
+     "mean_delay_s": {
+      "mean": 96.5,
+      "min": 96.5,
+      "max": 96.5
+     },
+     "trips": {
+      "mean": 366,
+      "min": 366,
+      "max": 366
+     }
+    },
+    "siegesplatz": {
+     "mean_delay_s": {
+      "mean": 117.5,
+      "min": 117.5,
+      "max": 117.5
+     },
+     "trips": {
+      "mean": 695,
+      "min": 695,
+      "max": 695
+     }
+    },
+    "sw_arm": {
+     "mean_delay_s": {
+      "mean": 248.3,
+      "min": 248.3,
+      "max": 248.3
+     },
+     "trips": {
+      "mean": 220,
+      "min": 220,
+      "max": 220
+     }
+    }
+   },
+   "arrivals_in_window": {
+    "mean": 1742,
+    "min": 1742,
+    "max": 1742
+   },
+   "arrived": {
+    "mean": 1763,
+    "min": 1763,
+    "max": 1763
+   },
+   "bypass_street_trips": {
+    "Benjowskigasse": {
+     "mean": 97,
+     "min": 97,
+     "max": 97
+    },
+    "Ehrensteingasse": {
+     "mean": 27,
+     "min": 27,
+     "max": 27
+    },
+    "Eibengasse": {
+     "mean": 16,
+     "min": 16,
+     "max": 16
+    },
+    "Eisenhutgasse": {
+     "mean": 13,
+     "min": 13,
+     "max": 13
+    },
+    "Feitsingergasse": {
+     "mean": 12,
+     "min": 12,
+     "max": 12
+    },
+    "Haberlandtgasse": {
+     "mean": 114,
+     "min": 114,
+     "max": 114
+    },
+    "Heustadelgasse": {
+     "mean": 69,
+     "min": 69,
+     "max": 69
+    },
+    "Langobardenstraße": {
+     "mean": 420,
+     "min": 420,
+     "max": 420
+    },
+    "Oberdorfstraße": {
+     "mean": 250,
+     "min": 250,
+     "max": 250
+    },
+    "Pilotengasse": {
+     "mean": 113,
+     "min": 113,
+     "max": 113
+    },
+    "Rueberstraße": {
+     "mean": 8,
+     "min": 8,
+     "max": 8
+    },
+    "Zachgasse": {
+     "mean": 50,
+     "min": 50,
+     "max": 50
+    }
+   },
+   "car_trips_in_window": {
+    "mean": 1763,
+    "min": 1763,
+    "max": 1763
+   },
+   "forced_merges_per_cycle": {
+    "mean": 0.24,
+    "min": 0.24,
+    "max": 0.24
+   },
+   "forced_merges_sw_arm": {
+    "mean": 6,
+    "min": 6,
+    "max": 6
+   },
+   "max_queue_m": {
+    "aspernstrasse": {
+     "mean": 91,
+     "min": 91,
+     "max": 91
+    },
+    "biberhaufenweg_north": {
+     "mean": 365,
+     "min": 365,
+     "max": 365
+    },
+    "langobarden_west": {
+     "mean": 49,
+     "min": 49,
+     "max": 49
+    },
+    "siegesplatz": {
+     "mean": 174,
+     "min": 174,
+     "max": 174
+    },
+    "siegesplatz_exit_east": {
+     "mean": 0,
+     "min": 0,
+     "max": 0
+    },
+    "sw_arm_north": {
+     "mean": 58,
+     "min": 58,
+     "max": 58
+    },
+    "sw_arm_south": {
+     "mean": 74,
+     "min": 74,
+     "max": 74
+    }
+   },
+   "mean_delay_s": {
+    "mean": 128.0,
+    "min": 128.0,
+    "max": 128.0
+   },
+   "merges_sw_arm_by_position": {
+    "000-020m": {
+     "mean": 4,
+     "min": 4,
+     "max": 4
+    },
+    "020-040m": {
+     "mean": 1,
+     "min": 1,
+     "max": 1
+    },
+    "040-060m": {
+     "mean": 3,
+     "min": 3,
+     "max": 3
+    },
+    "060-080m": {
+     "mean": 4,
+     "min": 4,
+     "max": 4
+    },
+    "080-100m": {
+     "mean": 3,
+     "min": 3,
+     "max": 3
+    },
+    "100-120m": {
+     "mean": 1,
+     "min": 1,
+     "max": 1
+    }
+   },
+   "merges_sw_arm_total": {
+    "mean": 16,
+    "min": 16,
+    "max": 16
+   },
+   "queue_end_m_profile": {
+    "aspernstrasse": {
+     "07:25": {
+      "mean": 65,
+      "min": 65,
+      "max": 65
+     },
+     "07:30": {
+      "mean": 37,
+      "min": 37,
+      "max": 37
+     },
+     "07:35": {
+      "mean": 37,
+      "min": 37,
+      "max": 37
+     },
+     "07:40": {
+      "mean": 23,
+      "min": 23,
+      "max": 23
+     },
+     "07:45": {
+      "mean": 91,
+      "min": 91,
+      "max": 91
+     },
+     "07:50": {
+      "mean": 66,
+      "min": 66,
+      "max": 66
+     },
+     "07:55": {
+      "mean": 58,
+      "min": 58,
+      "max": 58
+     },
+     "08:00": {
+      "mean": 43,
+      "min": 43,
+      "max": 43
+     },
+     "08:05": {
+      "mean": 62,
+      "min": 62,
+      "max": 62
+     },
+     "08:10": {
+      "mean": 86,
+      "min": 86,
+      "max": 86
+     }
+    },
+    "biberhaufenweg_north": {
+     "07:25": {
+      "mean": 18,
+      "min": 18,
+      "max": 18
+     },
+     "07:30": {
+      "mean": 65,
+      "min": 65,
+      "max": 65
+     },
+     "07:35": {
+      "mean": 51,
+      "min": 51,
+      "max": 51
+     },
+     "07:40": {
+      "mean": 125,
+      "min": 125,
+      "max": 125
+     },
+     "07:45": {
+      "mean": 146,
+      "min": 146,
+      "max": 146
+     },
+     "07:50": {
+      "mean": 333,
+      "min": 333,
+      "max": 333
+     },
+     "07:55": {
+      "mean": 364,
+      "min": 364,
+      "max": 364
+     },
+     "08:00": {
+      "mean": 365,
+      "min": 365,
+      "max": 365
+     },
+     "08:05": {
+      "mean": 200,
+      "min": 200,
+      "max": 200
+     },
+     "08:10": {
+      "mean": 147,
+      "min": 147,
+      "max": 147
+     }
+    },
+    "langobarden_west": {
+     "07:25": {
+      "mean": 42,
+      "min": 42,
+      "max": 42
+     },
+     "07:30": {
+      "mean": 26,
+      "min": 26,
+      "max": 26
+     },
+     "07:35": {
+      "mean": 46,
+      "min": 46,
+      "max": 46
+     },
+     "07:40": {
+      "mean": 22,
+      "min": 22,
+      "max": 22
+     },
+     "07:45": {
+      "mean": 46,
+      "min": 46,
+      "max": 46
+     },
+     "07:50": {
+      "mean": 41,
+      "min": 41,
+      "max": 41
+     },
+     "07:55": {
+      "mean": 39,
+      "min": 39,
+      "max": 39
+     },
+     "08:00": {
+      "mean": 17,
+      "min": 17,
+      "max": 17
+     },
+     "08:05": {
+      "mean": 49,
+      "min": 49,
+      "max": 49
+     },
+     "08:10": {
+      "mean": 25,
+      "min": 25,
+      "max": 25
+     }
+    },
+    "siegesplatz": {
+     "07:25": {
+      "mean": 110,
+      "min": 110,
+      "max": 110
+     },
+     "07:30": {
+      "mean": 51,
+      "min": 51,
+      "max": 51
+     },
+     "07:35": {
+      "mean": 118,
+      "min": 118,
+      "max": 118
+     },
+     "07:40": {
+      "mean": 103,
+      "min": 103,
+      "max": 103
+     },
+     "07:45": {
+      "mean": 140,
+      "min": 140,
+      "max": 140
+     },
+     "07:50": {
+      "mean": 135,
+      "min": 135,
+      "max": 135
+     },
+     "07:55": {
+      "mean": 117,
+      "min": 117,
+      "max": 117
+     },
+     "08:00": {
+      "mean": 174,
+      "min": 174,
+      "max": 174
+     },
+     "08:05": {
+      "mean": 148,
+      "min": 148,
+      "max": 148
+     },
+     "08:10": {
+      "mean": 167,
+      "min": 167,
+      "max": 167
+     }
+    },
+    "siegesplatz_exit_east": {
+     "07:25": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "07:30": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "07:35": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "07:40": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "07:45": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "07:50": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "07:55": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "08:00": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "08:05": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     },
+     "08:10": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+     }
+    },
+    "sw_arm_north": {
+     "07:25": {
+      "mean": 37,
+      "min": 37,
+      "max": 37
+     },
+     "07:30": {
+      "mean": 52,
+      "min": 52,
+      "max": 52
+     },
+     "07:35": {
+      "mean": 58,
+      "min": 58,
+      "max": 58
+     },
+     "07:40": {
+      "mean": 37,
+      "min": 37,
+      "max": 37
+     },
+     "07:45": {
+      "mean": 30,
+      "min": 30,
+      "max": 30
+     },
+     "07:50": {
+      "mean": 24,
+      "min": 24,
+      "max": 24
+     },
+     "07:55": {
+      "mean": 58,
+      "min": 58,
+      "max": 58
+     },
+     "08:00": {
+      "mean": 38,
+      "min": 38,
+      "max": 38
+     },
+     "08:05": {
+      "mean": 38,
+      "min": 38,
+      "max": 38
+     },
+     "08:10": {
+      "mean": 44,
+      "min": 44,
+      "max": 44
+     }
+    },
+    "sw_arm_south": {
+     "07:25": {
+      "mean": 74,
+      "min": 74,
+      "max": 74
+     },
+     "07:30": {
+      "mean": 44,
+      "min": 44,
+      "max": 44
+     },
+     "07:35": {
+      "mean": 16,
+      "min": 16,
+      "max": 16
+     },
+     "07:40": {
+      "mean": 30,
+      "min": 30,
+      "max": 30
+     },
+     "07:45": {
+      "mean": 32,
+      "min": 32,
+      "max": 32
+     },
+     "07:50": {
+      "mean": 44,
+      "min": 44,
+      "max": 44
+     },
+     "07:55": {
+      "mean": 45,
+      "min": 45,
+      "max": 45
+     },
+     "08:00": {
+      "mean": 73,
+      "min": 73,
+      "max": 73
+     },
+     "08:05": {
+      "mean": 65,
+      "min": 65,
+      "max": 65
+     },
+     "08:10": {
+      "mean": 31,
+      "min": 31,
+      "max": 31
+     }
+    }
+   },
+   "residential_vkt": {
+    "mean": 229.8,
+    "min": 229.8,
+    "max": 229.8
+   },
+   "total_delay_veh_h": {
+    "mean": 62.7,
+    "min": 62.7,
+    "max": 62.7
+   },
+   "transit_mean_travel_s": {
+    "25": {
+     "mean": 278.4,
+     "min": 278.4,
+     "max": 278.4
+    },
+    "26A": {
+     "mean": 271.3,
+     "min": 271.3,
+     "max": 271.3
+    },
+    "92A": {
+     "mean": 370.8,
+     "min": 370.8,
+     "max": 370.8
+    },
+    "93A": {
+     "mean": 365.4,
+     "min": 365.4,
+     "max": 365.4
+    },
+    "97A": {
+     "mean": 409.7,
+     "min": 409.7,
+     "max": 409.7
+    },
+    "98A": {
+     "mean": 407.9,
+     "min": 407.9,
+     "max": 407.9
+    }
+   },
+   "trips_through_main_junction": {
+    "mean": 1281,
+    "min": 1281,
+    "max": 1281
+   },
+   "unfinished": {
+    "mean": 0,
+    "min": 0,
+    "max": 0
+   }
+  }
+ },
+ "per_seed": {
+  "3876": {
+   "model_check": {
+    "ways": {
+     "siegesplatz_to_north_west": {
+      "direct": 609
+     }
+    },
+    "teleports": 0,
+    "bus_teleports": 0,
+    "bus_teleport_places": [],
+    "teleports_by_reason": {},
+    "stands_over_120s": 0,
+    "stands_over_limit": 0,
+    "stands_over_limit_top_places": {},
+    "_stands_over_limit": "standing still longer than 120 s, or behind a signal longer than its cycle + 10 s",
+    "junction_blockers": {
+     "ignore_after_s": 30,
+     "main_junction": 0,
+     "police_zebra_junction": 3,
+     "other_junctions": 67,
+     "other_junctions_top_places": {
+      "1905931555": 20,
+      "28150536": 11,
+      "5384191825": 10,
+      "cluster_13351099499_13351099500": 7,
+      "90193061": 6
+     },
+     "_why": "ASSUMED: vehicles that stood this long inside a junction, whole run, waits at a red inside the junction included; from then on other vehicles no longer wait for them"
+    }
+   },
+   "signal_design": {
+    "main_cycle_s": 135.0,
+    "longest_car_red_s": 105,
+    "longest_car_red_movement": "E_S",
+    "car_red_by_group_s": {
+     "N_S": 75,
+     "N_E": 75,
+     "E_N": 75,
+     "E_S": 105,
+     "S_E": 105,
+     "S_N": 104
+    },
+    "longest_car_red_in_run_s": 105.0,
+    "cars_waiting_over_one_cycle": 0,
+    "cars_waiting_over_one_cycle_by_approach": {}
+   },
+   "traffic": {
+    "car_trips_in_window": 1763,
+    "arrived": 1763,
+    "arrivals_in_window": 1742,
+    "unfinished": 0,
+    "mean_delay_s": 128.0,
+    "total_delay_veh_h": 62.7,
+    "trips_through_main_junction": 1281,
+    "approach_delay": {
+     "aspernstrasse": {
+      "trips": 366,
+      "mean_delay_s": 96.5
+     },
+     "siegesplatz": {
+      "trips": 695,
+      "mean_delay_s": 117.5
+     },
+     "sw_arm": {
+      "trips": 220,
+      "mean_delay_s": 248.3
+     }
+    },
+    "max_queue_m": {
+     "siegesplatz": 174,
+     "aspernstrasse": 91,
+     "sw_arm_south": 74,
+     "siegesplatz_exit_east": 0,
+     "sw_arm_north": 58,
+     "biberhaufenweg_north": 365,
+     "langobarden_west": 49
+    },
+    "queue_end_m_profile": {
+     "aspernstrasse": {
+      "07:25": 65,
+      "07:30": 37,
+      "07:35": 37,
+      "07:40": 23,
+      "07:45": 91,
+      "07:50": 66,
+      "07:55": 58,
+      "08:00": 43,
+      "08:05": 62,
+      "08:10": 86
+     },
+     "siegesplatz": {
+      "07:25": 110,
+      "07:30": 51,
+      "07:35": 118,
+      "07:40": 103,
+      "07:45": 140,
+      "07:50": 135,
+      "07:55": 117,
+      "08:00": 174,
+      "08:05": 148,
+      "08:10": 167
+     },
+     "sw_arm_north": {
+      "07:25": 37,
+      "07:30": 52,
+      "07:35": 58,
+      "07:40": 37,
+      "07:45": 30,
+      "07:50": 24,
+      "07:55": 58,
+      "08:00": 38,
+      "08:05": 38,
+      "08:10": 44
+     },
+     "sw_arm_south": {
+      "07:25": 74,
+      "07:30": 44,
+      "07:35": 16,
+      "07:40": 30,
+      "07:45": 32,
+      "07:50": 44,
+      "07:55": 45,
+      "08:00": 73,
+      "08:05": 65,
+      "08:10": 31
+     },
+     "biberhaufenweg_north": {
+      "07:25": 18,
+      "07:30": 65,
+      "07:35": 51,
+      "07:40": 125,
+      "07:45": 146,
+      "07:50": 333,
+      "07:55": 364,
+      "08:00": 365,
+      "08:05": 200,
+      "08:10": 147
+     },
+     "langobarden_west": {
+      "07:25": 42,
+      "07:30": 26,
+      "07:35": 46,
+      "07:40": 22,
+      "07:45": 46,
+      "07:50": 41,
+      "07:55": 39,
+      "08:00": 17,
+      "08:05": 49,
+      "08:10": 25
+     },
+     "siegesplatz_exit_east": {
+      "07:25": 0,
+      "07:30": 0,
+      "07:35": 0,
+      "07:40": 0,
+      "07:45": 0,
+      "07:50": 0,
+      "07:55": 0,
+      "08:00": 0,
+      "08:05": 0,
+      "08:10": 0
+     }
+    },
+    "forced_merges_sw_arm": 6,
+    "merges_sw_arm_by_position": {
+     "000-020m": 4,
+     "020-040m": 1,
+     "040-060m": 3,
+     "060-080m": 4,
+     "080-100m": 3,
+     "100-120m": 1
+    },
+    "merges_sw_arm_total": 16,
+    "forced_merges_per_cycle": 0.24,
+    "transit_mean_travel_s": {
+     "25": 278.4,
+     "26A": 271.3,
+     "92A": 370.8,
+     "93A": 365.4,
+     "97A": 409.7,
+     "98A": 407.9
+    },
+    "bypass_street_trips": {
+     "Benjowskigasse": 97,
+     "Ehrensteingasse": 27,
+     "Eibengasse": 16,
+     "Eisenhutgasse": 13,
+     "Feitsingergasse": 12,
+     "Haberlandtgasse": 114,
+     "Heustadelgasse": 69,
+     "Langobardenstraße": 420,
+     "Oberdorfstraße": 250,
+     "Pilotengasse": 113,
+     "Rueberstraße": 8,
+     "Zachgasse": 50
+    },
+    "residential_vkt": 229.8
+   },
+   "people": {
+    "crossing_length_m": {
+     ":siegesplatz_junction_c0": 13.1,
+     ":siegesplatz_junction_c1": 18.2,
+     ":siegesplatz_junction_c3": 23.6,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": 1.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": 1.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 6.8,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": 1.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 12.3,
+     ":police_zebra_c0": 11.5,
+     ":13120839215_c0": 6.8,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c0": 1.0,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": 1.0,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": 10.3,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c3": 1.0,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c4": 1.0,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c5": 6.4,
+     ":cluster_13522633411_13522633412_4964998329_c0": 16.0,
+     ":13368083480_c0": 17.8,
+     ":11032330375_c0": 4.1,
+     ":11032330375_c1": 5.0,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 8.8,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 7.2,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 10.3
+    },
+    "ped_wait_mean_s": {
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 12.2,
+     ":13120839215_c0": 0.8,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 31.7,
+     ":siegesplatz_junction_c3": 36.1,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 0.0,
+     ":police_zebra_c0": 21.3,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": 0.0,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 15.4,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": 0.0,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": 0.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": 0.0,
+     ":siegesplatz_junction_c1": 44.5,
+     ":siegesplatz_junction_c0": 35.3,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": 0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 0.0
+    },
+    "ped_wait_max_s": {
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 27.0,
+     ":13120839215_c0": 30.0,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 59.0,
+     ":siegesplatz_junction_c3": 92.5,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 1.5,
+     ":police_zebra_c0": 60.5,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": 1.0,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 59.5,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": 1.5,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": 0.5,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": 0.5,
+     ":siegesplatz_junction_c1": 112.5,
+     ":siegesplatz_junction_c0": 109.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": 0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 0.5
+    },
+    "child_wait_mean_s": {
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 12.2,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 31.7,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 15.4,
+     ":police_zebra_c0": 22.6,
+     ":13120839215_c0": 1.3,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": 0.0,
+     ":siegesplatz_junction_c3": 36.9,
+     ":siegesplatz_junction_c1": 36.4,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": 0.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 0.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": 0
+    },
+    "ped_wait_p95_s": {
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 26.1,
+     ":13120839215_c0": 2.0,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 58.2,
+     ":siegesplatz_junction_c3": 86.5,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 0.0,
+     ":police_zebra_c0": 51.8,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": 0.0,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 55.5,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": 0.0,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": 0.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": 0.0,
+     ":siegesplatz_junction_c1": 101.5,
+     ":siegesplatz_junction_c0": 90.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": 0.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 0.0
+    },
+    "child_seconds_waiting": {
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 1170,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 1142,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 1496,
+     ":police_zebra_c0": 1695,
+     ":13120839215_c0": 144,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": 1,
+     ":siegesplatz_junction_c3": 4391,
+     ":siegesplatz_junction_c1": 2658,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": 0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": 0
+    },
+    "longest_ped_red_s": {
+     ":siegesplatz_junction_c0": 110,
+     ":siegesplatz_junction_c1": 113,
+     ":siegesplatz_junction_c3": 91,
+     ":police_zebra_c0": 54,
+     ":13368083480_c0": 54,
+     ":5384191824_c0": 54,
+     ":692205585_c0": 54,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 27,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c0": 60,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 60,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 60,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c1": 52
+    },
+    "police_officer_stops": null,
+    "turner_wait_at_zebra_veh_s": {
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 324.0,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 40.5
+    },
+    "bus_at_stop_during_officer_stop_s": 0.0,
+    "officer_stops_with_bus_at_stop": 0,
+    "crossing_blocked_at_ped_green": {
+     "nw_s_turning_conflicts_c3": 107,
+     "green_phases": 23,
+     "share_green_phases_blocked": 0.826,
+     "vehicle_s_on_crossing_during_green": 404.0,
+     "vehicle_s_by_direction": {
+      "southbound": 404.0,
+      "northbound_or_other": 0
+     },
+     "share_green_phases_blocked_by_direction": {
+      "southbound": 0.826,
+      "northbound_or_other": 0.0
+     },
+     "children_crossing_while_blocked": 105,
+     "box_vehicle_s_from_sw_spillback": 405.0
+    },
+    "sw_crossing_at_green_onset": {
+     "green_phases": 23,
+     "at_onset": {
+      "share_greens_with_vehicles_standing": 0.0,
+      "share_by_cause": {
+       "spillback_south": 0.0,
+       "follow_in_siegesplatz": 0.0,
+       "follow_in_north": 0.0,
+       "follow_in_other": 0.0,
+       "slip_lane_or_north": 0.0,
+       "other": 0.0
+      },
+      "primary_cause_share": {
+       "spillback_south": 0.0,
+       "follow_in_siegesplatz": 0.0,
+       "follow_in_north": 0.0,
+       "follow_in_other": 0.0,
+       "slip_lane_or_north": 0.0,
+       "other": 0.0
+      },
+      "standing_vehicles_by_cause": {
+       "spillback_south": 0,
+       "follow_in_siegesplatz": 0,
+       "follow_in_north": 0,
+       "follow_in_other": 0,
+       "slip_lane_or_north": 0,
+       "other": 0
+      },
+      "share_any_vehicle_on_crossing": 0.0
+     },
+     "during_green": {
+      "share_greens_with_vehicles_standing": 0.043,
+      "share_by_cause": {
+       "spillback_south": 0.043,
+       "follow_in_siegesplatz": 0.0,
+       "follow_in_north": 0.0,
+       "follow_in_other": 0.0,
+       "slip_lane_or_north": 0.0,
+       "other": 0.0
+      },
+      "primary_cause_share": {
+       "spillback_south": 0.043,
+       "follow_in_siegesplatz": 0.0,
+       "follow_in_north": 0.0,
+       "follow_in_other": 0.0,
+       "slip_lane_or_north": 0.0,
+       "other": 0.0
+      },
+      "standing_vehicles_by_cause": {
+       "spillback_south": 1,
+       "follow_in_siegesplatz": 0,
+       "follow_in_north": 0,
+       "follow_in_other": 0,
+       "slip_lane_or_north": 0,
+       "other": 0
+      }
+     },
+     "southbound_spillback_s": {
+      "merge_or_stop": 0,
+      "beyond_biberhaufenweg_junction": 0,
+      "box_only": 240.5
+     },
+     "southbound_spillback_head_m_histogram_s": {
+      "000": 240.5
+     },
+     "through_lane_courtesy_stops": 3,
+     "through_lane_courtesy_stop_s": 46.5,
+     "southbound_queue_at_onset": {
+      "greens": 0,
+      "head_beyond_biberhaufenweg_junction": 0,
+      "head_on_sw_arm_merge_or_stop": 0,
+      "head_m_mean": null
+     },
+     "sight_blocked": {
+      "share_greens_bus_or_truck_on_slip_lane": 0.0,
+      "greens": 0,
+      "seconds_until_clear_mean": null,
+      "seconds_until_clear_max": null
+     }
+    },
+    "children": {
+     "per_crossing": {
+      ":11032330375_c0": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":11032330375_c1": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":13120839215_c0": {
+       "children": 114,
+       "people": 238,
+       "conflicts": 1,
+       "conflicts_turning": 0,
+       "conflicts_straight": 1,
+       "conflicts_per_100_children": 0.9,
+       "conflicts_with_children": 1,
+       "conflicts_by_movement": {
+        "-1424798761#1>-1424798761#0 (straight)": 1
+       },
+       "conflicts_with_children_by_movement": {
+        "-1424798761#1>-1424798761#0 (straight)": 1
+       },
+       "conflicts_by_10_min": {
+        "07:50": 1
+       },
+       "child_kerb_wait_median_s": 0.0,
+       "child_kerb_wait_p95_s": 5.1,
+       "share_children_fully_protected": 0.0
+      },
+      ":13368083480_c0": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "greens": 33,
+       "waiting_at_green_start_mean": 0,
+       "waiting_at_green_start_max": 0,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 13,
+       "share_children_fully_protected": null
+      },
+      ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": {
+       "children": 36,
+       "people": 36,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": 0.0,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": 30.75,
+       "child_kerb_wait_p95_s": 58.2,
+       "greens": 41,
+       "waiting_at_green_start_mean": 0.05,
+       "waiting_at_green_start_max": 2,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 0.0
+      },
+      ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": {
+       "children": 96,
+       "people": 96,
+       "conflicts": 3,
+       "conflicts_turning": 1,
+       "conflicts_straight": 2,
+       "conflicts_per_100_children": 3.1,
+       "conflicts_with_children": 3,
+       "conflicts_by_movement": {
+        "-29281228#3>89038709#0 (turning)": 1,
+        "-89038706#4>29281228#3 (straight)": 2
+       },
+       "conflicts_with_children_by_movement": {
+        "-29281228#3>89038709#0 (turning)": 1,
+        "-89038706#4>29281228#3 (straight)": 2
+       },
+       "conflicts_by_10_min": {
+        "07:30": 3
+       },
+       "child_kerb_wait_median_s": 15.0,
+       "child_kerb_wait_p95_s": 26.1,
+       "greens": 82,
+       "waiting_at_green_start_mean": 0.23,
+       "waiting_at_green_start_max": 3,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 0.0
+      },
+      ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": {
+       "children": 97,
+       "people": 97,
+       "conflicts": 2,
+       "conflicts_turning": 2,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": 2.1,
+       "conflicts_with_children": 2,
+       "conflicts_by_movement": {
+        "-89038706#4>172838924#2 (turning)": 2
+       },
+       "conflicts_with_children_by_movement": {
+        "-89038706#4>172838924#2 (turning)": 2
+       },
+       "conflicts_by_10_min": {
+        "07:50": 1,
+        "08:00": 1
+       },
+       "child_kerb_wait_median_s": 1.0,
+       "child_kerb_wait_p95_s": 55.5,
+       "greens": 41,
+       "waiting_at_green_start_mean": 0.02,
+       "waiting_at_green_start_max": 1,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 0.0
+      },
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": {
+       "children": 18,
+       "people": 72,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": 0.0,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": 0.0,
+       "child_kerb_wait_p95_s": 0.1,
+       "greens": 0,
+       "waiting_at_green_start_mean": null,
+       "waiting_at_green_start_max": null,
+       "left_over_per_green_mean": null,
+       "left_over_per_green_max": null,
+       "share_greens_with_left_over": null,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 1.0
+      },
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": {
+       "children": 18,
+       "people": 44,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": 0.0,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": 0.0,
+       "child_kerb_wait_p95_s": 0.0,
+       "greens": 0,
+       "waiting_at_green_start_mean": null,
+       "waiting_at_green_start_max": null,
+       "left_over_per_green_mean": null,
+       "left_over_per_green_max": null,
+       "share_greens_with_left_over": null,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 1.0
+      },
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": {
+       "children": 22,
+       "people": 25,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": 0.0,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": 0.0,
+       "child_kerb_wait_p95_s": 0.0,
+       "greens": 0,
+       "waiting_at_green_start_mean": null,
+       "waiting_at_green_start_max": null,
+       "left_over_per_green_mean": null,
+       "left_over_per_green_max": null,
+       "share_greens_with_left_over": null,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 0.0
+      },
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": {
+       "children": 52,
+       "people": 254,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": 0.0,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": 0.0,
+       "child_kerb_wait_p95_s": 0.0,
+       "greens": 0,
+       "waiting_at_green_start_mean": null,
+       "waiting_at_green_start_max": null,
+       "left_over_per_green_mean": null,
+       "left_over_per_green_max": null,
+       "share_greens_with_left_over": null,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 1.0
+      },
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": {
+       "children": 24,
+       "people": 169,
+       "conflicts": 71,
+       "conflicts_turning": 66,
+       "conflicts_straight": 5,
+       "conflicts_per_100_children": 295.8,
+       "conflicts_with_children": 8,
+       "conflicts_by_movement": {
+        "-4895013#1>-773655062 (turning)": 14,
+        "-30154525#0>4895013#1 (turning)": 25,
+        "773655062>4895013#1 (turning)": 21,
+        "-1424798761#0>4895013#1 (straight)": 4,
+        "-4895013#1>30154525#0 (turning)": 6,
+        "-4895013#1>1424798761#0 (straight)": 1
+       },
+       "conflicts_with_children_by_movement": {
+        "-30154525#0>4895013#1 (turning)": 4,
+        "-4895013#1>-773655062 (turning)": 1,
+        "-4895013#1>30154525#0 (turning)": 1,
+        "773655062>4895013#1 (turning)": 2
+       },
+       "conflicts_by_10_min": {
+        "07:20": 14,
+        "07:30": 15,
+        "07:40": 17,
+        "07:50": 17,
+        "08:00": 8
+       },
+       "child_kerb_wait_median_s": 0.0,
+       "child_kerb_wait_p95_s": 0.0,
+       "greens": 0,
+       "waiting_at_green_start_mean": null,
+       "waiting_at_green_start_max": null,
+       "left_over_per_green_mean": null,
+       "left_over_per_green_max": null,
+       "share_greens_with_left_over": null,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 0.0
+      },
+      ":cluster_13522633411_13522633412_4964998329_c0": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "greens": 34,
+       "waiting_at_green_start_mean": 0,
+       "waiting_at_green_start_max": 0,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": null
+      },
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c0": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": {
+       "children": 0,
+       "people": 170,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": {
+       "children": 0,
+       "people": 259,
+       "conflicts": 8,
+       "conflicts_turning": 8,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {
+        "30154525#2>-679519698#2 (turning)": 2,
+        "1342549055>-679519698#2 (turning)": 6
+       },
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {
+        "07:20": 1,
+        "07:40": 1,
+        "07:50": 1,
+        "08:00": 5
+       },
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c3": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c4": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c5": {
+       "children": 0,
+       "people": 0,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "share_children_fully_protected": null
+      },
+      ":police_zebra_c0": {
+       "children": 75,
+       "people": 311,
+       "conflicts": 2,
+       "conflicts_turning": 0,
+       "conflicts_straight": 2,
+       "conflicts_per_100_children": 2.7,
+       "conflicts_with_children": 1,
+       "conflicts_by_movement": {
+        "30154525#0>30154525#0_s (straight)": 2
+       },
+       "conflicts_with_children_by_movement": {
+        "30154525#0>30154525#0_s (straight)": 1
+       },
+       "conflicts_by_10_min": {
+        "07:40": 1,
+        "07:50": 1
+       },
+       "child_kerb_wait_median_s": 9.0,
+       "child_kerb_wait_p95_s": 53.1,
+       "greens": 45,
+       "waiting_at_green_start_mean": 2.44,
+       "waiting_at_green_start_max": 33,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 5,
+       "share_children_fully_protected": 1.0
+      },
+      ":siegesplatz_junction_c0": {
+       "children": 0,
+       "people": 44,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": null,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": null,
+       "child_kerb_wait_p95_s": null,
+       "greens": 22,
+       "waiting_at_green_start_mean": 0.05,
+       "waiting_at_green_start_max": 1,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": null
+      },
+      ":siegesplatz_junction_c1": {
+       "children": 73,
+       "people": 153,
+       "conflicts": 0,
+       "conflicts_turning": 0,
+       "conflicts_straight": 0,
+       "conflicts_per_100_children": 0.0,
+       "conflicts_with_children": 0,
+       "conflicts_by_movement": {},
+       "conflicts_with_children_by_movement": {},
+       "conflicts_by_10_min": {},
+       "child_kerb_wait_median_s": 28.5,
+       "child_kerb_wait_p95_s": 92.9,
+       "greens": 22,
+       "waiting_at_green_start_mean": 2.14,
+       "waiting_at_green_start_max": 14,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 0.945
+      },
+      ":siegesplatz_junction_c3": {
+       "children": 119,
+       "people": 177,
+       "conflicts": 68,
+       "conflicts_turning": 0,
+       "conflicts_straight": 68,
+       "conflicts_per_100_children": 57.1,
+       "conflicts_with_children": 46,
+       "conflicts_by_movement": {
+        "36504292#0>85704885 (straight)": 68
+       },
+       "conflicts_with_children_by_movement": {
+        "36504292#0>85704885 (straight)": 46
+       },
+       "conflicts_by_10_min": {
+        "07:20": 16,
+        "07:30": 15,
+        "07:40": 16,
+        "07:50": 9,
+        "08:00": 12
+       },
+       "child_kerb_wait_median_s": 40.0,
+       "child_kerb_wait_p95_s": 86.5,
+       "greens": 23,
+       "waiting_at_green_start_mean": 2.65,
+       "waiting_at_green_start_max": 12,
+       "left_over_per_green_mean": 0,
+       "left_over_per_green_max": 0,
+       "share_greens_with_left_over": 0.0,
+       "greens_with_car_standing_on_crossing_at_start": 0,
+       "share_children_fully_protected": 0.0
+      }
+     },
+     "own_line": {
+      "loewenschule": {
+       "people": 229,
+       "children": 229,
+       "conflicts": 5,
+       "conflicts_with_children": 5,
+       "child_kerb_wait_mean_s": 16.6
+      }
+     },
+     "people_stuck": {},
+     "used_but_not_counted": {},
+     "child_crossings": 515,
+     "conflicts": 150,
+     "conflicts_turning": 74,
+     "conflicts_per_100_children": 29.1,
+     "share_children_fully_protected": 0.45
+    },
+    "crossings_observed": {
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 96,
+     ":13120839215_c0": 238,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 36,
+     ":siegesplatz_junction_c3": 177,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 169,
+     ":police_zebra_c0": 311,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5": 254,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 97,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1": 170,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": 259,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0": 72,
+     ":siegesplatz_junction_c1": 153,
+     ":siegesplatz_junction_c0": 44,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c2": 44,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 25
+    },
+    "conflict_exposure_entries": {
+     ":siegesplatz_junction_c0": 112,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": 73,
+     ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2": 10,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6": 2,
+     ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": 9,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5": 3,
+     ":siegesplatz_junction_c1": 6,
+     ":police_zebra_c0": 2,
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7": 2,
+     ":siegesplatz_junction_c3": 2
+    },
+    "box_blocking_veh_s": 350.5,
+    "box_blocking_with_people_veh_s": 350.5,
+    "frontage_speed": {
+     "n": 995,
+     "v85": 43.1,
+     "mean": 32.9,
+     "above_30": 0.644,
+     "above_40": 0.254,
+     "above_50": 0.036,
+     "by_direction": {
+      "sw_southbound": {
+       "n": 370,
+       "v85": 38.4,
+       "mean": 33.6,
+       "above_30": 0.881,
+       "above_40": 0.086,
+       "above_50": 0.0
+      },
+      "b3_westbound": {
+       "n": 715,
+       "v85": 45.5,
+       "mean": 32.1,
+       "above_30": 0.538,
+       "above_40": 0.313,
+       "above_50": 0.05
+      },
+      "nw_approach": {
+       "n": 374,
+       "v85": 46.9,
+       "mean": 37.6,
+       "above_30": 0.794,
+       "above_40": 0.551,
+       "above_50": 0.053
+      },
+      "b3_eastbound": {
+       "n": 280,
+       "v85": 39.2,
+       "mean": 35.1,
+       "above_30": 0.914,
+       "above_40": 0.104,
+       "above_50": 0.0
+      }
+     }
+    }
+   },
+   "place": {
+    "noise_proxy_dBA_frontage": 59.4,
+    "frontage_flow_veh_h": 1156,
+    "asphalt_to_people_m2": 0,
+    "new_trees": 0,
+    "notes": "today"
+   }
+  }
+ },
+ "way_choice": {
+  "heldenplatz_5702": {
+   "teen": {
+    "police_zebra": {
+     "length_m": 443.1,
+     "wait_s": 22.8,
+     "total_s": 339.3,
+     "crossings": [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c0",
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6",
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5",
+      ":police_zebra_c0",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2"
+     ],
+     "share": 1.0
+    }
+   }
+  },
+  "north_on_foot": {
+   "teen": {
+    "police_zebra": {
+     "length_m": 610.0,
+     "wait_s": 22.8,
+     "total_s": 458.5,
+     "crossings": [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6",
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5",
+      ":police_zebra_c0",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2"
+     ],
+     "share": 1.0
+    }
+   }
+  },
+  "siegesplatz_west": {
+   "teen": {
+    "siegesplatz": {
+     "length_m": 660.2,
+     "wait_s": 49.4,
+     "total_s": 521.0,
+     "crossings": [
+      ":siegesplatz_junction_c1",
+      ":13120839215_c0",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2"
+     ],
+     "share": 0.823
+    },
+    "police_zebra": {
+     "length_m": 763.8,
+     "wait_s": 67.7,
+     "total_s": 613.3,
+     "crossings": [
+      ":siegesplatz_junction_c0",
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6",
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5",
+      ":police_zebra_c0",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2"
+     ],
+     "share": 0.177
+    }
+   }
+  },
+  "tram_25": {
+   "child": {
+    "langobardenstrasse": {
+     "length_m": 242.1,
+     "wait_s": 24.6,
+     "total_s": 235.1,
+     "crossings": [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6",
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5",
+      ":police_zebra_c0",
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3"
+     ],
+     "share": 0.528
+    },
+    "park": {
+     "length_m": 236.1,
+     "wait_s": 36.5,
+     "total_s": 241.8,
+     "crossings": [
+      ":siegesplatz_junction_c3"
+     ],
+     "share": 0.472
+    }
+   },
+   "teen": {
+    "police_zebra": {
+     "length_m": 543.9,
+     "wait_s": 22.8,
+     "total_s": 411.3,
+     "crossings": [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c5",
+      ":police_zebra_c0",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c1",
+      ":cluster_1821317081_1976706810_31900571_7159337129_#1more_c2"
+     ],
+     "share": 1.0
+    }
+   }
+  }
+ },
+ "volksschule_crossing_choice": {
+  "main_junction_share": 0.544,
+  "first_run_share": 0.5,
+  "wait_difference_change_s": -14.7,
+  "at_first_run_share": {
+   "main_junction_share": 0.5,
+   "share_children_fully_protected": {
+    "mean": 0.46,
+    "min": 0.459,
+    "max": 0.459
+   },
+   "conflicts_per_100_children": {
+    "mean": 28.6,
+    "min": 28.6,
+    "max": 28.6
+   }
+  }
+ }
+}

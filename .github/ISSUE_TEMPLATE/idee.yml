@@ -1,0 +1,30 @@
+name: "💡 Neue Idee für die Kreuzung"
+description: "Einen konkreten Umbau-, Ampel-, Schutzweg- oder Begrünungsvorschlag einreichen"
+title: "[Idee] "
+labels: ["idee"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deinen Vorschlag! Wir prüfen Ideen nach denselben Maßstäben (Schulwegsicherheit, Busse, Autos, Ausweichverkehr).
+  - type: textarea
+    id: idea
+    attributes:
+      label: Was genau soll sich ändern?
+      placeholder: "z. B. Ampelphase anpassen, Schutzweg verlegen, Spur rückbauen, Radweg trennen, Bäume pflanzen ..."
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Wo genau?
+      placeholder: "z. B. Asperner Heldenplatz vor der Volksschule, Biberhaufenweg bei der Haltestelle, Siegesplatz ..."
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoff
+    attributes:
+      label: Welches Problem löst es – und wo vermutest du mögliche Nachteile?
+      placeholder: "Optional: Was könnte für Kinder, Busse oder Anrainer:innen besser oder schwieriger werden?"
+    validations:
+      required: false

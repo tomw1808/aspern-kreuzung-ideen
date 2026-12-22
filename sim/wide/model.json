@@ -1,0 +1,664 @@
+{
+ "_note": "Wide-model zones, measurement points and demand assumptions. Edge ids come from sim/wide/build/<concept>/net.xml (OSM way ids). Every number marked ASSUMED is a guess to be replaced by Thomas's site counts (data/observation-protocol.md section 7a).",
+ "against_arrow": {
+  "_note": "Behaviour, not layout: cars use a lane against its sign. SEEN by Thomas, not counted (18 Dec 2026): \"most cars go straight on two lanes here next to the BP petrol station\"; \"the cars in reality just drive however they please and they please to go straight\", \"because the junction is extremely inviting to go straight\". No share is set: SUMO's drivers choose the lane by the queue. build.py opens the connection to cars and writes against_arrow.json beside the network, so that a drawing keeps the sign. Off: \"on\": false here, or behaviour.against_arrow false in a variant; the connection then stays for buses.",
+  "on": true,
+  "places": [
+   {"name": "Aspernstraße to Erzherzog-Karl-Straße, at the petrol station", "from": "-1324721875", "from_lane": 0,
+    "to": "23410161#0", "to_lane": 0, "legal_for": ["bus"], "sign": ["half right + right, buses also straight on", "straight on", "left"]}
+  ]
+ },
+ "late_lane_choice_edge_ASSUMED": {
+  "edge": "85704885",
+  "_note": "Late and very-late lane choosers (behaviour.late_lane_choice_share, very_late_lane_choice_share) are drawn only for OD pairs whose free-flow car path uses the SW arm southbound, where Thomas observed the late lane choice (notes 5 and 19). On other approaches with exact lane connections two late choosers could stand side by side at the stop line, each in the other's lane, until teleport (north approach, seed 3876)."
+ },
+ "pedestrian_demand_ASSUMED": {
+  "_note": "Interim school-rush pedestrian demand after Thomas notes 26-29, ASSUMED until the counts. Departures 07:00-08:10; the model starts at 07:10, so the 07:00-07:10 share starts in its first 2 minutes. Volksschule: 400 children (Thomas: 16 classes x 25; the school's own site says 14 classes and a pre-school class). A share comes by bus or tram (pt_share) and is released in bursts at the stops (pt_bursts); the rest walk from home, split between the main-junction class_* groups (main_junction_share, Thomas note 28: about half) and the southern zebras (side zebras and police zebra in today's 220:200 ratio). Parents walk with child groups at child speed, in proportion. Gymnasium (AHS Heustadelgasse, 430 m south): Thomas note 29, 25 x 4 classes x 8 years = 800 less dropout, 740; about half of them (pass_share 0.5, Thomas 18 Dec 2026: fewer people live south of the school towards the Lobau, so most come from the north) come from the north, 370. Of them 86 ride past on the 93A and 98A to the stops at the school (Aspern Sportplatz, Heustadelgasse/Schule) and are not in the model; 284 pass here on foot: 210 from the stops and 74 from the homes in the north. All ASSUMED, nothing of it is counted; how the 86 follow from the timetable is in pt_bursts_ASSUMED. Adults (flows.csv pedestrian rows) walk uniformly at their 30-minute rate over the whole window. No e-scooters.",
+  "scenario": "school_rush",
+  "window": ["07:00", "08:10"],
+  "school_profile": [["07:00", "07:30", 0.15], ["07:30", "07:45", 0.25], ["07:45", "08:00", 0.50], ["08:00", "08:10", 0.10]],
+  "gymnasium_profile": [["07:00", "07:30", 0.15], ["07:30", "07:45", 0.35], ["07:45", "07:55", 0.45], ["07:55", "08:10", 0.05]],
+  "volksschule_children": 400,
+  "volksschule_pt_share": 0.3,
+  "volksschule_main_junction_share": 0.5,
+  "crossing_choice": {"_note": "Thomas note 28: families avoid the light when the police zebra is faster. For a concept other than today, the school-rush window runs once at the base share, then once more at share = base - families_with_choice x shift_per_10s x dW / 10 s, capped. dW = (main-route wait - southern-route wait) in the concept minus the same in today's result (mean child kerb wait; main route: c1, or c3 plus c2; southern route: police zebra and side zebras; weighted by children). One rerun, no iteration. ASSUMED.",
+                      "families_with_choice": 0.6, "shift_per_10s": 0.05, "share_min": 0.3, "share_max": 0.7,
+                      "main_route": [[":siegesplatz_junction_c1"], [":siegesplatz_junction_c3"]],
+                      "southern_route": [[":police_zebra_c0"], [":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3"], [":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6"]]},
+  "southern_side_zebra_share": 0.524,
+  "parents": 50,
+  "parent_walk_speed_ms": 1.15,
+  "gymnasium_students": 740,
+  "gymnasium_pass_share": 0.5,
+  "gymnasium_walk_speed_ms": 1.4,
+  "volksschule_destination": ["1188094589#2", 2],
+  "gymnasium_destination": ["28766381#2", 150]
+ },
+ "pt_bursts_ASSUMED": {
+  "_note": "Thomas note 27: pupils come in droves from arriving buses and trams. Each stop gets a share of the public-transport pupils (volksschule_share, gymnasium_share); a share is spread over the arrivals at that stop, weighted by the school or Gymnasium profile at the arrival time and by the line's relative load (line_weight), so the totals stay fixed and each arrival releases one group. Simulated buses release their group at dwell start (trigger stop) or on entering the stop edge (trigger edge, lines without a modelled stop); outside the simulated bus window (buses run 07:35-08:05) arrivals follow the ASSUMED headway_s as timetable pulses. A bus that never reaches its stop releases its group 15 minutes after its expected arrival. Deterministic per seed. 18 Dec 2026 (Thomas, notes 48, 50, 65, 66; ASSUMED, not counted): Gymnasium pupils of the 92A and the 97A stay on until Asperner Heldenplatz (5702), so these lines weigh 0 for them at Siegesplatz west (gymnasium_line_weight); from 5702, tram 25 and from the north on foot they take the police zebra (ways). Nobody walks from the U2 (Thomas, 18 Dec 2026: \"nobody walks from U2, they are either taking the 25 tram or at least the bus for one station\"): its 118 Gymnasium pupils and its 5 % of the Volksschule children change, split by departures 07:00-07:50 (Wiener Linien GTFS of 14 Dec 2026, Wednesday 16 Dec): 26A 11, tram 25 9 (it calls at Donauspital and Hardeggasse, not at Aspernstraße), 98A 7, 93A 4. Gymnasium: 42 get off the 26A at Siegesplatz east, 34 the tram; 42 stay on the 98A and 93A until the stops at the school, as do the 44 who used to get off those two lines at Oberdorfstraße (heldenplatz_south). Volksschule children do get off there. The shares add up to 284/370 for the Gymnasium. Burst sizes per arrival go to pt_bursts.json in the build folder and to the run report.",
+  "stops": {
+   "siegesplatz_west": {"spawn": ["1188094599#1", 5, 25], "volksschule_share": 0.35, "gymnasium_share": 0.0816,
+                        "ways": {"teen": {
+                         "siegesplatz": {"_why": "over the Siegesplatz arm at the stop, then down the east side", "via": ["1188094589#1"]},
+                         "police_zebra": {"_why": "over the north-west arm, down the church side and over the police zebra; today about 70 m longer (notes 65-67: the long wait at the main junction sends people to Biberhaufenweg)", "via": ["1412952811#2", "30154525#0", "-30154525#0_s"], "needs": ":police_zebra_c0"},
+                         "heustadelgasse": {"_why": "the same without the zebra at Biberhaufenweg", "via": ["1412952811#2", "30154525#0_s"], "without": ":police_zebra_c0"},
+                         "main_junction": {"_why": "the same, over the school arm", "via": ["1412952811#2", "-30154525#0"], "without": ":police_zebra_c0"}}},
+                        "lines": {"92A_south": {"trigger": "stop", "edge": "449056620", "line_weight": 1.5, "gymnasium_line_weight": 0, "headway_s": 600},
+                                  "97A_from_east": {"trigger": "stop", "edge": "449056620", "line_weight": 1.0, "gymnasium_line_weight": 0, "headway_s": 600},
+                                  "26A_north": {"trigger": "edge", "edge": "449056620", "line_weight": 1.0, "headway_s": 300}}},
+   "siegesplatz_east": {"spawn": ["1188094589#5", 95, 115], "volksschule_share": 0.0677, "gymnasium_share": 0.1935,
+                        "lines": {"26A_east": {"trigger": "edge", "edge": "-449056620", "line_weight": 1.0, "headway_s": 300}}},
+   "heldenplatz_5702": {"spawn": ["85704885", 79.5, 92.5], "volksschule_share": 0.1, "gymnasium_share": 0.0784,
+                        "ways": {"teen": {
+                         "police_zebra": {"_why": "Thomas, notes 48, 50, 65, 66: off the 97A (and 92A) here, over Langobardenstraße, then the police zebra and down the nicer east side", "via": ["30154525#0", "-30154525#0_s"], "needs": ":police_zebra_c0"},
+                         "heustadelgasse": {"_why": "no zebra at Biberhaufenweg: down the west side to the zebra with the island", "via": ["30154525#0_s"], "without": ":police_zebra_c0"},
+                         "main_junction": {"_why": "no zebra at Biberhaufenweg: over the school arm at the main junction, then down the east side", "via": ["-30154525#0"], "without": ":police_zebra_c0"}}},
+                        "lines": {"92A_south": {"trigger": "stop", "edge": "85704885", "line_weight": 1.5, "headway_s": 600},
+                                  "97A_from_east": {"trigger": "stop", "edge": "85704885", "line_weight": 1.0, "headway_s": 600}}},
+   "heldenplatz_8590": {"spawn": ["-30154525#0_s", 57, 70], "volksschule_share": 0.25, "gymnasium_share": 0.0,
+                        "lines": {"92A_east": {"trigger": "stop", "edge": "-30154525#0_s", "line_weight": 1.5, "headway_s": 600},
+                                  "93A_west": {"trigger": "stop", "edge": "-30154525#0_s", "line_weight": 1.0, "headway_s": 900},
+                                  "98A_west": {"trigger": "stop", "edge": "-30154525#0_s", "line_weight": 1.0, "headway_s": 360}}},
+   "heldenplatz_south": {"spawn": ["-4895013#1", 45, 65], "volksschule_share": 0.1178, "gymnasium_share": 0.0,
+                         "lines": {"93A_south": {"trigger": "edge", "edge": "30154525#0", "line_weight": 1.0, "headway_s": 900},
+                                   "98A_south": {"trigger": "edge", "edge": "30154525#0", "line_weight": 1.0, "headway_s": 600}}},
+   "tram_25": {"spawn": ["1455744403#1", 5, 30], "volksschule_share": 0.1145, "gymnasium_share": 0.2119,
+               "ways": {"child": {
+                "langobardenstrasse": {"_why": "Thomas, 18 Dec 2026 (notes 47, 53): along the park side of Langobardenstraße, over it and then over Biberhaufenweg at the police zebra; on the network also over Benjowskigasse.",
+                             "spawn": ["535349103#5", 70, 97], "via": ["-30154525#0"], "needs": ":police_zebra_c0"},
+                "park": {"_why": "The way through the park to the main junction: one road, the south arm.",
+                             "spawn": ["535349103#5", 70, 97]}},
+               "teen": {
+                "police_zebra": {"_why": "Thomas, notes 50, 65, 66: the officer and the nicer path on the east side; hardly anybody takes the zebra at Heustadelgasse", "via": ["30154525#0", "-30154525#0_s"], "needs": ":police_zebra_c0"},
+                "heustadelgasse": {"_why": "no zebra at Biberhaufenweg: the shortest way, from the stop to the zebra with the island", "without": ":police_zebra_c0"}}},
+               "lines": {"tram25": {"trigger": "edge", "edge": "54513167#5", "line_weight": 1.0, "headway_s": 450}}},
+   "north_on_foot": {"_why": "No stop: the 74 Gymnasium pupils who walk from the homes in the north (gymnasium_pass_share). They start on the path of the model's walkers from the church (church_to_school), on its part that every variant has, one pulse a minute over the Gymnasium's profile. ASSUMED: all on the west side; who comes down Siegesplatz on its east side crosses there and never needs the police zebra.",
+                     "spawn": ["1412952811#2", 2, 22], "volksschule_share": 0, "gymnasium_share": 0.2,
+                     "ways": {"teen": {
+                      "police_zebra": {"_why": "the way to the police zebra as for the others (notes 50, 65, 66)", "via": ["30154525#0", "-30154525#0_s"], "needs": ":police_zebra_c0"},
+                      "heustadelgasse": {"_why": "no zebra at Biberhaufenweg: down the west side to the zebra with the island", "via": ["30154525#0_s"], "without": ":police_zebra_c0"},
+                      "main_junction": {"_why": "no zebra at Biberhaufenweg: over the school arm at the main junction, then down the east side", "via": ["-30154525#0"], "without": ":police_zebra_c0"}}},
+                     "lines": {"walk": {"trigger": "timetable", "line_weight": 1.0, "headway_s": 60}}}
+  }
+ },
+ "way_choice_ASSUMED": {
+  "_note": "Children (and the parents with them) of a stop with more than one way (pt_bursts_ASSUMED.stops.*.ways) take the ways by total time: length / walking speed + the mean waits of children at the crossings of that way, as measured in a first run with equal shares; share ~ exp(-time / spread_s). One rerun, no iteration. spread_s 60: a way that is 60 s quicker gets 73 %, a way 10 s quicker 54 %, about the slope of crossing_choice. ASSUMED: how many children really take which way is not counted. A way whose crossing (needs) is not in the network drops out; a way with \"without\" exists only when that crossing is not there.",
+  "spread_s": 60,
+  "speed_ms": {"child": 1.15, "teen": 1.4}
+ },
+ "children_levels_ASSUMED": {
+  "_note": "wide.py --children more lays this over the model. The present numbers put about 80 Volksschule children on the police zebra in the whole rush, 12 of them from tram 25 and 12 from stop 5702, while Thomas sees a huge group at once (notes 47-50) and first estimated 200 children there (notes 3, 11, 12). More: four times as many Volksschule children from tram 25 and from stop 5702 (48 each; the school stays at 400, the others come from the homes). The bus children of 5702 choose between Langobardenstraße with the police zebra and the way back to the main junction. The Gymnasium pupils at the police zebra, once part of this level, are in the present numbers since 18 Dec 2026. Not a count.",
+  "more": {
+   "pedestrian_demand_ASSUMED": {"volksschule_pt_share": 0.48},
+   "pt_bursts_ASSUMED": {"stops": {
+    "siegesplatz_west": {"volksschule_share": 0.21875},
+    "siegesplatz_east": {"volksschule_share": 0.04234},
+    "heldenplatz_5702": {"volksschule_share": 0.25, "ways": {"child": {
+     "langobardenstrasse": {"_why": "Thomas, note 48: over Langobardenstraße, then the police zebra", "via": ["30154525#0", "-30154525#0"], "needs": ":police_zebra_c0"},
+     "main_junction": {"_why": "back along the arm to the crossing of the main junction"}}}},
+    "heldenplatz_8590": {"volksschule_share": 0.15625},
+    "heldenplatz_south": {"volksschule_share": 0.07359},
+    "tram_25": {"volksschule_share": 0.25907}}}
+  }
+ },
+ "extra_bus_stops": {
+  "_note": "Stops the wide model adds to sim/model.json's bus_stops. siegesplatz_west: OSM stop position 3562969346 'Siegesplatz' (route relations 92A Zachgasse -> Kaisermühlen 5229310, 97A Breitenlee Schule -> Aspernstraße 3250295 / 6192373), platform 616438672, at the end of 449056620 in the kerb bus lane, about 103 m before the main junction's stop line. Served before 5702. Dwell ASSUMED like 5702: 30 s in the school rush (children), 15 s otherwise; a concept's behaviour.bus_dwell_s overrides it.",
+  "haberlandtgasse_west": {
+   "_note": "Stop Haberlandtgasse of the 26A towards Kagran (Wiener Linien stop 1051, GTFS at:49:958:0:5) in the right lane, directly before the stop line: the H markings run from the arrow to the line (street-level picture of 2026, Thomas 18 Dec 2026). From there the bus goes straight on, which the sign allows. A standing bus closes the right lane. Only the 26A stops here; the 93A, 97A and 98A stop round the corner. Timetable 16 Dec 2026: every 4 min, 8 buses 07:35-08:05; the model's 26A keeps its 7. Dwell ASSUMED like the other stops without many children: 15 s.",
+   "name": "Haberlandtgasse (26A, westbound)", "lane": "-29286758#2_0", "startPos": "41.0", "endPos": "54.8",
+   "movements": ["26A_north"], "dwell_s_ASSUMED": {"school_rush": 15, "evening_peak": 15, "night": 15}},
+  "siegesplatz_west": {
+   "name": "Siegesplatz (westbound)",
+   "lane": "449056620_0",
+   "startPos": "4.0",
+   "endPos": "23.6",
+   "movements": ["92A_south", "97A_from_east"],
+   "dwell_s_ASSUMED": {"school_rush": 30, "evening_peak": 15, "night": 15}
+  }
+ },
+ "fixed_counts_ASSUMED": {
+  "_note": "Thomas note 24 (15 Dec 2026): cyclists through the main junction are rare ('maybe 5-10 if I wait really really long'). ASSUMED 5 per window, 1 of them southbound on the diagonal link, instead of sim/demand/flows.csv (school rush 24 + 18). Counts on 16 Dec replace this.",
+  "school_rush": {"bike_north": 4, "bike_south": 1},
+  "evening_peak": {"bike_north": 4, "bike_south": 1},
+  "night": {"bike_north": 4, "bike_south": 1}
+ },
+ "cycle_path_end_ASSUMED": {
+  "_note": "Thomas notes 30 and 35: the cycle path along the SW arm ends at the south-east kerb. ASSUMED: the few northbound cyclists ride to its end, get off and push over the east crossing c1 with the pedestrian green to the cycle path on the other side. SUMO has no way for a bicycle to use a pedestrian crossing, so the bicycle ends at the kerb and a person starts there when it arrives.",
+  "bike_north": {
+   "ride": [
+    "535349104#0"
+   ],
+   "walk_from": "1188094589#2",
+   "walk_to": "56759735#1",
+   "ride_speed_ms": 5.0
+  },
+  "_gone_note": "Parts of the old small crossing over the path end. The shared base model's walking routes still name them; the south-east corner w2 now reaches from c1 to c3, so wide.py leaves them out.",
+  "gone_from_walks": [
+   ":siegesplatz_junction_c2",
+   ":siegesplatz_junction_w3"
+  ]
+ },
+ "bike_entry_ASSUMED": {
+  "_note": "Approved fallback for the main junction: southbound cyclists wait at the stop line on their green while a person stands on the landing of the diagonal bicycle link (walking area at its end, within bike width + clearance_m of the path, SUMO's own yield distance). Signals, foes and pedestrian priority unchanged. traci_run.py BikeEntry.",
+  "approach": "-56759735#1_0",
+  "exit": "535349100",
+  "tls": "siegesplatz_junction",
+  "clearance_m": 1.0,
+  "max_held_greens": 1,
+  "_cap_note": "ASSUMED cap (orchestrator, 15 Dec 2026): hold for at most one bike green, then SUMO's own yielding, possibly inside the junction. Revisit after Thomas's site check of where cyclists wait (16 Dec)."
+ },
+ "zones": {
+  "NW_EKS": {
+   "src": [
+    "449511945#1"
+   ],
+   "snk": [
+    "1452153517#0"
+   ],
+   "kind": "major",
+   "label": "B3 Erzherzog-Karl-Straße (towards Kagran)"
+  },
+  "N_HAUSFELD": {
+   "src": [
+    "558345118#0"
+   ],
+   "snk": [
+    "-558345118#0"
+   ],
+   "kind": "major",
+   "label": "Hausfeldstraße (north)"
+  },
+  "N_ASPERNSTR": {
+   "src": [
+    "34693002#1"
+   ],
+   "snk": [
+    "-34693002#1"
+   ],
+   "kind": "major",
+   "label": "Aspernstraße (north, U2)"
+  },
+  "E": {
+   "src": [
+    "1030795041#0"
+   ],
+   "snk": [
+    "35077304#2"
+   ],
+   "kind": "major",
+   "label": "Groß-Enzersdorfer Straße (east)"
+  },
+  "S": {
+   "src": [
+    "1342549053#0"
+   ],
+   "snk": [
+    "-1342549053#0"
+   ],
+   "kind": "major",
+   "label": "Biberhaufenweg (south)"
+  },
+  "W": {
+   "src": [
+    "1042430077#3"
+   ],
+   "snk": [
+    "89038709#10"
+   ],
+   "kind": "major",
+   "label": "Langobardenstraße (west)"
+  },
+  "L_BENJ_E": {
+   "src": [
+    "-679519696#0",
+    "122911823#0"
+   ],
+   "snk": [
+    "679519696#0",
+    "-122911823#0"
+   ],
+   "kind": "local"
+  },
+  "L_HEUSTADEL": {
+   "src": [
+    "679519700#2",
+    "-34693149#2"
+   ],
+   "snk": [
+    "-679519700#2",
+    "34693149#2"
+   ],
+   "kind": "local"
+  },
+  "L_LOBAU": {
+   "src": [
+    "54533712#0",
+    "-23406381",
+    "29318451"
+   ],
+   "snk": [
+    "-54533712#0",
+    "23406381",
+    "29318424#1"
+   ],
+   "kind": "local"
+  },
+  "L_PILOTEN": {
+   "src": [
+    "-34697442"
+   ],
+   "snk": [
+    "34697442"
+   ],
+   "kind": "local"
+  },
+  "L_JOSEFFRANK": {
+   "src": [
+    "23017272#3",
+    "13767449#5",
+    "23017273#3"
+   ],
+   "snk": [
+    "-23017272#3",
+    "13768900#2"
+   ],
+   "kind": "local"
+  },
+  "L_NORTHWEST": {
+   "src": [
+    "9167893#1",
+    "-86614644#1",
+    "60037529",
+    "9167884#0",
+    "-23378936#1"
+   ],
+   "snk": [
+    "-9167893#1",
+    "86614644#1",
+    "-60037529",
+    "-9167884#0",
+    "23378936#1"
+   ],
+   "kind": "local"
+  },
+  "L_WEST": {
+   "src": [
+    "4895852",
+    "4895851#0",
+    "-29286776#1",
+    "4895850#0",
+    "4881665#1"
+   ],
+   "snk": [
+    "-4895852",
+    "-4895851#0",
+    "29286776#1",
+    "-4895850#0",
+    "-4881665#1"
+   ],
+   "kind": "local"
+  },
+  "L_SOUTHWEST": {
+   "src": [
+    "-29281228#3",
+    "29335326#0",
+    "-99713107#1",
+    "222290133#0",
+    "-222290133#0"
+   ],
+   "snk": [
+    "29281228#3",
+    "-29335326#0",
+    "99713107#1"
+   ],
+   "kind": "local"
+  }
+ },
+ "split_ASSUMED": {
+  "NW": {
+   "NW_EKS": 0.75,
+   "N_HAUSFELD": 0.15,
+   "N_ASPERNSTR": 0.1
+  },
+  "SW_destinations": {
+   "S": 0.6,
+   "W": 0.4
+  },
+  "local_per_zone_per_hour": {
+   "school_rush": 25,
+   "evening_peak": 15,
+   "night": 3
+  },
+  "local_destination_weights": {
+   "NW": 0.35,
+   "E": 0.25,
+   "S": 0.15,
+   "W": 0.15,
+   "N_HAUSFELD": 0.1
+  },
+  "SW_origins": {
+   "S": 0.6,
+   "W": 0.4
+  }
+ },
+ "base_movement_od": {
+  "north_east": [
+   "NW",
+   "E"
+  ],
+  "north_south": [
+   "NW",
+   "SW"
+  ],
+  "east_north": [
+   "E",
+   "NW"
+  ],
+  "east_south": [
+   "E",
+   "SW"
+  ],
+  "south_north": [
+   "S",
+   "NW"
+  ],
+  "south_east": [
+   "S",
+   "E"
+  ],
+  "west_biber": [
+   "W",
+   "S"
+  ],
+  "biber_west": [
+   "S",
+   "W"
+  ]
+ },
+ "bus_lines": {
+  "26A_east": [
+   "NW_EKS",
+   "E"
+  ],
+  "26A_north": [
+   "E",
+   "NW_EKS"
+  ],
+  "92A_east": [
+   "S",
+   "E"
+  ],
+  "92A_south": [
+   "E",
+   "S"
+  ],
+  "93A_west": [
+   "S",
+   "W"
+  ],
+  "93A_south": [
+   "W",
+   "S"
+  ],
+  "97A_from_east": [
+   "E",
+   "W"
+  ],
+  "98A_west": [
+   "S",
+   "W"
+  ],
+  "98A_south": [
+   "W",
+   "S"
+  ]
+ },
+ "tram": {
+  "line": "25",
+  "route_from": "769122260#7",
+  "via": [
+   "54513167#4"
+  ],
+  "route_to": "59984993#11",
+  "headway_s_ASSUMED": {
+   "school_rush": 420,
+   "evening_peak": 420,
+   "night": 900
+  }
+ },
+ "extra_pedestrians_ASSUMED": {
+  "school_rush": {
+   "loewe_ne_to_sw": {
+    "from": "-89038706#4",
+    "to": "29281228#3",
+    "count": 40,
+    "group_size": 4,
+    "child": true
+   },
+   "loewe_sw_to_ne": {
+    "from": "1270957839#1",
+    "to": "89038706#4",
+    "count": 30,
+    "group_size": 3,
+    "child": true
+   },
+   "loewe_across_langobarden": {
+    "from": "89038708#5",
+    "to": "29281228#3",
+    "count": 30,
+    "group_size": 3,
+    "child": true
+   }
+  },
+  "evening_peak": {
+   "loewe_walk": {
+    "from": "-89038706#4",
+    "to": "29281228#3",
+    "count": 20,
+    "group_size": 1,
+    "child": false
+   }
+  },
+  "night": {}
+ },
+ "junction_blocker_ASSUMED": {
+  "_why": "A driver who has stood inside a junction for this long no longer holds up the others; they go round (SUMO --ignore-junction-blocker, vehicles only, every junction). Reason: without it two turning cars blocked each other for 300 s inside the main junction, and Thomas says standing for minutes does not happen there. 10 s was tested and rejected: cars then drive through cars that only wait in the box. Counted in the results under model_check.junction_blockers.",
+  "ignore_after_s": 30
+ },
+ "police_zebra_ASSUMED": {
+  "children": 200,
+  "group_size": 4,
+  "start": "07:35",
+  "end": "08:05",
+  "peak": "07:50",
+  "walk_speed_ms": 1.0,
+  "walk_from": [
+   "30154525#0_s",
+   2
+  ],
+  "walk_to": [
+   "1188094589#1",
+   70
+  ]
+ },
+ "approaches": {
+  "aspernstrasse": {
+   "stop_edge": "36504292#0"
+  },
+  "siegesplatz": {
+   "stop_edge": "449054471#0"
+  },
+  "sw_arm_north": {
+   "stop_edge": "-85704885"
+  },
+  "sw_arm_south": {
+   "stop_edge": "30154525#0"
+  },
+  "biberhaufenweg_north": {
+   "stop_edge": "-30154525#0"
+  },
+  "langobarden_west": {
+   "stop_edge": "89038708#5"
+  },
+  "siegesplatz_exit_east": {
+   "stop_edge": "-961013925"
+  }
+ },
+ "main_junction_approaches": {
+  "aspernstrasse": "36504292#0",
+  "siegesplatz": "449054471#0",
+  "sw_arm": "-85704885"
+ },
+ "frontage": {
+  "b3_eastbound": {
+   "edge": "-449054471#0",
+   "position_m": 35
+  },
+  "b3_westbound": {
+   "edge": "449054471#0",
+   "position_m": 16
+  },
+  "sw_southbound": {
+   "edge": "85704885",
+   "position_m": 40
+  },
+  "nw_approach": {
+   "edge": "36504292#0",
+   "position_m": 45
+  }
+ },
+ "merge_edges": [
+  "85704885",
+  "773655062"
+ ],
+ "box_junction": "siegesplatz_junction",
+ "bypass_streets": [
+  "Bienefeldgasse",
+  "Wacquantgasse",
+  "Benjowskigasse",
+  "Heustadelgasse",
+  "Zachgasse",
+  "Pilotengasse",
+  "Haberlandtgasse",
+  "Ehrensteingasse",
+  "Wimpffengasse",
+  "Oberdorfstraße",
+  "Langobardenstraße",
+  "Eisenhutgasse",
+  "Feitsingergasse",
+  "Rueberstraße",
+  "Eibengasse"
+ ],
+ "noise_edges": [
+  "-449054471#0",
+  "449054471#0"
+ ],
+ "extra_od_per_hour_ASSUMED": {
+  "_why": "Biberhaufenweg -> Langobardenstraße through traffic that never reaches the main junction, so it is missing from data/flows.csv. Size is a guess (Thomas sees the westbound queue reach back to the Biberhaufenweg junction at the peak); replace with site counts (protocol 7a item 5).",
+  "school_rush": {
+   "S>W": 80
+  },
+  "evening_peak": {
+   "S>W": 60
+  },
+  "night": {
+   "S>W": 5
+  }
+ },
+ "zebra_junctions": [
+  "cluster_13351099467_1821317132_1976707945_596140421_#4more",
+  "police_zebra"
+ ],
+ "blocking_check": {
+  "crossing_group": "P_SW",
+  "crossings": [
+   ":siegesplatz_junction_c3"
+  ],
+  "into_edge": "85704885",
+  "from_edge": "-85704885",
+  "slip_to_edge": "-449054471#0",
+  "sight_margin_m": 2.0,
+  "_sight_why": "Thomas note 19: a bus or truck still on the south -> east slip lane at pedestrian-green onset hides the far signal head. Counted when its footprint is on the SW crossing widened by sight_margin_m on each side (ASSUMED zone).",
+  "arm_chain": [
+   "85704885",
+   "773655062",
+   "30154525#0"
+  ],
+  "through_lane": "85704885_2"
+ },
+ "side_zebras_ASSUMED": {
+  "_why": "Thomas note 14: two more zebras without police at the Biberhaufenweg/Benjowskigasse junction, plenty of children in the morning. 110 children each (range 80-150), groups of 4, 07:35-08:05, peak 07:50. ASSUMED for the site count (protocol 7a item 8).",
+  "zebra_west_heldenplatz": {
+   "children": 110,
+   "group_size": 4,
+   "start": "07:35",
+   "end": "08:05",
+   "peak": "07:50",
+   "walks": [
+    [
+     "773655062",
+     5,
+     "30154525#0_s",
+     9
+    ],
+    [
+     "30154525#0_s",
+     1,
+     "-4895013#1",
+     40
+    ]
+   ]
+  },
+  "zebra_benjowskigasse": {
+   "children": 110,
+   "group_size": 4,
+   "start": "07:35",
+   "end": "08:05",
+   "peak": "07:50",
+   "walks": [
+    [
+     "-30154525#0_s",
+     80,
+     "-773655062",
+     8
+    ],
+    [
+     "-1424798761#0",
+     20,
+     "-30154525#0_s",
+     40
+    ]
+   ]
+  }
+ },
+ "zebra_turner_wait": {
+  ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6": [
+   "773655062_1",
+   "-30154525#0_0"
+  ],
+  ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3": [
+   "773655062_2",
+   "-30154525#0_1"
+  ]
+ },
+ "bus_stop_check": {
+  "lane": "85704885_1",
+  "end_pos": 61
+ },
+ "_base_movements_replaced_why": "Children at the police zebra come from police_zebra_ASSUMED (200, note 11); the narrow model's flows.csv row class_biber_zebra (now also 200) would count them twice.",
+ "base_movements_replaced": [
+  "class_biber_zebra"
+ ],
+ "truck_share_ASSUMED": {
+  "_why": "Heavy vehicles: MA 46 station 1215 (B3) LkwÄ series about 6 % of Kfz per weekday (data/traffic.md), buses included there and modelled separately here. ASSUMED 5 % of through (major-zone) car trips are trucks in every window; mean length 10 m for a mix of vans over 3.5 t, rigid trucks and a few articulated ones. Replace with the site count (protocol 7a, vans/trucks column).",
+  "school_rush": 0.05,
+  "evening_peak": 0.05,
+  "night": 0.05,
+  "vtype": {
+   "accel": "1.3",
+   "decel": "4.0",
+   "maxSpeed": "22.2",
+   "guiShape": "truck"
+  }
+ }
+}

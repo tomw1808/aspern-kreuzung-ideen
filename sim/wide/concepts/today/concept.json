@@ -1,0 +1,60 @@
+{
+ "title": "Heute (today)",
+ "description": "Today's layout with Thomas's corrections 1-6: turn-only kerb lane on the SW arm, one marked eastbound turn per approach and box blocking at Siegesplatz, police-managed Biberhaufenweg zebra in the school rush, late lane choice on the SW arm, Löwenschule junction at the west end of the jam chain. Note 19: stop 5702 at its real place just before the Biberhaufenweg junction, no zipper at the SW-arm merge (through-lane drivers stop to let kerb-lane drivers in), trucks.",
+ "posted_kmh": {},
+ "behaviour": {
+  "late_lane_choice_share": 0.4,
+  "very_late_lane_choice_share": 0.3,
+  "bus_dwell_s": {
+   "school_rush": {
+    "heldenplatz_5702": 30
+   }
+  },
+  "merge_courtesy": {
+   "kerb_lane": "85704885_1",
+   "through_lane": "85704885_2",
+   "straight_edge": "30154525#0",
+   "zone_start_m": 20.0,
+   "merger_speed_ms": 1.0,
+   "behind_m": 25.0,
+   "max_yield_s": 6.0,
+   "yield_share": 0.7
+  },
+  "legacy_nw_draw_share": 0.3
+ },
+ "demand": {
+  "car_scale": 1.0
+ },
+ "place": {
+  "asphalt_to_people_m2": 0,
+  "new_trees": 0,
+  "notes": "today"
+ },
+ "_assumptions": [
+  "Signal times of the main junction and the Löwenschule junction: measured on 18 Dec 2026, a few cycles; what is assumed on top is in signals.*._note.",
+  "Police-managed zebra on Biberhaufenweg (Thomas notes 3, 11, 12): own node 22 m south of the junction; outside 07:35-08:05 a zebra (cars yield); 07:35-07:45 and 07:58-08:05 the officer stops both directions 25 s and releases 20 s, 07:45-07:58 stops 30 s and releases 12 s; 200 children in groups of 4, peak 07:50. All ASSUMED for the site count. Sensitivity today_police60: stop 20 s every 60 s.",
+  "Side zebras at the Biberhaufenweg junction (note 14): across western Asperner Heldenplatz and across Benjowskigasse, zebra priority, 110 children each 07:35-08:05 (ASSUMED, range 80-150).",
+  "Morning tide 70/30 towards the city on both B3 arms (note 15, flows.csv); junction OD = inbound counts x outbound weights.",
+  "Bus stop 5702 (SW arm southbound, kerb lane, no bay): bus front at 92.5 m from the SW crossing (OSM stop position node 3562969299 at 93 m, shelter in the 2024 orthophoto at about 90 m; earlier the model had 61 m). Storage behind a stopped bus about 79 m. Dwell 30 s in the school rush (children boarding; range 25-40 s, ASSUMED); 92A and 97A, 3 buses each, Wiener Linien timetable via sim/demand/flows.csv. Sensitivity today_bus15: 15 s.",
+  "Non-zipper merge on the SW arm southbound (Thomas note 19): a kerb-lane driver who wants to go straight on and stands (< 1 m/s) 20 m or more past the crossing is let in by the nearest through-lane driver level with it or up to 25 m behind, who stops for up to 6 s; 70 % of through-lane drivers do so (ASSUMED; 90 % gave a similar result). Implemented as a TraCI controller (sim/wide/merge_stall.py) because SUMO's own lane changing zips in a queue. Not active in sumo-gui (gui.sumocfg runs plain SUMO).",
+  "Trucks: 5 % of through car trips, 10 m long (ASSUMED from the MA 46 station 1215 heavy-vehicle series, about 6 % of all motor vehicles incl. buses); counted with cars as motor traffic (Kfz). Buses 12 m (solo buses, ASSUMED for all lines)."
+ ],
+ "model_overrides": {
+  "counted_crossing_nodes": [
+   "13120839215",
+   "1033203180",
+   "cluster_1821317081_1976706810_31900571_7159337129_#1more",
+   "cluster_13522633411_13522633412_4964998329",
+   "13368083480",
+   "11032330375"
+  ]
+ },
+ "places": [
+  "main_junction",
+  "biberhaufenweg",
+  "aspernstrasse",
+  "loewenschule",
+  "siegesplatz",
+  "area"
+ ]
+}

@@ -1,0 +1,13 @@
+<edges>
+    <!-- Shorten k4_sw_arm & lengthen 85704885 (~41 m) so moved bus stop 5702 sits cleanly ahead of 3562969299;
+         remove the now-unused upper SW island footway k4_isl_sw; give 2.5 m sidewalks around 3562969299. -->
+    <delete id="k4_isl_sw"/>
+    <edge id="k4_sw_arm" from="k4_x_sw_out" to="k4_bay" shape="960.60,564.60 959.30,553.00"/>
+    <edge id="85704885" from="k4_bay" shape="959.30,553.00 957.30,538.60 949.90,509.40">
+        <lane index="0" width="2.50"/>
+        <lane index="1" allow="bus coach taxi emergency"/>
+    </edge>
+    <edge id="-85704885"><lane index="0" width="2.50"/></edge>
+    <edge id="773655062"><lane index="0" width="2.50"/></edge>
+    <edge id="-773655062"><lane index="0" width="2.50"/></edge>
+</edges>

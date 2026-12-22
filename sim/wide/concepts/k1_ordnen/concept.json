@@ -1,0 +1,810 @@
+{
+ "extends": "today",
+ "title": "K1 Kreuzung ordnen",
+ "description": "Flow fix without rebuilding: conflict-free signal programme (no turning across a green crossing), pedestrian green every cycle at the SW arm, no lane jump (one marked lane per direction, divider), keep-clear box markings, one right-turn lane SW->Siegesplatz, kerb lane signed as turn-only from the junction exit, signalised school crossing instead of the police officer at Biberhaufenweg, Tempo 30 on the square with display and camera, crash cushion and rated barrier at the school corner.",
+ "posted_kmh": {
+  "Siegesplatz@highway.primary": 30,
+  "Asperner Heldenplatz@highway.primary": 30,
+  "Asperner Heldenplatz@highway.secondary": 30,
+  "Aspernstraße@highway.primary": 30
+ },
+ "geometry": {
+  "36504292#0": {
+   "lane_width_m": 3.5,
+   "trees": 0.5,
+   "enforcement_kmh": 3.0
+  },
+  "449054471#0": {
+   "lane_width_m": 3.4,
+   "enforcement_kmh": 3.0
+  }
+ },
+ "behaviour": {
+  "legacy_nw_draw_share": 0.0,
+  "late_lane_choice_share": 0.2,
+  "very_late_lane_choice_share": 0.05
+ },
+ "place": {
+  "asphalt_to_people_m2": 0,
+  "new_trees": 0,
+  "notes": "markings, signals, signs, crash cushion"
+ },
+ "signals": {
+  "siegesplatz_junction": {
+   "groups": {
+    "N_S": [
+     "36504292#0:0>85704885"
+    ],
+    "N_E": [
+     "36504292#0:1>-449054471#0"
+    ],
+    "JUMP": [
+     "36504292#0:0>-449054471#0"
+    ],
+    "CYC_N": [
+     "-56759735#1>535349100"
+    ],
+    "E_N": [
+     "449054471#0>-36504292#0"
+    ],
+    "E_S": [
+     "449054471#0>85704885"
+    ],
+    "S_E": [
+     "-85704885>-449054471#0"
+    ],
+    "S_N": [
+     "-85704885>-36504292#0"
+    ],
+    "P_N": [
+     ":siegesplatz_junction_c0"
+    ],
+    "P_E": [
+     ":siegesplatz_junction_c1"
+    ],
+    "P_SW": [
+     ":siegesplatz_junction_c3"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 27,
+      "G": [
+       "N_E",
+       "E_N",
+       "N_S"
+      ],
+      "g": [
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ],
+      "y": [
+       "N_S",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW"
+      ]
+     },
+     {
+      "dur": 8,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 3,
+      "G": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "E_S",
+       "P_N"
+      ]
+     },
+     {
+      "dur": 8,
+      "G": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 10,
+      "G": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "S_N"
+      ],
+      "y": [
+       "S_E"
+      ]
+     },
+     {
+      "dur": 4,
+      "G": [
+       "S_N"
+      ]
+     },
+     {
+      "dur": 18,
+      "G": [
+       "S_N",
+       "N_S",
+       "P_E"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 8,
+      "G": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3
+     }
+    ]
+   },
+   "_intergreens_ASSUMED": "Intergreens at the conflicts between car and pedestrian movements (ASSUMED, RVS 05.04.32 to be checked; sim/wide/tools/intergreens.py): car clearing 3 s amber + (stop line to far edge of the crossing + 4.5 m) / 7 m/s turning or 10 m/s straight; pedestrian clearing crossing length / 0.8 m/s (groups of school children) minus the time a car arriving at speed (7 or 10 m/s) needs to reach the crossing. Pedestrian greens start later or end earlier inside the car phases they share (pedestrian green at least 10 s); a phase grows only where that is not enough. If the measured plan of 16 Dec shows longer intergreens, the longer value applies. K1: the S_E/S_N phase now runs before the S_N/N_S/P_E phase, so the cyclist phase covers most of the 18 s clearing of the 16 m east crossing.",
+   "_note35": "Thomas notes 30 and 35 (16 Dec 2026, on site): no bicycle signal, stop line or small crossing at the south-east corner. The cycle path ends at the kerb (patches/se-cycle-path-end.*); northbound cyclists push their bicycles over the east crossing c1 with the pedestrian green (P_E). Phase lengths unchanged. The diagonal bicycle link CYC_N keeps its own phase."
+  },
+  "police_zebra": {
+   "groups": {
+    "V": [
+     "30154525#0>30154525#0_s",
+     "-30154525#0_s>-30154525#0"
+    ],
+    "P": [
+     ":police_zebra_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 3600,
+      "g": [
+       "V"
+      ],
+      "G": [
+       "P"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 1500,
+      "g": [
+       "V"
+      ],
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 42,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 7200,
+      "g": [
+       "V"
+      ],
+      "G": [
+       "P"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "_assumptions": [
+  "Display and camera lower speeds by a further 3 km/h on the two B3 approaches (Dialog-Display studies: 2.5-3 km/h, analysis/options.md A10).",
+  "With early lane arrows and signs on the SW arm, late lane choosers drop from 70 % to 25 % of drivers (ASSUMED).",
+  "Biberhaufenweg school crossing: pedestrian signal 07:35-08:05 with 15 s green every 60 s (school phase), zebra otherwise; police officer no longer needed (ASSUMED timing)."
+ ]
+}

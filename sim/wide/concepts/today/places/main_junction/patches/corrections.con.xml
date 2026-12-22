@@ -1,0 +1,22 @@
+<connections>
+    <!-- Thomas's corrections 1-4 (data/observations/2026-12-11-thomas/), today's layout.
+         (1) SW arm southbound: the kerb lane (lane 1) is right-turn-only into the western
+             Asperner Heldenplatz (OSM turn:lanes "|right", Thomas image 8). No straight
+             connection from it, for buses neither (Thomas's feedback 2026-12-11). -->
+    <delete from="773655062" to="30154525#0" fromLane="1" toLane="1"/>
+    <!-- Only the kerb lane turns east. The inner lane turns NW. -->
+    <delete from="-85704885" to="-449054471#0" fromLane="2" toLane="1"/>
+    <connection from="-85704885" to="-449054471#0" fromLane="1" toLane="0" keepClear="false"/>
+    <connection from="-85704885" to="-36504292#0" fromLane="2" toLane="0"/>
+    <!-- Note 4 describes an illegal jump from the SW-only lane. -->
+    <delete from="36504292#0" to="-449054471#0" fromLane="0" toLane="0"/>
+    <connection from="36504292#0" to="-449054471#0" fromLane="1" toLane="1" keepClear="false"/>
+    <!-- Thomas note 12 (acceptance test): drivers follow into the junction and onto the long
+         SW-arm crossing when the SW arm is backed up. ASSUMED: keepClear off on these links. -->
+    <connection from="36504292#0" to="85704885" fromLane="0" toLane="1" keepClear="false"/>
+    <!-- Thomas note 34: drivers from the north-west come from one lane and know where to go. They enter the lane
+         their route needs: lane 2 straight on, lane 1 for the right turn. -->
+    <connection from="36504292#0" to="85704885" fromLane="0" toLane="2" keepClear="false"/>
+    <connection from="449054471#0" to="85704885" fromLane="1" toLane="1" keepClear="false"/>
+    <connection from="449054471#0" to="85704885" fromLane="2" toLane="2" keepClear="false"/>
+</connections>

@@ -1,0 +1,8 @@
+<nodes>
+    <!-- Shape: as deep as the zebra is wide (5 m), across all lanes. Without it the junction shrinks to nothing and cars
+         pass the zebra unseen between two time steps. -->
+    <node id="police_zebra" x="942.23" y="478.14" type="traffic_light" tl="police_zebra" shape="934.18,477.32 935.23,482.21 950.77,478.85 949.72,473.96 934.18,477.32"/>
+    <!-- The junction beside it hangs on the same signal (SHARED_SIGNALS in build.py), so southbound cars wait before
+         the junction when the officer stops them. All its other links keep their right of way all the time. -->
+    <node id="cluster_13351099467_1821317132_1976707945_596140421_#4more" type="traffic_light" tl="police_zebra"/>
+</nodes>

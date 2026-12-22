@@ -1,0 +1,64 @@
+{
+ "extends": "k1_ordnen",
+ "title": "K2 Grüner Heldenplatz",
+ "description": "K1 plus a rebuild of the square in the spirit of the Praterstraße: one lane per direction through the square with turn pockets only at the stop lines, Siegesplatz along the school 2 -> 1 lane with a two-way cycle path and a double tree row, Siegesplatz inbound 3 -> 2, SW arm southbound 2 -> 1 with a kerbside bus stop, raised junction plateau (25 km/h), shorter single-stage crossings, a forecourt (Schulvorplatz) at the school and a square at the church, the NW approach bent by a kerb extension well before the stop line, Tempo 30, raised table at the Biberhaufenweg crossing.",
+ "drop_patches": [
+  "siegesplatz.edg.xml",
+  "three-general.edg.xml",
+  "three-general.con.xml",
+  "siegesplatz.con.xml",
+  "corrections.con.xml",
+  "k1.con.xml"
+ ],
+ "geometry": {
+  "36504292#0": {
+   "lane_width_m": 3.0,
+   "trees": 1.0,
+   "enforcement_kmh": 3.0,
+   "straight_run_m": 150
+  },
+  "608086896": {
+   "trees": 1.0
+  },
+  "1304850218": {
+   "trees": 1.0
+  },
+  "1304850217": {
+   "trees": 1.0
+  },
+  "449054469": {
+   "trees": 1.0
+  },
+  "449054471#0": {
+   "lane_width_m": 3.0,
+   "trees": 1.0,
+   "enforcement_kmh": 3.0
+  },
+  "449054470": {
+   "trees": 1.0
+  },
+  "-449054471#0": {
+   "trees": 1.0
+  },
+  "-449054470": {
+   "trees": 1.0
+  },
+  "85704885": {
+   "trees": 1.0
+  },
+  "-85704885": {
+   "trees": 1.0,
+   "lane_width_m": 3.0
+  }
+ },
+ "place": {
+  "asphalt_to_people_m2": 1750,
+  "new_trees": 42,
+  "notes": "see concepts/README.md, Flächenbilanz"
+ },
+ "_assumptions": [
+  "The kerb extension at the north-west corner breaks the straight run of the NW approach at about 150 m (speed rule input straight_run_m).",
+  "Trees on both sides along the B3 through the square (speed rule trees = 1).",
+  "Raised plateau represented by 25 km/h connection speeds at the main junction."
+ ]
+}

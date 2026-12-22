@@ -1,0 +1,20 @@
+{
+ "extends": "k4a_ohne_polizeizebra",
+ "title": "Probe: K4a ohne Schutzweg Biberhaufenweg, Ampel Nordwest nur auf Anforderung (angenähert)",
+ "description": "One remedy for the blocked north-west exit: the two half crossings on the north-west arm give people green only in cycles in which somebody is waiting. Everything else as k4a_ohne_polizeizebra.",
+ "behaviour": {
+  "crossings_on_call": [
+   {
+    "tls": [
+     "k4_x_nw_in",
+     "k4_x_nw_out"
+    ],
+    "cars": "V"
+   }
+  ]
+ },
+ "_assumptions": [
+  "Everything of k4a_ohne_polizeizebra.",
+  "ASSUMED: people on the north-west arm press a button (or are detected). Their green comes at the same second of the 60 s cycle as before, so nobody waits longer than with the fixed plan; in cycles without anybody waiting cars keep their green."
+ ]
+}

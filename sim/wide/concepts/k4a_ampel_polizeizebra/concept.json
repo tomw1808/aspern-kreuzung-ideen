@@ -1,0 +1,58 @@
+{
+ "extends": "k4a_kreisverkehr",
+ "title": "K4a Kleiner Kreisverkehr, Ampel am Schutzweg Biberhaufenweg (angenähert)",
+ "description": "The small roundabout, and a traffic light instead of the officer at the police zebra, in step with the roundabout's south-west crossing.",
+ "signals": {
+  "police_zebra": {
+   "_note": "ASSUMED traffic light at the police zebra, no officer, in step with the roundabout's south-west crossing (same 60 s cycle). People 14 s: a group of about 40 children gets onto a 5 m wide crossing in that time (as at the roundabout's own crossings). Clearance 18 s: on the city's aerial photo the crossing is about 13.8 m from kerb to kerb, at a child's 0.8 m/s 17.3 s; the island in the middle (about 2 m, OSM crossing:island=yes) is too narrow to let a group wait there. In the model people walk 11.5 m over the cars' part; the 2.3 m cycle strip beside it is a crossing of its own. Cars 3 s amber and 2 s all red; cars coming through the junction are held from the amber on (SHARED_SIGNALS in build.py), so they have 5 s to clear. One fixed programme all day, no button. Step: cars leave the circle over k4_x_sw_out from second 49 to 25 and need about 8 s to the Biberhaufenweg junction; cars have green here from 58 to 21, so the dense first part of each group passes. People 26 to 40. Northbound cars then reach k4_x_sw_in while it is green (59 to 35).",
+   "is_light": true,
+   "groups": {
+    "V": [
+     "30154525#0>30154525#0_s",
+     "-30154525#0_s>-30154525#0"
+    ],
+    "P": [
+     ":police_zebra_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 21,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 18
+     },
+     {
+      "dur": 2,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "_assumptions": [
+  "Everything of k4a_kreisverkehr.",
+  "ASSUMED light: see signals.police_zebra._note. Limit: people in the model use crossings only."
+ ]
+}

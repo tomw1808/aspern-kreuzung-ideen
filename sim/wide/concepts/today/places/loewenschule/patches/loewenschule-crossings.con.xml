@@ -1,0 +1,32 @@
+<connections>
+    <!-- Löwenschule junction, as on site (18 Dec 2026, note 54) and in OpenStreetMap: pedestrian lights over
+         Oberdorfstraße (2, node 1033203135), over Asperner Friedhofweg (3, node 13351119805) and over Langobardenstraße
+         on the east side only (8, ways 1455744406 and 1455744410: cycle path and car lanes, then tracks). The import had no crossing over
+         any car lane here, so people walked over them unseen by the cars. Nothing on the west side.
+         Their lines are given (note 60), because the ones netconvert draws lay at 45 degrees (2) and 6 m too far south (3):
+         2 straight across Oberdorfstraße, north of the tracks, kerb to kerb as on the city's aerial photo;
+         3 as mapped (way 1455744412), directly south of the cycle crossing (way 1427271106). Trees hide 3 on the photo;
+         its width of 3 m is ASSUMED: it is what fits between the mapped line and the cycle crossing.
+         8 over Langobardenstraße as mapped (way 1455744406), kerb to kerb on the surface map: 10.3 m. -->
+    <crossing node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="89038706#4 -89038706#4" priority="true" width="4"
+              shape="705.8,567.1 697.2,569.1"/>
+    <crossing node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="29281228#3 -29281228#3" priority="true" width="3"
+              shape="693.5,540.7 700.5,539.2"/>
+    <crossing node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="89038708#5 172838924#2 192573506#1 -192573506#1" priority="true" width="4"
+              shape="710.77,543.53 712.41,553.75"/>
+    <crossing node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="192573506#1 -192573506#1" discard="true"/>
+    <crossing node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="-1455744418#3 1455744418#3" discard="true"/>
+    <crossing node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="59984993#3 769122260#15" discard="true"/>
+    <!-- The corners (note 60), along the car lanes: north-west, north-east on both sides of the cycle path, south-east as a
+         curve that ends at crossing 3, south-west up to the cycle crossing. Shapes only, people walk the same ways. -->
+    <walkingArea node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="-89038706#4 1427271104#1"
+                 shape="696.2,571.4 698.4,570.9 697.2,567.2 696.4,564.9 693.1,565.5 694.0,569.8"/>
+    <walkingArea node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="89038706#4"
+                 shape="705.9,567.0 705.5,565.2 706.0,563.2 709.9,562.6 708.2,566.4"/>
+    <walkingArea node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="1427271103#5"
+                 shape="709.9,562.6 712.7,562.0 714.4,561.7 715.2,566.3 713.2,568.5 712.3,568.3 713.9,564.6"/>
+    <walkingArea node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="1455744405#0 1455744412#0"
+                 shape="716.0,539.4 712.0,539.4 712.0,543.5 709.2,543.6 706.3,542.9 704.1,542.0 702.2,540.3 700.8,539.0 700.2,537.6 703.3,537.4 707.2,537.8 712.5,537.4"/>
+    <walkingArea node="cluster_1033203135_1033203149_13338310166_13338310167_#22more" edges="1455744412#1 29281228#3"
+                 shape="688.7,540.7 689.0,542.1 691.6,542.5 692.8,541.9 693.3,540.7 692.9,539.2 692.4,537.5 691.8,534.9 689.9,535.4"/>
+</connections>

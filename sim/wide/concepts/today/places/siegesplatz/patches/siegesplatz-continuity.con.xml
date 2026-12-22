@@ -1,0 +1,15 @@
+<connections>
+    <!-- Keep the kerb and both inner lanes continuous on the short link. -->
+    <delete from="449056620" to="961013926" fromLane="1" toLane="0"/>
+    <delete from="449056620" to="961013926" fromLane="2" toLane="1"/>
+    <connection from="449056620" to="961013926" fromLane="0" toLane="0"/>
+    <connection from="449056620" to="961013926" fromLane="1" toLane="1"/>
+    <connection from="449056620" to="961013926" fromLane="2" toLane="2"/>
+    <!-- Buses enter the kerb bus lane where it begins (note 23). -->
+    <connection from="35081420" to="689479944" fromLane="0" toLane="0"/>
+    <!-- Right turns from Wacquantgasse and Bureschgasse cross the bus lane into the first general lane. -->
+    <connection from="29281827#0" to="689479944" fromLane="0" toLane="1"/>
+    <connection from="29281834#1" to="961013925" fromLane="0" toLane="2"/>
+    <!-- K2/K3 keep 1 to 0 and 2 to 1 at their designed narrowing. -->
+    <connection from="961013926" to="449054470" fromLane="0" toLane="0"/>
+</connections>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Die Kreuzung vor der Volksschule Aspern in 3D: heute und vier Ideen zum Vergleichen. Angenähert, mit offenen Fragen." />
+    <title>Sicher über den Asperner Heldenplatz</title>
+    <style>
+      @font-face {
+        font-family: "Source Serif 4";
+        src: url("./fonts/source-serif-4-latin-ext.woff2") format("woff2");
+        font-weight: 200 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Source Serif 4";
+        src: url("./fonts/source-serif-4-latin.woff2") format("woff2");
+        font-weight: 200 900;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        src: url("./fonts/ibm-plex-sans-latin-400.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        src: url("./fonts/ibm-plex-sans-latin-500.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        src: url("./fonts/ibm-plex-sans-latin-600.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        src: url("./fonts/ibm-plex-sans-latin-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="hero" aria-label="Kreuzung in 3D">
+        <div id="view"></div>
+        <div id="shade" aria-hidden="true"></div>
+        <header id="title">
+          <h1>Sicher über den <span class="nowrap">Asperner Heldenplatz</span></h1>
+          <div id="heatmap-legend" hidden>
+            <div class="hm-head">
+              <strong>Verkehrsfluss (SUMO)</strong>
+              <span id="hm-source">5 Simulationsläufe, 07:40–08:00</span>
+            </div>
+            <div class="hm-bar" aria-hidden="true"></div>
+            <div class="hm-scale"><span>Frei</span><span>Langsam</span><span>Stau</span></div>
+          </div>
+        </header>
+        <div id="divider" hidden>
+          <span class="side left" id="side-left"></span>
+          <span class="side right" id="side-right"></span>
+          <button id="grip" role="slider" aria-label="Trennlinie zwischen den beiden Ansichten" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true">‹ ›</span></button>
+        </div>
+        <div id="tools">
+          <div class="seg" role="group" aria-label="Blickwinkel">
+            <button id="btn-overview" class="seg-btn" aria-pressed="true">Überblick</button>
+            <button id="btn-child" class="seg-btn" aria-pressed="false">Kinderhöhe</button>
+            <button id="btn-heatmap" class="seg-btn" aria-pressed="false">Verkehrskarte</button>
+          </div>
+          <button id="btn-compare" class="chip" aria-pressed="false" hidden>Vergleichen</button>
+          <span class="zoom"><button id="btn-in" class="chip" aria-label="Näher">+</button><button id="btn-out" class="chip" aria-label="Weiter weg">−</button></span>
+        </div>
+        <div id="dock">
+          <div id="info-pop" role="status" aria-live="polite" hidden></div>
+          <div id="bar" role="group" aria-label="Ansicht wählen"></div>
+          <div id="addon" role="group" aria-label="Dazu: Schutzweg Biberhaufenweg" hidden></div>
+          <div id="clockrow">
+            <div class="seg transport" role="group" aria-label="Uhrzeit, Wiedergabe und Geschwindigkeit">
+              <span id="clock" class="transport-clock" title="Simulierte Uhrzeit (07:40 bis 08:00)">07:40</span>
+              <button id="btn-run" class="seg-btn transport-pause" aria-label="Pause" aria-pressed="false" disabled></button>
+              <button class="seg-btn speed active" data-speed="1" aria-pressed="true">1×</button>
+              <button class="seg-btn speed" data-speed="4" aria-pressed="false">4×</button>
+              <button class="seg-btn speed" data-speed="16" aria-pressed="false">16×</button>
+            </div>
+            <button id="btn-info" class="chip-info" aria-expanded="false" aria-controls="info-pop" aria-label="Kurzvergleich zur gewählten Variante" title="Kurzvergleich vs. Heute"><span aria-hidden="true">i</span></button>
+            <button id="btn-workshop" class="chip quiet btn-details" aria-expanded="false" aria-controls="workshop" aria-label="Details">
+              <svg class="ico-gear" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.9"/><path d="M16.1 11.4a1.3 1.3 0 0 0 .26 1.43l.05.05a1.58 1.58 0 1 1-2.23 2.23l-.05-.05a1.3 1.3 0 0 0-1.43-.26 1.3 1.3 0 0 0-.79 1.19v.14a1.58 1.58 0 1 1-3.16 0v-.07a1.3 1.3 0 0 0-.85-1.19 1.3 1.3 0 0 0-1.43.26l-.05.05a1.58 1.58 0 1 1-2.23-2.23l.05-.05a1.3 1.3 0 0 0 .26-1.43 1.3 1.3 0 0 0-1.19-.79h-.14a1.58 1.58 0 1 1 0-3.16h.07a1.3 1.3 0 0 0 1.19-.85 1.3 1.3 0 0 0-.26-1.43l-.05-.05a1.58 1.58 0 1 1 2.23-2.23l.05.05a1.3 1.3 0 0 0 1.43.26h.06a1.3 1.3 0 0 0 .79-1.19v-.14a1.58 1.58 0 1 1 3.16 0v.07a1.3 1.3 0 0 0 .79 1.19 1.3 1.3 0 0 0 1.43-.26l.05-.05a1.58 1.58 0 1 1 2.23 2.23l-.05.05a1.3 1.3 0 0 0-.26 1.43v.06a1.3 1.3 0 0 0 1.19.79h.14a1.58 1.58 0 1 1 0 3.16h-.07a1.3 1.3 0 0 0-1.19.79z"/></svg>
+              <span class="btn-lbl">Details</span>
+            </button>
+            <a href="#probleme" class="down">Probleme und Ideen ↓</a>
+          </div>
+        </div>
+        <aside id="idea" hidden aria-live="polite">
+          <button id="idea-close" aria-label="Schließen">×</button>
+          <span class="tag plain" id="idea-state"></span>
+          <h2 id="idea-title"></h2>
+          <p id="idea-text"></p>
+          <h3>Was wir prüfen würden</h3>
+          <p id="idea-test"></p>
+        </aside>
+        <aside id="workshop" hidden>
+          <div class="panel-head"><h2>Details</h2><button id="btn-close-workshop" aria-label="Schließen">×</button></div>
+          <p class="hint workshop-clock"><strong id="details-clock" title="Uhrzeit in der Simulation">07:40</strong> · Simulierter Morgen, 07:40 bis 08:00</p>
+          <div class="season-box">
+            <div class="season-head">Licht &amp; Jahreszeit</div>
+            <div class="seg-light" role="group" aria-label="Licht und Jahreszeit">
+              <button id="btn-season-summer" class="season-btn active" data-season="summer" aria-pressed="true">Sommermorgen</button>
+              <button id="btn-season-winter" class="season-btn" data-season="winter" aria-pressed="false">Wintermorgen (Dez.)</button>
+            </div>
+            <p class="hint season-note">07:45 Uhr im Dezember (5. Dezember): Dämmerlicht, feuchte Fahrbahn, Scheinwerfer und Straßenlaternen.</p>
+          </div>
+          <p class="hint">Für alle, die es genauer wissen wollen. Die Zähler gehören zur vereinfachten Animation, nicht zu den Ergebnissen.</p>
+          <div class="row">
+            <button id="btn-labels" aria-pressed="false">Namen zeigen</button>
+          </div>
+          <div id="stats">
+            <div><span id="st-running">0</span> Fahrzeuge unterwegs</div>
+            <div><span id="st-arrived">0</span> Fahrten beendet</div>
+            <div><span id="st-stuck">0</span> stehen seit über 5 Minuten</div>
+          </div>
+          <p class="hint">Maus: ziehen verschiebt, rechte Taste oder ⌘/Strg dreht, ⌘/Strg und Scrollen zoomt. Touch: waagrecht wischen dreht, zwei Finger zoomen.</p>
+          <div id="signals" hidden>
+            <h3>Signale der Hauptkreuzung</h3>
+            <p class="hint">Phasendauern in Sekunden. Eine Änderung gilt ab dem nächsten Umlauf.</p>
+            <div id="sig-cycle"></div>
+            <table id="sig-table"></table>
+            <div class="row"><button id="btn-apply" class="primary">Übernehmen</button><button id="btn-reset">Zurücksetzen</button></div>
+            <p id="sig-msg" class="msg" role="status"></p>
+            <div id="sig-legend"></div>
+          </div>
+        </aside>
+        <div id="toast" role="status" hidden></div>
+        <div id="loading"><span></span><p>Die Kreuzung wird aufgebaut …</p></div>
+      </section>
+
+      <section id="probleme" class="page">
+        <h2>Die heutigen Probleme</h2>
+        <p class="lead">Wir haben 6 Probleme identifiziert, die den Schulweg schwierig oder sogar gefährlich machen.</p>
+        <div id="problems"></div>
+        <div class="photo-block">
+          <h3 class="group">Eindrücke von einem normalen Dezembermorgen</h3>
+          <p class="photo-intro">Eigene Aufnahmen vor Ort im Dezember (Gesichter und Kennzeichen anonymisiert).</p>
+          <div class="photo-gallery">
+            <figure class="photo-card">
+              <img src="img/foto-kreuzung-dez16.jpg" width="1600" height="1200" alt="Hauptkreuzung vor der Volksschule Aspern am 16. Dezember mit breitem Schutzweg über mehrere Fahrstreifen und zahlreichen Ampelmasten" loading="lazy" decoding="async" />
+              <figcaption><strong>Hauptkreuzung vor der Volksschule (16. Dezember):</strong> breiter Übergang über mehrere Fahrstreifen, dichter Mastenwald und unübersichtliche Signalgebung.</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="img/foto-schule-stau-dez18.jpg" width="1600" height="1200" alt="Stau auf nasser Fahrbahn vor der Volksschule Aspern am 18. Dezember um 07:56 Uhr mit Rettungswagen und Bus 97A im Morgendunkel" loading="lazy" decoding="async" />
+              <figcaption><strong>Vor der Volksschule (18. Dezember, 07:56):</strong> nasse Fahrbahn im Morgendunkel, stehende Kolonne bis zur Kreuzung – mittendrin ein Rettungswagen und der Bus 97A.</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="img/foto-biberhaufenweg-busse-dez18.jpg" width="1600" height="1200" alt="Knoten Biberhaufenweg und Benjowskigasse am 18. Dezember um 07:57 Uhr mit drei Bussen und einem Rettungswagen gleichzeitig" loading="lazy" decoding="async" />
+              <figcaption><strong>Biberhaufenweg / Benjowskigasse (18. Dezember, 07:57):</strong> drei Busse (u.&nbsp;a. 98A und 93A) und ein Rettungswagen gleichzeitig am Knoten beim Schulweg.</figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="img/foto-langobarden-stau-dez18.jpg" width="1600" height="1200" alt="Über 150 Meter Rückstau auf der Langobardenstraße Richtung Löwenschule am 18. Dezember um 07:58 Uhr" loading="lazy" decoding="async" />
+              <figcaption><strong>Langobardenstraße Richtung Löwenschule (18. Dezember, 07:58):</strong> über 150 Meter Rückstau bis hinter die Schleife der Linie 25.</figcaption>
+            </figure>
+            <figure class="photo-card photo-card-wide">
+              <img src="img/foto-schilderwald-dez20.jpg" width="1600" height="1200" alt="Neun überlappende Verkehrszeichen und Wegweiser dicht hintereinander am Biberhaufenweg Ecke Benjowskigasse am 20. Dezember" loading="lazy" decoding="async" />
+              <figcaption><strong>Schilderwald am Biberhaufenweg / Benjowskigasse (20. Dezember):</strong> neun überlappende Verkehrszeichen und Wegweiser dicht hintereinander – schwer zu erfassen und wenig einladend.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="loesungen" class="page tinted">
+        <h2>Unsere Ideen</h2>
+        <p class="lead"><strong>Jede Idee hilft bei gewissen Problemen.</strong> Aber haben die Ideen auch Nachteile? Sehen wir uns das im Detail an.</p>
+        <div id="own-ideas"></div>
+        <aside class="survey-note">
+          <p><strong>Hintergrund &amp; Quellen:</strong> <a href="https://wien.neos.eu/aktuelles/news/2024/3/siegesplatz-neu-gedacht" target="_blank" rel="noopener noreferrer">Umfrage „Siegesplatz neu gedacht“</a> (über 300 Anrainer:innen, 2024): 93&nbsp;% wünschen sich mehr Begrünung, 87&nbsp;% eine Baumallee entlang der Straße und 81&nbsp;% baulich getrennte Radwege.</p>
+          <button class="go" type="button" data-show="k2d_dorfplatz_siegesplatz_school_rush">In 3D ansehen<span class="unseen">: Grüner Siegesplatz</span></button>
+        </aside>
+      </section>
+
+      <section id="stadtstrasse" class="page">
+        <p class="eyebrow">Kontext · Stadtstraße Aspern (geplante Freigabe 2027)</p>
+        <h2>Löst die Stadtstraße das Problem von selbst?</h2>
+        <p class="lead">Seit Jahren lautet das Hauptargument gegen einen Umbau am Asperner Heldenplatz, die neue Stadtstraße werde den Verkehr so weit verringern, dass sich die Lage von selbst beruhigt. Ein Blick auf Lage, offizielle UVP-Zahlen und den Schulweg zeigt ein anderes Bild.</p>
+
+        <div class="stadt-uvp" aria-label="Offizielle UVP-Verkehrszahlen im Ortskern Aspern">
+          <div class="stadt-uvp-head">
+            <span class="stadt-uvp-kicker">Offizielle UVP-Prognose (Einreichunterlagen 2014)</span>
+            <span class="stadt-uvp-unit">Kfz / 24&nbsp;h im Ortskern</span>
+          </div>
+          <div class="stadt-uvp-row">
+            <div class="stadt-uvp-stat">
+              <span class="stadt-uvp-loc">Siegesplatz</span>
+              <span class="stadt-uvp-vals">
+                <span class="uvp-step"><small>2014</small><b>26.700</b></span>
+                <span class="uvp-arr" aria-hidden="true">→</span>
+                <span class="uvp-step is-up"><small>2025</small><b>35.200</b></span>
+                <span class="uvp-sep" aria-hidden="true">/</span>
+                <span class="uvp-step is-up"><small>2030</small><b>31.600</b></span>
+              </span>
+            </div>
+            <div class="stadt-uvp-stat">
+              <span class="stadt-uvp-loc">Biberhaufenweg (Eissalon)</span>
+              <span class="stadt-uvp-vals">
+                <span class="uvp-step"><small>2014</small><b>14.300</b></span>
+                <span class="uvp-arr" aria-hidden="true">→</span>
+                <span class="uvp-step is-up"><small>2025</small><b>18.200</b></span>
+                <span class="uvp-sep" aria-hidden="true">/</span>
+                <span class="uvp-step is-up"><small>2030</small><b>19.300</b></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stadt-grid">
+          <article class="stadt-card">
+            <span class="stadt-num" aria-hidden="true">01</span>
+            <h3>Andere Achse, kein Anschluss in Alt-Aspern</h3>
+            <p>Die 3,3&nbsp;km lange Stadtstraße verläuft rund 1,5 bis 2&nbsp;km nördlich zwischen A23 Hirschstetten und Seestadt West – ohne Ausfahrt in Alt-Aspern und vorerst ohne S1-Spange bzw. Lobautunnel. Lokaler und Nord-Süd-Verkehr (Biberhaufenweg, Langobardenstraße, Klinik Donaustadt, Essling/Lobau) bleibt im Ortskern.</p>
+          </article>
+          <article class="stadt-card">
+            <span class="stadt-num" aria-hidden="true">02</span>
+            <h3>UVP-Zahlen: Wachstum statt Verschwinden</h3>
+            <p>Laut den offiziellen UVP-Einreichunterlagen (2014) steigt die absolute Verkehrsbelastung im Ortskern durch das Wachstum rund um die Seestadt Nord weiter an, statt zu verschwinden: am Siegesplatz von 26.700 (Bestand 2014) auf 35.200 (Prognose 2025) bzw. 31.600&nbsp;Kfz/24h (2030), am Biberhaufenweg (Eissalon) von 14.300 auf 18.200 bzw. 19.300&nbsp;Kfz/24h.</p>
+            <p class="stadt-note"><strong>Faire Einordnung:</strong> Die Stadt Wien argumentiert, ohne Stadtstraße wäre der Zuwachs noch höher, und erwartet u.&nbsp;a. in Hirschstetten spürbare Entlastung; Wissenschaftler:innen wie Scientists for Future warnen hingegen vor zusätzlichem, induziertem Verkehr.</p>
+          </article>
+          <article class="stadt-card">
+            <span class="stadt-num" aria-hidden="true">03</span>
+            <h3>Sicherheit kommt nicht von allein – aber 2027 öffnet sich ein Fenster</h3>
+            <p>Selbst wenn 2027 spürbar weniger Durchzugsverkehr über den Asperner Heldenplatz rollt, bleiben die baulichen Gefahren unverändert: geteilte Grünphasen mit abbiegenden Autos, überbreite 4-spurige Schutzwege und der Polizei-Schutzweg. Umgekehrt gilt: Falls die Stadtstraße tatsächlich entlastet, wäre genau dann der richtige Moment für den Dorfplatz Aspern und einen grünen Siegesplatz ohne Ausweichstau.</p>
+          </article>
+        </div>
+
+        <div id="stadtstrasse-sim" class="stadt-sim">
+          <div class="stadt-sim-head">
+            <p class="stadt-sim-kicker">SUMO-Sensitivitätstest (1-Seed-Vorabtest)</p>
+            <h3>Was passiert in der Simulation? <span class="tag plain">1-Seed-Vorabtest</span></h3>
+            <p class="stadt-sim-sub">Nur 50,5&nbsp;% der Autos am Asperner Heldenplatz sind Ost-West-Durchzugsverkehr – die anderen 49,5&nbsp;% sind lokaler und Nord-Süd-Verkehr (Biberhaufenweg, Langobardenstraße, Klinik Donaustadt), der die Stadtstraße gar nicht nutzt. Deshalb senken selbst −20&nbsp;% bzw. −40&nbsp;% Ost-West-Durchzugsverkehr den Verkehr an der Kreuzung nur um rund −10&nbsp;% bzw. −18&nbsp;%.</p>
+          </div>
+          <ul class="stadt-findings">
+            <li><strong>Heute bleibt unsicher:</strong> Selbst bei optimistischen <strong>−40&nbsp;% Ost-West-Durchzugsverkehr</strong> (−18&nbsp;% an der Kreuzung) queren weiterhin <strong>110 von 110 Kindern</strong> bei geteilter Grünphase mit abbiegenden Autos (Wartezeit 43&nbsp;s, Verzögerung 145&nbsp;s).</li>
+            <li><strong>Grüner Dorfplatz braucht große Entlastung:</strong> <strong>Dorfplatz + Grüner Siegesplatz + Ampel Nord</strong> läuft erst bei optimistischen <strong>−40&nbsp;%</strong> ohne Ausweichstau rund (230&nbsp;km Nebenstraßen, 142&nbsp;s Verzögerung) – bei nur −20&nbsp;% bleiben 324&nbsp;km Ausweichverkehr.</li>
+            <li><strong>Wachstum (+15&nbsp;% Seestadt) sprengt Heute:</strong> Steigt der Verkehr wie in der UVP-Prognose, bricht <strong>Heute</strong> ein (217&nbsp;s Verzögerung, 393&nbsp;km Nebenstraßen). <strong>Neue Ampelschaltung + Biber-Nord</strong> bleibt dabei am stabilsten (153&nbsp;s, 0 blockierte Fahrten), während der <strong>Turbokreisverkehr + Biber-Nord</strong> heute und bei Entlastung am schnellsten und für Kinder am kürzesten wartet (20–22&nbsp;s, 0 geteilte Grünphasen).</li>
+          </ul>
+          <div class="stadt-sim-wrap">
+            <table class="stadt-sim-table">
+              <thead>
+                <tr>
+                  <th scope="col">Variante</th>
+                  <th scope="col">Annahme</th>
+                  <th scope="col" class="num">Autos Kreuzung</th>
+                  <th scope="col" class="num">Geteilte Grünphase</th>
+                  <th scope="col" class="num">Verzögerung Autos</th>
+                  <th scope="col" class="num">Nebenstraßen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="stadt-sim-group-start">
+                  <th scope="rowgroup" rowspan="4" class="stadt-sim-var">Heute</th>
+                  <td>Basis (heute)</td>
+                  <td class="num">1.221</td>
+                  <td class="num stadt-worse">110</td>
+                  <td class="num">144&nbsp;s</td>
+                  <td class="num">261&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−20&nbsp;% Ost-West</td>
+                  <td class="num">1.104 <small>(−10&nbsp;%)</small></td>
+                  <td class="num stadt-worse">110</td>
+                  <td class="num">159&nbsp;s</td>
+                  <td class="num">285&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−40&nbsp;% Ost-West</td>
+                  <td class="num">999 <small>(−18&nbsp;%)</small></td>
+                  <td class="num stadt-worse">110</td>
+                  <td class="num">145&nbsp;s</td>
+                  <td class="num stadt-better">232&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>+15&nbsp;% Wachstum</td>
+                  <td class="num">1.428 <small>(+17&nbsp;%)</small></td>
+                  <td class="num stadt-worse">109</td>
+                  <td class="num stadt-worse">217&nbsp;s</td>
+                  <td class="num stadt-worse">393&nbsp;km</td>
+                </tr>
+
+                <tr class="stadt-sim-group-start">
+                  <th scope="rowgroup" rowspan="4" class="stadt-sim-var">Neue Ampel + Biber-Nord</th>
+                  <td>Basis (heute)</td>
+                  <td class="num">1.216</td>
+                  <td class="num">3*</td>
+                  <td class="num stadt-better">112&nbsp;s</td>
+                  <td class="num stadt-better">236&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−20&nbsp;% Ost-West</td>
+                  <td class="num">1.111 <small>(−9&nbsp;%)</small></td>
+                  <td class="num">4*</td>
+                  <td class="num stadt-better">113&nbsp;s</td>
+                  <td class="num stadt-better">245&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−40&nbsp;% Ost-West</td>
+                  <td class="num">996 <small>(−18&nbsp;%)</small></td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num stadt-better">107&nbsp;s</td>
+                  <td class="num stadt-better">207&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>+15&nbsp;% Wachstum</td>
+                  <td class="num">1.401 <small>(+15&nbsp;%)</small></td>
+                  <td class="num">3*</td>
+                  <td class="num">153&nbsp;s</td>
+                  <td class="num stadt-worse">333&nbsp;km</td>
+                </tr>
+
+                <tr class="stadt-sim-group-start">
+                  <th scope="rowgroup" rowspan="4" class="stadt-sim-var">Turbokreisverkehr + Biber-Nord</th>
+                  <td>Basis (heute)</td>
+                  <td class="num">1.239</td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num">154&nbsp;s†</td>
+                  <td class="num stadt-better">235&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−20&nbsp;% Ost-West</td>
+                  <td class="num">1.112 <small>(−10&nbsp;%)</small></td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num stadt-better">116&nbsp;s</td>
+                  <td class="num">251&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−40&nbsp;% Ost-West</td>
+                  <td class="num">1.039 <small>(−16&nbsp;%)</small></td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num stadt-better">99&nbsp;s</td>
+                  <td class="num stadt-better">179&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>+15&nbsp;% Wachstum</td>
+                  <td class="num">1.430 <small>(+15&nbsp;%)</small></td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num stadt-worse">206&nbsp;s</td>
+                  <td class="num stadt-worse">312&nbsp;km</td>
+                </tr>
+
+                <tr class="stadt-sim-group-start">
+                  <th scope="rowgroup" rowspan="4" class="stadt-sim-var">Dorfplatz + Grüner Siegesplatz + Ampel Nord</th>
+                  <td>Basis (heute)</td>
+                  <td class="num">1.152</td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num stadt-worse">186&nbsp;s</td>
+                  <td class="num stadt-worse">336&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−20&nbsp;% Ost-West</td>
+                  <td class="num">1.081 <small>(−6&nbsp;%)</small></td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num stadt-worse">187&nbsp;s</td>
+                  <td class="num stadt-worse">324&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>−40&nbsp;% Ost-West</td>
+                  <td class="num">966 <small>(−16&nbsp;%)</small></td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num">142&nbsp;s</td>
+                  <td class="num stadt-better">230&nbsp;km</td>
+                </tr>
+                <tr>
+                  <td>+15&nbsp;% Wachstum</td>
+                  <td class="num">1.147 <small>(0&nbsp;%)</small></td>
+                  <td class="num stadt-better">0</td>
+                  <td class="num stadt-worse">269&nbsp;s</td>
+                  <td class="num stadt-worse">474&nbsp;km</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="stadt-sim-foot">Vorläufiger 1-Seed-Sensitivitätstest (SUMO, Seed 3876; Kinder- und Busfahrpläne unverändert). *3–4 Randsekunden beim Räumen; †Einzel-Seed-Ausreißer (5-Seed-Schnitt: 118&nbsp;s). Die Haupttabelle weiter unten nutzt für alle 14 Varianten den vollen 5-Seed-Durchschnitt.</p>
+        </div>
+
+        <div class="stadt-foot">
+          <div class="stadt-sources">
+            <span class="stadt-sources-label">Quellen &amp; weiterlesen</span>
+            <ul class="stadt-links">
+              <li><a href="https://www.wien.gv.at/verkehr/stadtstrasse-aspern" target="_blank" rel="noopener noreferrer">Stadt Wien – Stadtstraße Aspern</a></li>
+              <li><a href="https://www.stadtstrasse.at/" target="_blank" rel="noopener noreferrer">Projektseite stadtstrasse.at</a></li>
+              <li><a href="https://aspern-hausfeld.at/verkehrsentwicklung/" target="_blank" rel="noopener noreferrer">UVP-Verkehrszahlen im Überblick (Siedlerverein Aspern-Hausfeld)</a></li>
+              <li><a href="https://www.scientists4future.at/2022/02/07/stellungnahme-von-s4f-wien-zur-stadtstrasse/" target="_blank" rel="noopener noreferrer">Stellungnahme Scientists for Future Wien</a></li>
+            </ul>
+          </div>
+          <button class="go" type="button" data-show="k2d_dorfplatz_siegesplatz_school_rush">Dorfplatz &amp; Grünen Siegesplatz in 3D ansehen</button>
+        </div>
+      </section>
+
+      <section id="ideen" class="page tinted">
+        <p class="eyebrow">Ihre Idee</p>
+        <h2>Was würden Sie an der Kreuzung ändern wollen?</h2>
+        <p class="lead"><strong>Jede gute Idee hat vielleicht auch Nachteile.</strong> Können Kindergruppen sicher hinüber? Bricht der Verkehr nicht zusammen? Wir rechnen die Vorschläge durch und stellen die Resultate dem Jetzt-Zustand gegenüber.</p>
+        <div id="ideas"></div>
+        <button id="contact" type="button" class="cta">Idee oder Daten schicken</button>
+        <p id="contact-line" class="who" hidden></p>
+      </section>
+
+      <section id="daten" class="page">
+        <p class="eyebrow">Was noch fehlt</p>
+        <h2>Echte Zählungen machen aus der Näherung eine Aussage</h2>
+        <p class="lead"><strong>Viele Werte sind heute noch Annahmen.</strong> Haben Sie Zugang zu einem dieser Datensätze, oder kennen Sie jemanden, der ihn hat? Damit wird jede Idee auf dieser Seite belastbarer.</p>
+        <div id="missing"></div>
+        <div id="benchmark" hidden></div>
+        <div class="sumo-block">
+          <h3 class="group">Die Verkehrssimulation dahinter: Eclipse SUMO 1.27.1</h3>
+          <p class="sumo-intro">Alle Zahlen unten stammen aus der mikroskopischen Verkehrssimulation Eclipse SUMO. Die 3D-Ansicht ganz oben läuft auf genau demselben Straßennetz.</p>
+          <div class="sumo-gallery">
+            <figure class="sumo-card">
+              <img src="img/sumo-netz.jpg" alt="Gesamtes Simulationsnetz rund um Aspern in Eclipse SUMO 1.27.1 mit Hauptstraßen, Nebenstraßen, Buslinien und der Straßenbahnlinie 25" loading="lazy" />
+              <figcaption><strong>Das gesamte Gebiet um Aspern:</strong> Das Netz umfasst Haupt- und Nebenstraßen, Buslinien sowie die Straßenbahnlinie 25. So wird sichtbar, wenn ein Umbau Autos in Wohnstraßen verdrängt.</figcaption>
+            </figure>
+            <figure class="sumo-card">
+              <img src="img/sumo-kreuzung.jpg" alt="Detailansicht der Hauptkreuzung am Asperner Heldenplatz und der Kreuzung Biberhaufenweg in Eclipse SUMO 1.27.1 mit Fahrstreifen, Schutzwegen, Ampeln, Haltestellen und Gehwegen" loading="lazy" />
+              <figcaption><strong>Hauptkreuzung und Biberhaufenweg im Detail:</strong> Jeder Fahrstreifen, Schutzweg, jede Ampel, Haltestelle und jeder Gehweg ist einzeln modelliert – dieselbe Grundlage wie in der 3D-Ansicht.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="zahlen" class="page tinted">
+        <p class="eyebrow">Was die Simulation zeigt <span class="tag plain">angenähert</span></p>
+        <h2 id="fig-title"></h2>
+        <p class="lead" id="fig-lead"></p>
+        <div id="figures"></div>
+        <details id="method">
+          <summary>So sind die Zahlen entstanden</summary>
+          <div id="method-text"></div>
+        </details>
+      </section>
+    </main>
+    <footer id="foot">
+      <p>Visualisierung, nicht maßstäblich. Die Animation ist ein vereinfachtes Bild des Verkehrs; die Zahlen stammen aus der Simulation mit SUMO. Häuser, Dächer und Pflanzen sind vereinfacht dargestellt, gezeigt ist ein Junimorgen. Bäume, die die Sicht auf Schutzwege oder auf den Löwen verstellen, sind teils ausgeblendet.</p>
+      <p>Datenquelle: Stadt Wien – <a href="https://data.wien.gv.at" rel="noopener">data.wien.gv.at</a> (Luftbild, Baumkataster, Flächen-Mehrzweckkarte, Bauwerke), <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>, bearbeitet. Straßennetz, weitere Bäume und Stadtmöbel: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>, ODbL.</p>
+    </footer>
+    <div id="submit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title" hidden>
+      <div class="modal-card">
+        <div class="panel-head">
+          <h2 id="submit-modal-title">Idee oder Daten einreichen</h2>
+          <button id="submit-modal-close" type="button" aria-label="Schließen">×</button>
+        </div>
+        <p class="modal-intro">Wir prüfen jeden Vorschlag nach denselben Maßstäben. Besonders hilfreich sind:</p>
+        <ul class="modal-list">
+          <li><strong>💡 Idee für die Kreuzung:</strong> Was genau soll sich ändern (z.&nbsp;B. Ampelphase, Schutzweg, Radweg, Begrünung) und wo?</li>
+          <li><strong>📊 Echte Daten:</strong> Verkehrszählungen, Ampelprogramme, Buszeiten oder Beobachtungen vor Ort.</li>
+        </ul>
+        <div id="submit-modal-action" class="modal-action"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

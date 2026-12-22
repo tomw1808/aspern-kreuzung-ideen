@@ -1,0 +1,13 @@
+<edges>
+    <!-- Heustadelgasse just west of Biberhaufenweg has a pavement on one side only (OSM way 34693149, sidewalk=left). In
+         the import people also walked on the car lane of the other side; there a turning car and they blocked each other
+         for minutes, and the mapped crossing (node 1821317081) could not span the road. -->
+    <edge id="34693149#2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship"/>
+    <!-- Heustadelgasse just east of Biberhaufenweg: OSM way 679519698 has no sidewalk tag because its pavements are ways of
+         their own (171038192 south, 1463680679 north; aerial photo of the city agrees). The import therefore let people
+         walk on the car lane, and the pupils of the Gymnasium crossed this arm inside the junction's corner. In seed 3880
+         a car leaving the arm, a car turning into it and 26 pupils waited for each other from 07:43:40 to 07:48:30. Now
+         they use the pavements and the mapped zebra (node 1976706810, unmapped-crossings.con.xml). -->
+    <edge id="679519698#2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship"/>
+    <edge id="-679519698#2" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship"/>
+</edges>

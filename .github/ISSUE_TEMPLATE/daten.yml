@@ -1,0 +1,29 @@
+name: "📊 Echte Daten oder Vor-Ort-Beobachtung"
+description: "Verkehrszählungen, Ampelzeiten, Bus-Erfahrungen oder Korrekturen zur Simulation teilen"
+title: "[Daten] "
+labels: ["daten"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Echte Zählungen und Beobachtungen machen aus Näherungen belastbare Aussagen. Bitte lade **keine** Fotos mit erkennbaren Gesichtern oder Kfz-Kennzeichen hoch.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Art der Daten
+      options:
+        - Verkehrszählung (Pkw / Lkw / Rad / Fuß)
+        - Ampelprogramm / Grünphasen
+        - Kinder-Gruppen / Schulweg-Beobachtung
+        - Busse / Straßenbahn (26A, 92A, 93A, 97A, 25)
+        - Fehler in Karte oder 3D-Modell
+        - Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Beschreibung, Ort, Zeitpunkt & Quelle
+      placeholder: "Wann und wo wurde gemessen oder beobachtet? Gibt es eine öffentliche Quelle oder Tabelle?"
+    validations:
+      required: true

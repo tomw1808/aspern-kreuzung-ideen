@@ -1,0 +1,13 @@
+{
+ "extends": "today_ampel_polizeizebra",
+ "uses": [
+  "eigenes_gruen"
+ ],
+ "title": "Heute, eigene Grünphase für Kinder und Ampel am Schutzweg Biberhaufenweg (angenähert)",
+ "description": "Own green for the children at today's junction, and a traffic light instead of the officer at the police zebra.",
+ "_assumptions": [
+  "Everything of today_ampel_polizeizebra.",
+  "ASSUMED signal plan (concepts/_parts/eigenes_gruen, written by tools/own_green_plans.py): people cross the school arm while the cars from the north-west to the south have red. Based on the plan measured on 18 Dec 2026; the real signal is not fixed-time, and only the city can say whether its controller can do this.",
+  "Signals only, no rebuilding at the main junction; the light at the police zebra has to be built."
+ ]
+}

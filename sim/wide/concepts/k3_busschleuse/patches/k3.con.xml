@@ -1,0 +1,39 @@
+<connections>
+    <!-- K3 replaces the base lane arrows and today's corrections at the main junction
+         (siegesplatz.con.xml, corrections.con.xml and k1.con.xml are dropped).
+         Cycle-track crossings removed as in the base patch: -->
+    <delete from="36504292#0" to="535349100"/>
+    <delete from="36504292#0" to="56759735#1"/>
+    <delete from="449054471#0" to="56759735#1"/>
+    <delete from="449054471#0" to="535349100"/>
+    <delete from="-85704885" to="56759735#1"/>
+    <delete from="-85704885" to="535349100"/>
+    <delete from="-56759735#1" to="-36504292#0"/>
+    <delete from="-56759735#1" to="85704885"/>
+    <delete from="-56759735#1" to="-449054471#0"/>
+    <delete from="-56759735#1" to="56759735#1"/>
+    <delete from="535349104#0" to="-36504292#0"/>
+    <delete from="535349104#0" to="-449054471#0"/>
+    <delete from="535349104#0" to="85704885"/>
+    <delete from="-85704885" to="85704885"/>
+    <!-- Kerb lane at Biberhaufenweg stays turn-only (today's correction). -->
+    <delete from="773655062" to="30154525#0" fromLane="1" toLane="1"/>
+    <delete from="36504292#0" to="85704885"/>
+    <delete from="36504292#0" to="-449054471#0"/>
+    <delete from="449054471#0" to="-36504292#0"/>
+    <delete from="449054471#0" to="85704885"/>
+    <delete from="-85704885" to="-449054471#0"/>
+    <delete from="-85704885" to="-36504292#0"/>
+    <!-- B3 bend: both north lanes go east, both Siegesplatz lanes go north; buses only into the SW arm. -->
+    <connection from="36504292#0" to="-449054471#0" fromLane="0" toLane="0"/>
+    <connection from="36504292#0" to="-449054471#0" fromLane="1" toLane="1"/>
+    <connection from="36504292#0" to="85704885" fromLane="0" toLane="1"/>
+    <connection from="449054471#0" to="-36504292#0" fromLane="0" toLane="0"/>
+    <connection from="449054471#0" to="85704885" fromLane="1" toLane="1"/>
+    <connection from="-85704885" to="-449054471#0" fromLane="1" toLane="0"/>
+    <connection from="-85704885" to="-36504292#0" fromLane="1" toLane="0"/>
+    <!-- SW arm southbound: one bus lane feeding both lanes at Biberhaufenweg. -->
+    <delete from="85704885" to="773655062"/>
+    <connection from="85704885" to="773655062" fromLane="1" toLane="1"/>
+    <connection from="85704885" to="773655062" fromLane="1" toLane="2"/>
+</connections>

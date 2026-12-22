@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- written by make.py; do not edit -->
+<edges>
+    <edge id="k4_ring_e_out" from="k4_r_e_out" to="k4_r_e_in" priority="15" numLanes="1" speed="6.94" width="4.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="991.26,595.16 991.83,597.13 992.11,599.17 992.11,601.23 991.83,603.27 991.26,605.24 990.42,607.12"/>
+    <edge id="k4_ring_e_in" from="k4_r_e_in" to="k4_r_nw_out" priority="15" numLanes="2" speed="6.94" width="4.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="992.63,608.30 991.47,610.18 990.08,611.89 988.49,613.41 986.71,614.72 984.78,615.79 982.73,616.61"><lane index="0" changeLeft="rail" changeRight="rail"/><lane index="1" changeLeft="rail" changeRight="rail"/></edge>
+    <edge id="k4_ring_nw_out" from="k4_r_nw_out" to="k4_r_nw_in" priority="15" numLanes="1" speed="6.94" width="4.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="981.96,614.23 980.16,615.42 978.13,616.36 975.89,617.02 973.48,617.37 970.96,617.35 968.38,616.96 965.79,616.18"/>
+    <edge id="k4_ring_nw_in" from="k4_r_nw_in" to="k4_r_sw_out" priority="15" numLanes="2" speed="6.94" width="4.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="967.26,614.16 965.49,612.68 963.93,610.98 962.61,609.08 961.56,607.03 960.79,604.86 960.32,602.60 960.15,600.30 960.29,598.00 960.74,595.74 961.48,593.55 962.51,591.49 963.81,589.58"><lane index="0" changeLeft="rail" changeRight="rail"/><lane index="1" changeLeft="rail" changeRight="rail"/></edge>
+    <edge id="k4_ring_sw_out" from="k4_r_sw_out" to="k4_r_sw_in" priority="15" numLanes="1" speed="6.94" width="4.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="965.78,591.12 966.60,589.13 967.76,587.21 969.25,585.40 971.05,583.78 973.15,582.38 975.50,581.26 978.09,580.46"/>
+    <edge id="k4_ring_sw_in" from="k4_r_sw_in" to="k4_r_e_out" priority="15" numLanes="2" speed="6.94" width="4.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="978.00,582.96 980.54,583.24 983.02,583.89 985.37,584.90 987.54,586.24 989.49,587.90 991.18,589.82 992.56,591.97 993.61,594.30"><lane index="0" changeLeft="rail" changeRight="rail"/><lane index="1" changeLeft="rail" changeRight="rail"/></edge>
+    <roundabout nodes="k4_r_e_out k4_r_e_in k4_r_nw_out k4_r_nw_in k4_r_sw_out k4_r_sw_in" edges="k4_ring_e_out k4_ring_e_in k4_ring_nw_out k4_ring_nw_in k4_ring_sw_out k4_ring_sw_in"/>
+    <edge id="449054471#0" to="k4_x_e_in" shape="1049.30,595.10 1035.00,601.50 1016.00,606.50" numLanes="2" width="3.2" spreadType="center"/>
+    <edge id="k4_e_entry" from="k4_x_e_in" to="k4_r_e_in" priority="8" numLanes="2" speed="8.33" width="3.2" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="1016.00,606.50 1006.00,608.00 998.00,608.80 992.63,608.30"><lane index="0" changeLeft="rail" changeRight="rail"/><lane index="1" changeLeft="rail" changeRight="rail"/></edge>
+    <edge id="k4_e_exit" from="k4_r_e_out" to="k4_x_e_out" priority="12" numLanes="1" speed="8.33" width="3.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="995.96,593.45 1001.00,594.50 1008.00,595.50 1015.00,596.00"/>
+    <edge id="-449054471#0" from="k4_x_e_out" shape="1015.00,596.00 1032.00,593.50 1049.30,591.90" numLanes="1" width="3.5" spreadType="center"/>
+    <edge id="36504292#0" to="k4_x_nw_in" shape="927.80,693.00 939.50,676.00 948.50,661.00 954.50,646.50" numLanes="2" width="3.2" spreadType="center"/>
+    <edge id="k4_nw_entry" from="k4_x_nw_in" to="k4_r_nw_in" priority="8" numLanes="2" speed="8.33" width="3.2" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="954.50,646.50 960.50,634.00 964.50,623.50 967.26,614.16"><lane index="0" changeLeft="rail" changeRight="rail"/><lane index="1" changeLeft="rail" changeRight="rail"/></edge>
+    <edge id="k4_nw_exit" from="k4_r_nw_out" to="k4_x_nw_out" priority="12" numLanes="2" speed="8.33" width="3.2" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="982.73,616.61 978.50,626.50 972.50,639.00 965.00,651.50"><lane index="0" changeLeft="rail" changeRight="rail"/><lane index="1" changeLeft="rail" changeRight="rail"/></edge>
+    <edge id="-36504292#0" from="k4_x_nw_out" shape="965.00,651.50 957.00,665.00 945.50,681.50 933.50,697.80" numLanes="2" width="3.2" spreadType="center"/>
+    <edge id="-608086896" numLanes="2" width="3.2"/>
+    <edge id="k4_sw_exit" from="k4_r_sw_out" to="k4_x_sw_out" priority="12" numLanes="1" speed="8.33" width="3.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="961.84,588.04 960.50,578.00 958.50,569.00 956.00,560.50"/>
+    <edge id="k4_sw_arm" from="k4_x_sw_out" to="k4_bay" type="highway.secondary" name="Asperner Heldenplatz" priority="11" numLanes="2" speed="13.89" width="3.5" spreadType="right" shape="958.80,560.00 957.50,548.00 956.80,539.50"><lane index="0" allow="pedestrian" width="2.0" speed="2.78"/><lane index="1" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship"/></edge>
+    <edge id="85704885" from="k4_bay" shape="956.80,539.50 949.90,509.40"><lane index="1" allow="bus coach taxi emergency"/></edge>
+    <edge id="-85704885" to="k4_x_sw_in" shape="949.90,509.40 954.00,520.00 961.50,546.00 965.00,558.00" numLanes="3"/>
+    <edge id="k4_sw_entry" from="k4_x_sw_in" to="k4_r_sw_in" priority="8" numLanes="2" speed="8.33" width="3.2" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="965.00,558.00 970.50,569.00 974.50,576.00 978.00,582.96"><lane index="0" changeLeft="rail" changeRight="rail"/><lane index="1" changeLeft="rail" changeRight="rail"/></edge>
+    <edge id="k4_isl_e" from="k4_x_e_in" to="k4_x_e_out" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="6.0" spreadType="center" allow="pedestrian" shape="1015.60,602.00 1015.30,600.20"/>
+    <edge id="k4_isl_nw" from="k4_x_nw_in" to="k4_x_nw_out" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="6.0" spreadType="center" allow="pedestrian" shape="958.80,648.60 960.80,649.50"/>
+    <edge id="k4_isl_sw" from="k4_x_sw_out" to="k4_x_sw_in" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="6.0" spreadType="center" allow="pedestrian" shape="960.50,559.60 962.50,559.00"/>
+    <edge id="1412952811#2" to="k4_x_nw_in" shape="925.50,693.10 924.20,690.50 934.80,673.50 943.50,658.50 948.50,644.50"/>
+    <edge id="k4_fp_w" from="k4_x_nw_in" to="k4_f_w" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="2.0" spreadType="center" allow="pedestrian" shape="951.20,643.50 951.50,631.00 952.50,623.00 953.50,616.00"/>
+    <edge id="1427271102" to="k4_f_w" shape="951.00,616.50 953.50,616.00"/>
+    <edge id="172829788" from="k4_f_w" shape="953.50,616.00 952.80,612.00 952.00,608.00"/>
+    <edge id="535349103#1" shape="952.00,608.00 951.50,599.50"/>
+    <edge id="1192929942" shape="937.40,604.70 943.50,603.00 951.50,599.50"/>
+    <edge id="535349103#2" shape="951.50,599.50 952.00,588.00 955.00,576.00"/>
+    <edge id="k4_fp_sw_w" from="cluster_13120839219_3600010895" to="k4_x_sw_out" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="2.0" spreadType="center" allow="pedestrian" shape="955.00,576.00 953.50,563.00"/>
+    <edge id="535349103#3" from="k4_x_sw_out" shape="953.50,558.50 947.60,543.80"/>
+    <edge id="k4_fp_sw_e" from="k4_x_sw_in" to="13120839214" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="3.0" spreadType="center" allow="pedestrian" shape="973.00,559.50 974.50,564.50 975.40,567.90"/>
+    <edge id="1188094589#1" shape="957.54,495.49 960.00,507.00 963.20,517.00 970.50,544.50 972.50,555.00 975.40,567.90"/>
+    <edge id="1188094589#2" to="k4_f_se" shape="975.40,567.90 988.50,576.00 997.50,586.50" width="2.00"/>
+    <edge id="1188094589#4" from="k4_f_se" shape="997.50,586.50 1005.00,588.50 1009.10,589.70"/>
+    <edge id="k4_fp_e_s" from="k4_x_e_out" to="11032359715" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="6.0" spreadType="center" allow="pedestrian" shape="1014.50,593.00 1009.10,589.70"/>
+    <edge id="k4_fp_n" from="k4_f_ne" to="k4_x_e_in" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="2.0" spreadType="center" allow="pedestrian" shape="992.50,625.50 1002.00,617.50 1012.50,610.80"/>
+    <edge id="1188094597#1" from="k4_x_e_in" shape="1018.50,609.80 1028.70,608.40 1063.40,601.90 1079.20,596.90 1094.60,595.30" width="2.00"/>
+    <edge id="1188094597#17" to="k4_f_nwe" shape="937.30,705.60 942.40,698.00 954.90,681.80 965.00,667.50 974.50,653.00"/>
+    <edge id="k4_fp_ne" from="k4_f_nwe" to="k4_f_ne" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="2.0" spreadType="center" allow="pedestrian" shape="974.50,653.00 981.00,644.00 987.50,634.00 992.50,625.50"/>
+    <edge id="k4_fp_nw_e" from="k4_x_nw_out" to="k4_f_nwe" type="highway.footway" priority="1" numLanes="1" speed="2.78" width="4.0" spreadType="center" allow="pedestrian" shape="969.00,652.00 974.50,653.00"/>
+    <edge id="56759735#1" from="k4_f_ne" shape="992.50,625.50 988.00,641.50"/>
+    <edge id="-56759735#1" to="k4_f_ne" shape="988.00,641.50 992.50,625.50"/>
+    <delete id="354248126#1"/>
+    <delete id="1482249280"/>
+    <delete id="535349100"/>
+    <delete id="535349103#0"/>
+</edges>

@@ -1,0 +1,337 @@
+{
+ "extends": "k1_ordnen",
+ "uses": ["k2_gruener_platz", "k2b_gruener_platz"],
+ "title": "K2c Grüner Heldenplatz, zweite Überarbeitung",
+ "description": "Iteration 3. K2b solved the box blocking but in the evening the SW arm backed up (northbound 466 m, southbound 311 m; buses 92A/93A/97A/98A much slower), because SW->east lost its shared green. K2c lengthens the SW-arm phase (SW->east and SW->north) by 10 s in the evening programme (cycle 149 s). Morning and night unchanged from K2b.",
+ "signals": {
+  "siegesplatz_junction": {
+   "groups": {
+    "N_S": [
+     "36504292#0:0>85704885"
+    ],
+    "N_E": [
+     "36504292#0:1>-449054471#0"
+    ],
+    "JUMP": [
+     "36504292#0:0>-449054471#0"
+    ],
+    "CYC_N": [
+     "-56759735#1>535349100"
+    ],
+    "E_N": [
+     "449054471#0>-36504292#0"
+    ],
+    "E_S": [
+     "449054471#0>85704885"
+    ],
+    "S_E": [
+     "-85704885>-449054471#0"
+    ],
+    "S_N": [
+     "-85704885>-36504292#0"
+    ],
+    "P_N": [
+     ":siegesplatz_junction_c0"
+    ],
+    "P_E": [
+     ":siegesplatz_junction_c1"
+    ],
+    "P_SW": [
+     ":siegesplatz_junction_c3"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 27,
+      "G": [
+       "N_E",
+       "E_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ],
+      "y": [
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW"
+      ]
+     },
+     {
+      "dur": 4,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 3,
+      "G": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "E_S",
+       "P_N"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 17,
+      "G": [
+       "S_N",
+       "N_S",
+       "P_E"
+      ]
+     },
+     {
+      "dur": 5,
+      "G": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "S_N"
+      ],
+      "y": [
+       "N_S"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "S_N"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 8,
+      "G": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3
+     }
+    ],
+    "evening_peak": [
+     {
+      "dur": 40,
+      "G": [
+       "N_E",
+       "E_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ],
+      "y": [
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 13,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW"
+      ]
+     },
+     {
+      "dur": 4,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 3,
+      "G": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "E_S",
+       "P_N"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 17,
+      "G": [
+       "S_N",
+       "N_S",
+       "P_E"
+      ]
+     },
+     {
+      "dur": 5,
+      "G": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "S_N"
+      ],
+      "y": [
+       "N_S"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "S_N"
+      ]
+     },
+     {
+      "dur": 20,
+      "G": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 8,
+      "G": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3
+     }
+    ]
+   },
+   "_intergreens_ASSUMED": "Intergreens at the conflicts between car and pedestrian movements (ASSUMED, RVS 05.04.32 to be checked; sim/wide/tools/intergreens.py): car clearing 3 s amber + (stop line to far edge of the crossing + 4.5 m) / 7 m/s turning or 10 m/s straight; pedestrian clearing crossing length / 0.8 m/s (groups of school children) minus the time a car arriving at speed (7 or 10 m/s) needs to reach the crossing. Pedestrian greens start later or end earlier inside the car phases they share (pedestrian green at least 10 s); a phase grows only where that is not enough. The east crossing keeps 17 s of green so that groups of up to about 45 children cross in one green (left-overs rose at 13 s). If the measured plan of 16 Dec shows longer intergreens, the longer value applies.",
+   "_note35": "Thomas notes 30 and 35 (16 Dec 2026, on site): no bicycle signal, stop line or small crossing at the south-east corner. The cycle path ends at the kerb (patches/se-cycle-path-end.*); northbound cyclists push their bicycles over the east crossing c1 with the pedestrian green (P_E). Phase lengths unchanged. The diagonal bicycle link CYC_N keeps its own phase."
+  }
+ },
+ "_iteration": {
+  "from": "k2b_gruener_platz",
+  "change": "evening: SW-arm phase +10 s"
+ }
+}

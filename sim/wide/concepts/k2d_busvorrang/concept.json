@@ -1,0 +1,21 @@
+{
+ "extends": "k1_ordnen",
+ "uses": ["k2_gruener_platz", "k2b_gruener_platz", "k2c_gruener_platz"],
+ "title": "K2d Grüner Heldenplatz mit Busbevorrangung an der Ampel",
+ "description": "Bus priority for K2c, variant bus-actuated signal: a bus of lines 92A or 97A on Siegesplatz westbound within 150 m of the stop line requests green for the left turn into the SW arm. Green extension up to 12 s; early green by ending the car-only B3 phase after 15 s. Pedestrian greens are never shortened. No extra lane.",
+ "behaviour": {
+  "bus_priority": {
+   "tls": "siegesplatz_junction",
+   "approach_edges": ["961013925", "961013926", "449054470", "449054471#0"],
+   "to_edge": "85704885",
+   "detect_m": 150.0,
+   "bus_group": "E_S",
+   "early_cut_groups": ["N_E", "E_N", "N_S"],
+   "min_green_s": 15.0,
+   "max_extension_s": 12.0
+  }
+ },
+ "_assumptions": [
+  "Bus detection by the operator's on-board units (R09/ITCS request) 150 m before the stop line; extension and early-green limits ASSUMED, to be agreed with MA 33."
+ ]
+}

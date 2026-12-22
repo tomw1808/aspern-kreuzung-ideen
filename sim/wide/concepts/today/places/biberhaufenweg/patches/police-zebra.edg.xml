@@ -1,0 +1,16 @@
+<edges>
+    <!-- Thomas note 11: the wide zebra across Biberhaufenweg just south of the Benjowskigasse
+         junction, managed by a police officer in the school rush. On the map (OSM node 1976707945) and on the
+         city's aerial photo it lies directly on the south side of the junction. The model's joined junction
+         covers that spot, so the zebra is its own node 8 m further south, as close as the junction allows
+         (until 18 Dec 2026: 22 m, ASSUMED). Controlled like a signal. -->
+    <edge id="30154525#0"><split pos="8" id="police_zebra" idBefore="30154525#0" idAfter="30154525#0_s"/></edge>
+    <edge id="-30154525#0"><split pos="-8" id="police_zebra" idBefore="-30154525#0_s" idAfter="-30154525#0"/></edge>
+    <!-- Width read off the city's aerial photo at the zebra, 18 Dec 2026: southbound lane 5.5 m, island 2 m (OSM
+         crossing:island=yes), northbound lane 4 m, so people walk 11.5 m over the cars' part (until then 6.4 m, two
+         lanes of 3.2 m). The cycle strip beside the southbound lane is its own edge with its own short crossing. -->
+    <edge id="30154525#0" shape="943.92,485.96 942.23,478.14"><lane index="1" width="5.5"/></edge>
+    <edge id="30154525#0_s"><lane index="1" width="5.5"/></edge>
+    <edge id="-30154525#0" shape="944.20,477.70 945.88,485.54"><lane index="1" width="4.0"/></edge>
+    <edge id="-30154525#0_s" shape="920.87,386.49 939.79,466.85 941.90,471.50 944.20,477.70"><lane index="1" width="4.0"/></edge>
+</edges>

@@ -1,0 +1,59 @@
+<connections>
+    <!-- Crossings over car lanes that netconvert guessed (crossings.guess) and that OpenStreetMap does not have
+         (sim/wide/mapped_crossings.py). Thomas, 18 Dec 2026: there is no zebra over the school arm on the north side of
+         the Biberhaufenweg junction (note 51) and none over the western Asperner Heldenplatz east of the tram 25 loop.
+         The build stops when a crossing without a mapped one comes back. -->
+    <!-- Asperner Heldenplatz, 862,514 -->
+    <crossing node="1033203180" edges="-4895013#1 4895013#1" discard="true"/>
+    <!-- Biberhaufenweg, 907,327 -->
+    <crossing node="11032330375" edges="30154525#2 -30154525#2" discard="true"/>
+    <!-- Biberhaufenweg, 815,172 -->
+    <crossing node="12421708823" edges="1342549054 -1342549054" discard="true"/>
+    <!-- Biberhaufenweg, 900,301 -->
+    <crossing node="12421708824" edges="1342549055 -1342549055" discard="true"/>
+    <!-- Asperner Heldenplatz, 842,525 -->
+    <crossing node="13351099491" edges="89038710#0" discard="true"/>
+    <!-- Springenfelsgasse, 1458,503 -->
+    <crossing node="253416863" edges="-23407033#2" discard="true"/>
+    <!-- Asperner Heldenplatz, 950,509 -->
+    <crossing node="3562969299" edges="-85704885 85704885" discard="true"/>
+    <!-- Siegesplatz, 1153,573 -->
+    <crossing node="3562969345" edges="-961013925 961013925" discard="true"/>
+    <!-- Benjowskigasse, 1179,390 -->
+    <crossing node="6328525715" edges="9887294#2 -9887294#2" discard="true"/>
+    <!-- Pilotengasse, 1028,970 -->
+    <crossing node="cluster_11025881614_11055236466_223168027_9912606970" edges="-13767409#5 13767409#5" discard="true"/>
+    <!-- Pilotengasse, 1034,966 -->
+    <crossing node="cluster_11025881614_11055236466_223168027_9912606970" edges="13767409#7" discard="true"/>
+    <!-- Pilotengasse, 1035,969 -->
+    <crossing node="cluster_11025881614_11055236466_223168027_9912606970" edges="-13767409#7" discard="true"/>
+    <!-- Pilotengasse, 1299,888 -->
+    <crossing node="cluster_11055222299_127826879" edges="-240861343#3 240861343#3" discard="true"/>
+    <!-- Benjowskigasse, 968,481 -->
+    <crossing node="cluster_12461517137_1821363527" edges="-1424798761#1 1424798761#1" discard="true"/>
+    <!-- Siegesplatz, 1198,558 -->
+    <crossing node="cluster_12984930999_322010931" edges="30172217" discard="true"/>
+    <!-- Wonkaplatz, 320,1073 -->
+    <crossing node="cluster_12984948039_12984948040_13135812012_13135812013_#4more" edges="-241328867#2 241328867#2" discard="true"/>
+    <!-- Erzherzog-Karl-Straße, 440,1009 -->
+    <crossing node="cluster_12984948053_322261252" edges="23410161#4" discard="true"/>
+    <!-- Erzherzog-Karl-Straße, 571,927 -->
+    <crossing node="cluster_12984948056_286899577_841549129" edges="80043360#1" discard="true"/>
+    <!-- Erzherzog-Karl-Straße, 577,937 -->
+    <crossing node="cluster_12984948056_286899577_841549129" edges="23410161#3" discard="true"/>
+    <!-- Asperner Heldenplatz, 947,497 -->
+    <crossing node="cluster_13351099467_1821317132_1976707945_596140421_#4more" edges="-773655062 773655062" discard="true"/>
+    <!-- Biberhaufenweg, 903,310 -->
+    <crossing node="cluster_1821317081_1976706810_31900571_7159337129_#1more" edges="-1342549055 1342549055" discard="true"/>
+    <!-- Biberhaufenweg, 905,320 -->
+    <crossing node="cluster_1821317081_1976706810_31900571_7159337129_#1more" edges="-30154525#2 30154525#2" discard="true"/>
+    <!-- Heustadelgasse, 891,320: mapped (node 1821317081), but the import laid it over one of the two car lanes only;
+         people then stood on the other one, and a turning car and they blocked each other for minutes. -->
+    <crossing node="cluster_1821317081_1976706810_31900571_7159337129_#1more" edges="-34693149#2" discard="true"/>
+    <crossing node="cluster_1821317081_1976706810_31900571_7159337129_#1more" edges="34693149#2 -34693149#2" width="4"/>
+    <!-- Heustadelgasse, 914,312: the zebra over the east arm is on the map (node 1976706810) and on the aerial photo; the
+         import could not build it while people walked on the car lane (see heustadelgasse.edg.xml). Line as mapped, kerb to kerb on
+         the city's surface map: 10.3 m. -->
+    <crossing node="cluster_1821317081_1976706810_31900571_7159337129_#1more" edges="679519698#2 -679519698#2" priority="true" width="4"
+              shape="911.90,306.70 913.20,312.01 914.43,316.70"/>
+</connections>

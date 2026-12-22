@@ -1,0 +1,557 @@
+{
+ "extends": "today",
+ "title": "K2d Dorfplatz Aspern (erste Probe, angenähert)",
+ "description": "Village-square redesign of Asperner Heldenplatz (K2 Grüner Heldenplatz + K2d bus priority on the corrected 18 Dec base): single lane per direction through the square with compact turn pockets at the stop lines, NW approach bent away from the school wall (stop-line tangent points SSW along the SW arm instead of at the school), Tempo 30 and 25 km/h raised junction plateau, shorter single-stage crossings (~10 m) with 100 % protected pedestrian greens meeting the 0.9 m/s clearance rule, bus priority (green extension + early green without cutting pedestrian greens) for 92A/97A at the main signal, and wide Schulvorplatz and church-side square. No speed bumps and no crash barrier.",
+ "drop_patches": [
+  "siegesplatz.edg.xml",
+  "siegesplatz.con.xml",
+  "three-general.edg.xml",
+  "three-general.con.xml",
+  "corrections.con.xml",
+  "true-crossings.nod.xml",
+  "true-crossings.edg.xml",
+  "true-crossings.con.xml"
+ ],
+ "site_facts_changed": {
+  "main_junction_crossings": "on purpose: Dorfplatz Aspern narrows the junction arms (Siegesplatz eastbound 2->1, westbound 3->2, school arm southbound 2->1, bent NW approach), shortening all three crossings to ~10 m and creating a wide Schulvorplatz forecourt"
+ },
+ "posted_kmh": {
+  "Siegesplatz@highway.primary": 30,
+  "Asperner Heldenplatz@highway.primary": 30,
+  "Asperner Heldenplatz@highway.secondary": 30,
+  "Aspernstraße@highway.primary": 30
+ },
+ "geometry": {
+  "36504292#0": {
+   "lane_width_m": 3.0,
+   "trees": 1.0,
+   "straight_run_m": 122
+  },
+  "-36504292#0": {
+   "lane_width_m": 3.0,
+   "trees": 1.0
+  },
+  "608086896": {
+   "trees": 1.0
+  },
+  "1304850218": {
+   "trees": 1.0
+  },
+  "1304850217": {
+   "trees": 1.0
+  },
+  "449054469": {
+   "trees": 1.0
+  },
+  "449054471#0": {
+   "lane_width_m": 3.0,
+   "trees": 1.0
+  },
+  "449054470": {
+   "lane_width_m": 3.0,
+   "trees": 1.0
+  },
+  "-449054471#0": {
+   "lane_width_m": 3.25,
+   "trees": 1.0
+  },
+  "-449054470": {
+   "lane_width_m": 3.25,
+   "trees": 1.0
+  },
+  "85704885": {
+   "lane_width_m": 3.25,
+   "trees": 1.0
+  },
+  "-85704885": {
+   "lane_width_m": 3.0,
+   "trees": 1.0
+  }
+ },
+ "behaviour": {
+  "merge_courtesy": null,
+  "legacy_nw_draw_share": 0.0,
+  "late_lane_choice_share": 0.2,
+  "very_late_lane_choice_share": 0.05,
+  "bus_priority": {
+   "tls": "siegesplatz_junction",
+   "approach_edges": [
+    "961013925",
+    "961013926",
+    "449054470",
+    "449054471#0"
+   ],
+   "to_edge": "85704885",
+   "detect_m": 150.0,
+   "bus_group": "E_S",
+   "early_cut_groups": [
+    "N_E",
+    "E_N",
+    "N_S"
+   ],
+   "min_green_s": 12.0,
+   "max_extension_s": 8.0
+  }
+ },
+ "signals": {
+  "siegesplatz_junction": {
+   "groups": {
+    "N_S": [
+     "36504292#0:0>85704885"
+    ],
+    "N_E": [
+     "36504292#0:1>-449054471#0"
+    ],
+    "CYC_N": [
+     "-56759735#1>535349100"
+    ],
+    "E_N": [
+     "449054471#0>-36504292#0"
+    ],
+    "E_S": [
+     "449054471#0>85704885"
+    ],
+    "S_E": [
+     "-85704885>-449054471#0"
+    ],
+    "S_N": [
+     "-85704885>-36504292#0"
+    ],
+    "P_N": [
+     ":siegesplatz_junction_c0"
+    ],
+    "P_E": [
+     ":siegesplatz_junction_c1"
+    ],
+    "P_SW": [
+     ":siegesplatz_junction_c3"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 4,
+      "G": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 14,
+      "G": [
+       "S_N",
+       "N_S",
+       "P_E"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 2,
+      "G": [
+       "E_S",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "E_S",
+       "S_E",
+       "P_N",
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "E_S",
+       "S_E"
+      ],
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 12,
+      "G": [
+       "E_S",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_S",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 20,
+      "G": [
+       "N_E",
+       "E_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ],
+      "y": [
+       "N_S"
+      ]
+     },
+     {
+      "dur": 4,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 16,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 4,
+      "G": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 14,
+      "G": [
+       "S_N",
+       "N_S",
+       "P_E"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 2,
+      "G": [
+       "E_S",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 15,
+      "G": [
+       "E_S",
+       "S_E",
+       "P_N",
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "E_S",
+       "S_E"
+      ],
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 12,
+      "G": [
+       "E_S",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_S",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 20,
+      "G": [
+       "N_E",
+       "E_N",
+       "N_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_E",
+       "E_N"
+      ],
+      "y": [
+       "N_S"
+      ]
+     },
+     {
+      "dur": 4,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 16,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW"
+      ]
+     },
+     {
+      "dur": 10,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2
+     }
+    ]
+   },
+   "_note": "ASSUMED 125 s conflict-free village-square signal plan: Phase A (S_N + N_S 25 s; P_E protected 14 s after 4 s lead + 12 s clearance), Phase B (E_S + S_E 32 s, bus-actuated extension up to +8 s/sub-phase; P_N + CYC_N protected 15 s after 2 s lead + 20 s clearance), Phase C (N_E + E_N 53 s with 20 s N_S car-only lead cuttable after 12 s for bus early green, P_SW protected 16 s + 15 s clearance). Zero shared green between turning cars and crossings; all clearances checked against 0.9 m/s rule (tools/clearance.py) and intergreens.py."
+  }
+ },
+ "place": {
+  "asphalt_to_people_m2": 1750,
+  "new_trees": 42,
+  "notes": "ASSUMED village-square area balance (from K2 Grüner Heldenplatz); Schulvorplatz forecourt + church plaza + double tree rows along Siegesplatz and NW approach"
+ },
+ "geometry_sketch": {
+  "_note": "ASSUMED coordinates (SUMO network coords, metres) for game3d village-square dressing: raised plateau, bent NW approach, Schulvorplatz forecourt, church plaza, tree rows",
+  "plateau_centre": [
+   983.4,
+   606.2
+  ],
+  "plateau_radius_m": 16.0,
+  "nw_approach_centreline": [
+   [
+    931.7,
+    696.4
+   ],
+   [
+    950.0,
+    681.0
+   ],
+   [
+    968.0,
+    665.0
+   ],
+   [
+    980.0,
+    650.0
+   ],
+   [
+    982.5,
+    638.0
+   ],
+   [
+    978.5,
+    622.0
+   ],
+   [
+    976.5,
+    614.0
+   ]
+  ],
+  "schulvorplatz_polygon": [
+   [
+    974.0,
+    598.0
+   ],
+   [
+    986.0,
+    598.0
+   ],
+   [
+    1022.0,
+    593.0
+   ],
+   [
+    1020.0,
+    576.0
+   ],
+   [
+    990.0,
+    566.0
+   ],
+   [
+    973.0,
+    570.0
+   ]
+  ],
+  "church_plaza_polygon": [
+   [
+    940.0,
+    672.0
+   ],
+   [
+    958.0,
+    660.0
+   ],
+   [
+    970.0,
+    635.0
+   ],
+   [
+    966.0,
+    608.0
+   ],
+   [
+    944.0,
+    608.0
+   ],
+   [
+    938.0,
+    642.0
+   ]
+  ],
+  "tree_rows": [
+   {
+    "name": "Siegesplatz south (school side)",
+    "points": [
+     [
+      992.0,
+      592.0
+     ],
+     [
+      1004.0,
+      590.0
+     ],
+     [
+      1016.0,
+      588.0
+     ],
+     [
+      1028.0,
+      586.0
+     ],
+     [
+      1040.0,
+      584.0
+     ]
+    ]
+   },
+   {
+    "name": "Church-side village plaza (replacing old straight NW corridor)",
+    "points": [
+     [
+      952.0,
+      658.0
+     ],
+     [
+      958.0,
+      646.0
+     ],
+     [
+      962.0,
+      634.0
+     ],
+     [
+      960.0,
+      620.0
+     ]
+    ]
+   },
+   {
+    "name": "Schulvorplatz forecourt trees",
+    "points": [
+     [
+      982.0,
+      582.0
+     ],
+     [
+      994.0,
+      580.0
+     ],
+     [
+      1006.0,
+      578.0
+     ]
+    ]
+   }
+  ]
+ },
+ "_assumptions": [
+  "ASSUMED village-square prototype on the corrected 18 Dec base (direct child of today): inherits Löwenschule crossings + 73 s signal, real Biberhaufenweg police zebra + island widths + officer, Heustadelgasse zebra, BP station 26A bus stop + lane sign, and mapped footway widths.",
+  "ASSUMED lane narrowing (from K2): Siegesplatz eastbound 2->1 lane (3.25 m), westbound 3->2 lanes (3.0 m), SW arm southbound 2->1 car lane (3.25 m) with kerbside stop 5702, northbound 2 narrow turn pockets (3.0 m), NW approach 2 narrow inbound + 1 outbound (3.0 m).",
+  "ASSUMED NW bend: 36504292#0 / -36504292#0 curved NE then SSW (stop-line tangent -104 deg, parallel to SW arm) so the straight continuation passes 12-15 m west of the school buildings instead of pointing at the school wall, and breaks the straight run (straight_run_m = 122 m, HCM floor).",
+  "ASSUMED Tempo 30 + raised junction plateau (25 km/h on junction connections) + double tree rows (trees = 1.0 in speedrule.py). No speed bumps and no crash barrier. SUMO cannot prove drivers slow down on their own: desired speed is a model input from speedrule.py.",
+  "ASSUMED 125 s conflict-free signal plan with 100 % protected pedestrian greens meeting the 0.9 m/s clearance rule on all three crossings, plus K2d bus priority (R09/ITCS request 150 m before stop line, +8 s/sub-phase green extension on E_S, early cut of car-only N_E+E_N+N_S after 12 s without ever shortening pedestrian greens).",
+  "ASSUMED merge_courtesy off (single southbound car lane on 85704885: no SW-arm merge); legacy_nw_draw_share = 0.0, late_lane_choice_share = 0.2, very_late_lane_choice_share = 0.05 (as K1/K2)."
+ ]
+}

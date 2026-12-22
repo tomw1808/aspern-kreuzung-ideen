@@ -1,0 +1,460 @@
+{
+ "geometry": {
+  "-449054471#0": {
+   "lane_width_m": 3.5,
+   "trees": 0.0
+  },
+  "449054471#0": {
+   "lane_width_m": 3.4,
+   "trees": 0.0
+  },
+  "36504292#0": {
+   "lane_width_m": 3.5,
+   "trees": 0.5
+  },
+  "85704885": {
+   "lane_width_m": 3.3,
+   "trees": 0.0
+  },
+  "-85704885": {
+   "lane_width_m": 3.3,
+   "trees": 0.0
+  }
+ },
+ "banned_turns_open": {
+  "-85704885>-449054471#0": "relation 14479895 bans the right turn inside the junction; on site it runs over the slip lane, which the model's kerb lane stands for",
+  "36504292#0>-449054471#0": "not the turn relation 14479895 means: its from-way lies inside the joined junction; this is the left-hand main stream"
+ },
+ "signals": {
+  "siegesplatz_junction": {
+   "groups": {
+    "N_S": [
+     "36504292#0:0>85704885"
+    ],
+    "N_E": [
+     "36504292#0:1>-449054471#0"
+    ],
+    "CYC_N": [
+     "-56759735#1>535349100"
+    ],
+    "E_N": [
+     "449054471#0>-36504292#0"
+    ],
+    "E_S": [
+     "449054471#0>85704885"
+    ],
+    "S_E": [
+     "-85704885>-449054471#0"
+    ],
+    "S_N": [
+     "-85704885>-36504292#0"
+    ],
+    "P_N": [
+     ":siegesplatz_junction_c0"
+    ],
+    "P_E": [
+     ":siegesplatz_junction_c1"
+    ],
+    "P_SW": [
+     ":siegesplatz_junction_c3"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 10,
+      "G": [
+       "N_S",
+       "P_E"
+      ],
+      "g": [
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_S"
+      ],
+      "g": [
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "N_S"
+      ],
+      "g": [
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "N_S",
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_S",
+       "S_E"
+      ],
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 12,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW"
+      ]
+     },
+     {
+      "dur": 8,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "E_S",
+       "P_N"
+      ],
+      "g": [
+       "E_N"
+      ]
+     },
+     {
+      "dur": 5,
+      "G": [
+       "E_S"
+      ],
+      "g": [
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_N",
+       "E_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 22,
+      "G": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 8,
+      "G": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3
+     },
+     {
+      "dur": 10,
+      "G": [
+       "N_S",
+       "P_E"
+      ],
+      "g": [
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "N_S"
+      ],
+      "g": [
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "N_S"
+      ],
+      "g": [
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "N_S",
+       "N_E",
+       "E_N",
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_S",
+       "S_E"
+      ],
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 12,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 8,
+      "G": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "E_S",
+       "P_N"
+      ],
+      "g": [
+       "E_N"
+      ]
+     },
+     {
+      "dur": 5,
+      "G": [
+       "E_S"
+      ],
+      "g": [
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_N",
+       "E_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 22,
+      "G": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_E",
+       "S_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 8,
+      "G": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 22,
+      "G": [
+       "S_N",
+       "P_E"
+      ]
+     },
+     {
+      "dur": 9,
+      "G": [
+       "S_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_N"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 25,
+      "G": [
+       "S_E",
+       "E_S",
+       "P_N",
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "S_E",
+       "E_S"
+      ],
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "S_E",
+       "E_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_E",
+       "E_S"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 44,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW"
+      ],
+      "g": [
+       "N_S"
+      ]
+     },
+     {
+      "dur": 16,
+      "G": [
+       "N_S",
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_S",
+       "N_E",
+       "E_N"
+      ]
+     },
+     {
+      "dur": 1
+     }
+    ]
+   },
+   "_note": "School rush: three phases measured by hand on 18 Dec 2026, 07:49-07:56, three cycles. A: S -> NW alone, 29-36 s. B: S -> E and E -> S, 27-32 s. C: NW -> S, NW -> E, E -> NW and the SW-arm crossing together, cars 49-70 s, people 34-54 s, ending 16-18 s before the cars. Cycle 122 and 147 s. The plan here is the middle of that range: A 31, B 30, C 60 (people 44), cycle 135 s; the ends are today_cycle122 and today_cycle147 (one seed). NW -> S drives across the SW-arm crossing while people have green and gives way (g). Observed and confirmed by Thomas on 18 Dec 2026: the crossing over the Siegesplatz arm (P_E) is green in phase A, when no car uses that arm; the SW-arm crossing is green together with the cars from the north-west. ASSUMED: the length of P_E (22 s, long enough to clear before the next phase; not timed); the north-west crossing (P_N) and the bicycle link (CYC_N) in phase B; a button call in every cycle. Programme 0 (evening, night) is still the old assumption.",
+   "_note35": "Thomas notes 30 and 35 (16 Dec 2026, on site): no bicycle signal, stop line or small crossing at the south-east corner. The cycle path ends at the kerb (patches/se-cycle-path-end.*); northbound cyclists push their bicycles over the east crossing c1 with the pedestrian green (P_E). Phase lengths unchanged. The diagonal bicycle link CYC_N keeps its own phase."
+  }
+ },
+ "bus_stops": {
+  "heldenplatz_5702": {
+   "lane": "85704885_1",
+   "startPos": "79.5",
+   "endPos": "92.5"
+  }
+ }
+}

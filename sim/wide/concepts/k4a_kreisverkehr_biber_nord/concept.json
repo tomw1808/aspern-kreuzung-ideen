@@ -1,0 +1,152 @@
+{
+ "extends": "k4a_kreisverkehr",
+ "title": "Kleiner Kreisverkehr + Biberhaufenweg-Ampel Nord (Anforderung <=45 s)",
+ "description": "Extending k4a_kreisverkehr: removes both lower police zebra and upper roundabout SW two-stage crossing (k4_x_sw_in/out + island), shifts k4_bay and bus stop heldenplatz_5702 north (12-25.5 m on 41 m 85704885), and adds one demand-actuated synced crossing at 3562969299 (max wait <=45 s, 9.6 m width -> 14 s clearance + 3 s all-red pre-signal buffer, selective northbound pre-signal).",
+ "crossings_not_mapped": {
+  ":k4_x_*": "the idea's own half crossings",
+  ":3562969299_c0": "probe: unified north-arm Biberhaufenweg light"
+ },
+ "site_facts_changed": {
+  "police_zebra": "probe: lower police zebra removed, replaced by north-arm signalised crossing at 3562969299",
+  "main_junction_crossings": "probe: roundabout + unified north-arm Biberhaufenweg crossing at 3562969299",
+  "stop_5702": "probe: heldenplatz_5702 shifted north into lengthened 85704885_1 bus bay ahead of 3562969299"
+ },
+ "bus_stops": {
+  "heldenplatz_5702": {
+   "lane": "85704885_1",
+   "startPos": "12.0",
+   "endPos": "25.5"
+  }
+ },
+ "model_overrides": {
+  "counted_crossing_nodes": [
+   "13120839215",
+   "1033203180",
+   "cluster_1821317081_1976706810_31900571_7159337129_#1more",
+   "cluster_13522633411_13522633412_4964998329",
+   "13368083480",
+   "11032330375",
+   "3562969299"
+  ],
+  "pt_bursts_ASSUMED": {
+   "stops": {
+    "heldenplatz_5702": {
+     "spawn": [
+      "85704885",
+      12.0,
+      25.5
+     ]
+    }
+   }
+  },
+  "blocking_check": {
+   "signal": "biber_north",
+   "crossing_group": "P",
+   "crossings": [
+    ":3562969299_c0"
+   ],
+   "into_edge": "773655062",
+   "from_edge": "-773655062",
+   "slip_to_edge": "-449054471#0",
+   "arm_chain": [
+    "k4_sw_arm",
+    "85704885",
+    "773655062",
+    "30154525#0"
+   ]
+  },
+  "pedestrian_demand_ASSUMED": {
+   "crossing_choice": {
+    "main_route": [
+     [
+      ":k4_x_e_in_c0",
+      ":k4_x_e_out_c0"
+     ],
+     [
+      ":3562969299_c0"
+     ]
+    ],
+    "southern_route": [
+     [
+      ":3562969299_c0"
+     ],
+     [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3"
+     ],
+     [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6"
+     ]
+    ]
+   }
+  }
+ },
+ "behaviour": {
+  "crossings_on_call": [
+   {
+    "tls": [
+     "biber_north"
+    ],
+    "nodes": {
+     "biber_north": "3562969299"
+    },
+    "cars": "V",
+    "max_wait_s": 45,
+    "min_car_green_s": 25,
+    "sync_period_s": 60,
+    "sync_offsets": [
+     15,
+     45
+    ]
+   }
+  ]
+ },
+ "signals": {
+  "police_zebra": null,
+  "k4_x_sw_out": null,
+  "k4_x_sw_in": null,
+  "biber_north": {
+   "_note": "ASSUMED demand-actuated synced crossing at 3562969299 (3 lanes = 9.6 m -> 12.0 s at 0.8 m/s, 13.5 s at 0.71 m/s -> 14 s clearance): 12 s ped green + 14 s clearance, 3 s amber + 3 s all-red (sealing the 20 m northbound pre-signal buffer), max wait <=45 s, selective northbound pre-signal via SHARED_SIGNALS.",
+   "is_light": true,
+   "groups": {
+    "V": [
+     "85704885>773655062"
+    ],
+    "P": [
+     ":3562969299_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 60,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 14
+     }
+    ]
+   }
+  }
+ },
+ "_assumptions": [
+  "Extending k4a_kreisverkehr with unified north-arm Biberhaufenweg light at 3562969299.",
+  "-30154525#0 northbound is single-lane: queued straight-through S->N cars at red pre-signal block turners behind them (honest geometry)."
+ ]
+}

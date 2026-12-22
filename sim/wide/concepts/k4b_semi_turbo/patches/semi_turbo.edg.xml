@@ -1,0 +1,25 @@
+<edges>
+    <!-- K4b Semi-Turbo-Kreisverkehr: Dutch two-offset-half-circles (snail-shell spiral) geometry
+         within the compact ~35 m footprint (R_out <= 17.5 m; churchyard wall & trees untouched):
+         1. Physical kerbed divider on 449054471#0 separates right bypass lane 0 (Aspernstraße) from
+            left circle lane 1 (Biberhaufenweg / Kreisverkehr).
+         2. Outer sweeping arc (k4_ring_e_out -> k4_ring_e_in -> k4_nw_exit): continuous curve from SW
+            around the east (R=15.80 m, w=3.25 m, outer kerb 17.43 m) straight out to Aspernstraße NW.
+         3. Inner spiral arc (k4_e_entry -> k4_ring_e_inner -> k4_ring_nw_out): enters off the Siegesplatz
+            splitter nose into the inner NE lane (R=12.10 m, w=3.25 m, separated by a continuous raised
+            spiral kerb at R=13.95 m from 25 to 82 deg), then spirals smoothly outward along k4_ring_nw_out
+            (R=12.10 -> 15.00 m) into the single-lane W/SW arc toward Biberhaufenweg southbound.
+         4. Central island brick apron pulled inward ~2.0 m on the NE half (snail-shell offset half-circle)
+            strictly clear of every built external and internal lane (zero brick overlap). -->
+    <edge id="449054471#0" to="k4_x_e_in" shape="1049.30,595.10 1034.00,601.30 1013.60,605.50" numLanes="2">
+        <lane index="0" width="3.25" changeLeft="rail" changeRight="rail"/>
+        <lane index="1" width="3.25" changeLeft="rail" changeRight="rail"/>
+    </edge>
+    <edge id="k4_e_entry" from="k4_x_e_in" to="k4_r_e_in" priority="5" numLanes="1" speed="8.33" width="3.25" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="1013.20,605.70 1005.50,606.80 998.00,606.80 993.00,606.10 988.37,605.31"/>
+    <edge id="k4_bypass" from="k4_x_e_in" to="k4_nw_merge" priority="12" numLanes="1" speed="8.33" width="3.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="1013.90,609.40 1004.00,611.90 998.00,614.00 992.60,616.70 987.40,620.30 982.60,624.80 978.50,629.00 974.90,632.40"/>
+    <edge id="k4_ring_e_out" from="k4_r_e_out" to="k4_r_e_in" priority="15" numLanes="1" speed="6.94" width="3.4" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="991.31,594.58 991.91,596.23 992.39,597.94 992.71,599.70 992.83,601.51 992.72,603.34 992.36,605.14 991.72,606.88"/>
+    <edge id="k4_ring_e_in" from="k4_r_e_in" to="k4_r_nw_out" priority="15" numLanes="1" speed="6.94" width="3.25" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="991.72,606.88 990.99,608.26 990.13,609.56 989.14,610.77 988.04,611.88 986.84,612.87 985.54,613.74 984.16,614.48 982.72,615.08 981.22,615.53"/>
+    <edge id="k4_ring_e_inner" from="k4_r_e_in" to="k4_r_nw_out" priority="15" numLanes="1" speed="6.94" width="3.25" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="988.37,605.31 987.81,606.37 987.15,607.37 986.39,608.30 985.55,609.14 984.63,609.91 983.63,610.57 982.58,611.14 981.47,611.59 980.33,611.94"/>
+    <edge id="k4_ring_nw_out" from="k4_r_nw_out" to="k4_r_nw_in" priority="15" numLanes="1" speed="6.94" width="3.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="980.33,611.94 979.17,612.27 977.98,612.65 976.73,613.03 975.39,613.36 973.99,613.56 972.53,613.59 971.06,613.39 969.65,612.93 968.37,612.18"/>
+    <edge id="k4_nw_exit" from="k4_r_nw_out" to="k4_nw_merge" priority="12" numLanes="1" speed="8.33" width="3.5" spreadType="center" disallow="pedestrian tram rail_urban rail rail_electric rail_fast ship" shape="981.22,615.53 979.40,619.60 977.60,624.20 976.10,628.50 974.90,632.40"/>
+</edges>

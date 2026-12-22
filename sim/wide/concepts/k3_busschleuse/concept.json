@@ -1,0 +1,145 @@
+{
+ "site_facts_changed": {
+  "kerb_lane_right_only": "the bus gate closes this lane to cars on purpose"
+ },
+ "extends": "k1_ordnen",
+ "title": "K3 Busschleuse Asperner Heldenplatz",
+ "description": "Bold alternative (filtered permeability, as in Ghent 2017 or the Supergrätzl): the SW arm between the main junction and Biberhaufenweg is open only to buses, bicycles and emergency vehicles. Through traffic between Biberhaufenweg and the B3 uses Langobardenstraße/Oberdorfstraße or Benjowskigasse. The main junction becomes a B3 bend plus a bus phase and an all-pedestrian phase; the school's west side becomes a car-free forecourt.",
+ "drop_patches": [
+  "siegesplatz.edg.xml",
+  "three-general.edg.xml",
+  "three-general.con.xml",
+  "siegesplatz.con.xml",
+  "corrections.con.xml",
+  "k1.con.xml"
+ ],
+ "signals": {
+  "siegesplatz_junction": {
+   "groups": {
+    "N_S": [
+     "36504292#0:0>85704885"
+    ],
+    "N_E": [
+     "36504292#0:1>-449054471#0"
+    ],
+    "JUMP": [
+     "36504292#0:0>-449054471#0"
+    ],
+    "CYC_N": [
+     "-56759735#1>535349100"
+    ],
+    "E_N": [
+     "449054471#0>-36504292#0"
+    ],
+    "E_S": [
+     "449054471#0>85704885"
+    ],
+    "S_E": [
+     "-85704885>-449054471#0"
+    ],
+    "S_N": [
+     "-85704885>-36504292#0"
+    ],
+    "P_N": [
+     ":siegesplatz_junction_c0"
+    ],
+    "P_E": [
+     ":siegesplatz_junction_c1"
+    ],
+    "P_SW": [
+     ":siegesplatz_junction_c3"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 44,
+      "G": [
+       "N_E",
+       "E_N",
+       "P_SW",
+       "JUMP"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_E",
+       "E_N",
+       "JUMP"
+      ]
+     },
+     {
+      "dur": 2,
+      "G": [
+       "P_SW"
+      ]
+     },
+     {
+      "dur": 8,
+      "G": [
+       "N_S",
+       "S_N"
+      ],
+      "g": [
+       "E_S"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_S",
+       "S_N",
+       "E_S"
+      ]
+     },
+     {
+      "dur": 7,
+      "G": [
+       "S_E"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "S_E"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 20,
+      "G": [
+       "P_E",
+       "P_N",
+       "P_SW"
+      ],
+      "g": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "CYC_N"
+      ]
+     },
+     {
+      "dur": 5
+     }
+    ]
+   },
+   "_note35": "Thomas notes 30 and 35 (16 Dec 2026, on site): no bicycle signal, stop line or small crossing at the south-east corner. The cycle path ends at the kerb (patches/se-cycle-path-end.*); northbound cyclists push their bicycles over the east crossing c1 with the pedestrian green (P_E). Phase lengths unchanged. The diagonal bicycle link CYC_N keeps its own phase."
+  }
+ },
+ "place": {
+  "asphalt_to_people_m2": 810,
+  "new_trees": 24,
+  "notes": "SW arm: two car lanes (~100 m x 6.5 m) and one Siegesplatz inbound lane (~50 m x 3.2 m) become forecourt and trees"
+ },
+ "_assumptions": [
+  "Bus gate enforced by camera (36. StVO-Novelle access management) or a physical gate; no car access to the SW arm except emergency.",
+  "Cycle 100 s: B3 44 s, bus phases 15 s, all-pedestrian phase 20 s."
+ ]
+}

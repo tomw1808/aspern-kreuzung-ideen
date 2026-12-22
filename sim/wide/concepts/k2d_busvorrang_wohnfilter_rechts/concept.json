@@ -1,0 +1,24 @@
+{
+ "extends": "k1_ordnen",
+ "uses": ["gruener_platz_k2d", "k2d_busvorrang_wohnfilter"],
+ "title": "K2d mit Durchfahrtsfiltern, Rechtsabbieger ohne Busverkürzung",
+ "description": "Wie K2d mit Durchfahrtsfiltern. Der Busvorrang verlängert weiterhin die Grünphase der Busse, verkürzt aber nicht mehr die Phase, in der vom Siegesplatz nach rechts in Richtung Nordwesten abgebogen wird. Diesen Abbiegestrom belasten die Filter am stärksten.",
+ "behaviour": {
+  "bus_priority": {
+   "tls": "siegesplatz_junction",
+   "approach_edges": [
+    "961013925",
+    "961013926",
+    "449054470",
+    "449054471#0"
+   ],
+   "to_edge": "85704885",
+   "detect_m": 150.0,
+   "bus_group": "E_S",
+   "early_cut_groups": [],
+   "min_green_s": 15.0,
+   "max_extension_s": 12.0,
+   "_early_cut_why": "No early green for the bus: the phases it would cut carry the right turn from Siegesplatz into the north-west arm (E_N), which the residential filters load with about 520 cars in the school rush. E_N cannot also run in the E_S phase: it crosses the zebra over the north arm (c0), green there."
+  }
+ }
+}

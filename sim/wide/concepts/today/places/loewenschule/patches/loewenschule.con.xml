@@ -1,0 +1,9 @@
+<connections>
+    <!-- Löwenschule junction (Langobardenstraße / Oberdorfstraße / Asperner Friedhofweg), all concepts.
+         Oberdorfstraße right turn and Langobardenstraße straight on merge into 89038709#0, whose car lane
+         is 1 since loewenschule.edg.xml adds the sidewalks. The right turn waits at an internal point 6 m
+         in, before the tram 25 track (crossed about 8.5 m in), so no car waits on the track; neither link
+         enters the junction without space behind it. -->
+    <connection from="-89038706#4" to="89038709#0" fromLane="1" toLane="1" contPos="6.0" keepClear="true"/>
+    <connection from="89038708#5" to="89038709#0" fromLane="1" toLane="1" keepClear="true"/>
+</connections>

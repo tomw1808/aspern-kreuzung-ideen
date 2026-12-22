@@ -1,0 +1,50 @@
+<connections>
+    <!-- Dorfplatz Aspern: clean single-lane connections per movement at the compact main junction, raised junction
+         plateau at 25 km/h (6.94 m/s), keepClear enabled (no box blocking). Replaces sim/patches/siegesplatz.con.xml,
+         three-general.con.xml and corrections.con.xml. -->
+    <!-- Siegesplatz westbound narrowing at Ehrensteingasse: bus lane (0) + lane 1 -> lane 0, lane 2 -> lane 1. -->
+    <delete from="961013926" to="449054470"/>
+    <connection from="961013926" to="449054470" fromLane="0" toLane="0"/>
+    <connection from="961013926" to="449054470" fromLane="1" toLane="0"/>
+    <connection from="961013926" to="449054470" fromLane="2" toLane="1"/>
+    <delete from="449054470" to="449054471#0"/>
+    <connection from="449054470" to="449054471#0" fromLane="0" toLane="0"/>
+    <connection from="449054470" to="449054471#0" fromLane="1" toLane="1"/>
+
+    <!-- Remove cycle-track vehicle crossings as in base patch. -->
+    <delete from="36504292#0" to="535349100"/>
+    <delete from="36504292#0" to="56759735#1"/>
+    <delete from="449054471#0" to="56759735#1"/>
+    <delete from="449054471#0" to="535349100"/>
+    <delete from="-85704885" to="56759735#1"/>
+    <delete from="-85704885" to="535349100"/>
+    <delete from="-85704885" to="85704885"/>
+    <delete from="-56759735#1" to="-36504292#0"/>
+    <delete from="-56759735#1" to="85704885"/>
+    <delete from="-56759735#1" to="-449054471#0"/>
+    <delete from="-56759735#1" to="56759735#1"/>
+    <delete from="535349104#0" to="-36504292#0"/>
+    <delete from="535349104#0" to="-449054471#0"/>
+    <delete from="535349104#0" to="85704885"/>
+    <delete from="36504292#0" to="85704885"/>
+    <delete from="36504292#0" to="-449054471#0"/>
+    <delete from="449054471#0" to="-36504292#0"/>
+    <delete from="449054471#0" to="85704885"/>
+    <delete from="-85704885" to="-449054471#0"/>
+    <delete from="-85704885" to="-36504292#0"/>
+
+    <!-- One lane per movement, raised village-square plateau: 25 km/h (6.94 m/s) through the junction. -->
+    <connection from="36504292#0" to="85704885" fromLane="0" toLane="1" speed="6.94"/>
+    <connection from="36504292#0" to="-449054471#0" fromLane="1" toLane="0" speed="6.94"/>
+    <connection from="449054471#0" to="-36504292#0" fromLane="0" toLane="0" speed="6.94"/>
+    <connection from="449054471#0" to="85704885" fromLane="1" toLane="1" speed="6.94"/>
+    <connection from="-85704885" to="-449054471#0" fromLane="1" toLane="0" speed="6.94"/>
+    <connection from="-85704885" to="-36504292#0" fromLane="2" toLane="0" speed="6.94"/>
+
+    <!-- SW arm southbound: single lane splits at the short stub 773655062 into right-turn pocket (lane 1) and
+         through lane (lane 2); kerb lane stays right-turn-only into Langobardenstraße (site fact kerb_lane_right_only). -->
+    <delete from="85704885" to="773655062"/>
+    <connection from="85704885" to="773655062" fromLane="1" toLane="1"/>
+    <connection from="85704885" to="773655062" fromLane="1" toLane="2"/>
+    <delete from="773655062" to="30154525#0" fromLane="1" toLane="1"/>
+</connections>

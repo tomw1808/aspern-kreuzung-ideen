@@ -1,0 +1,273 @@
+{
+ "signals": {
+  "cluster_1033203135_1033203149_13338310166_13338310167_#22more": {
+   "_note": "Löwenschule junction, measured by hand on 18 Dec 2026 (last round, from 08:02:53; one cycle): north 21 s, east 16 s, west 24 s, left turn from the west about 3 s later; cycle about 73 s; no dependence on the tram. Clearance 4 s after each phase (what is left of the 73 s). ASSUMED: tram, bicycles and the Friedhofweg exit (with the north phase), which were not timed. P_NORTH is crossing 2 (Oberdorfstraße) with the cycle path beside it, P_SOUTH crossing 3 (Asperner Friedhofweg). P_LANGO (cycle path and car lanes) and P_TRAM (tracks) are crossing 8 over Langobardenstraße: ASSUMED green with the north phase (Thomas's impression on site, not timed, note 45): the car lanes for 13 s, so that people are over before the east phase, the tracks for the whole phase, because trams go only in the west phase. Cars that turn across a green crossing give way. Crossings 2 and 3 lie as on site since note 60 and are 8.8 m and 7.2 m long (before 7.1 m and 6.4 m): at a child's 1.15 m/s that takes 7.7 s and 6.2 s. After 2 the first crossing traffic gets green 7 s later (bicycles from the west) and 10 s later (cars). After 3 cars from the east get green 4 s later and have about 20 m to drive. The measured times are unchanged. Used for all time windows, measured in the morning only.",
+   "groups": {
+    "N_CAR": [
+     "-89038706#4>89038709#0"
+    ],
+    "N_LEFT": [
+     "-89038706#4>29281228#3",
+     "-89038706#4>172838924#2"
+    ],
+    "N_BIKE": [
+     "-89038706#4>-1455744418#3",
+     "-89038706#4>192573506#1",
+     "-89038706#4>-192573509#3",
+     "192573509#3>89038706#4",
+     "192573509#3>89038709#0",
+     "192573509#3>-1455744418#3",
+     "192573509#3>29281228#3",
+     "192573509#3>192573506#1",
+     "192573509#3>172838924#2"
+    ],
+    "FRIEDHOF": [
+     "-29281228#3>192573506#1",
+     "-29281228#3>172838924#2",
+     "-29281228#3>-192573509#3",
+     "-29281228#3>89038706#4",
+     "-29281228#3>89038709#0",
+     "-29281228#3>-1455744418#3"
+    ],
+    "E_CAR": [
+     "89038708#5>89038709#0",
+     "89038708#5>-1455744418#3",
+     "89038708#5>29281228#3",
+     "89038708#5>192573506#1"
+    ],
+    "E_RIGHT": [
+     "89038708#5>89038706#4"
+    ],
+    "E_BIKE": [
+     "89038708#5>-192573509#3",
+     "-192573506#1>172838924#2",
+     "-192573506#1>-192573509#3",
+     "-192573506#1>89038706#4",
+     "-192573506#1>89038709#0",
+     "-192573506#1>-1455744418#3",
+     "-192573506#1>29281228#3"
+    ],
+    "W_MAIN": [
+     "1042430081#0>29281228#3",
+     "1042430081#0>172838924#2"
+    ],
+    "W_LEFT": [
+     "1042430081#0>89038706#4"
+    ],
+    "W_BIKE": [
+     "1455744418#3>29281228#3",
+     "1455744418#3>192573506#1",
+     "1455744418#3>172838924#2",
+     "1455744418#3>-192573509#3",
+     "1455744418#3>89038706#4",
+     "1455744418#3>89038709#0"
+    ],
+    "TRAM": [
+     "59984993#1>59984993#3",
+     "769122260#15>769122260#17"
+    ],
+    "P_SOUTH": [
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c6"
+    ],
+    "P_NORTH": [
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c0",
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c5"
+    ],
+    "P_LANGO": [
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c7"
+    ],
+    "P_TRAM": [
+     ":cluster_1033203135_1033203149_13338310166_13338310167_#22more_c1"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 13,
+      "G": [
+       "N_CAR",
+       "P_SOUTH",
+       "P_LANGO",
+       "P_TRAM"
+      ],
+      "g": [
+       "N_LEFT",
+       "N_BIKE",
+       "FRIEDHOF"
+      ]
+     },
+     {
+      "dur": 8,
+      "G": [
+       "N_CAR",
+       "P_SOUTH",
+       "P_TRAM"
+      ],
+      "g": [
+       "N_LEFT",
+       "N_BIKE",
+       "FRIEDHOF"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "N_CAR",
+       "N_LEFT",
+       "N_BIKE",
+       "FRIEDHOF"
+      ]
+     },
+     {
+      "dur": 1
+     },
+     {
+      "dur": 13,
+      "G": [
+       "E_CAR",
+       "P_NORTH"
+      ],
+      "g": [
+       "E_BIKE",
+       "E_RIGHT"
+      ]
+     },
+     {
+      "dur": 3,
+      "G": [
+       "E_CAR"
+      ],
+      "g": [
+       "E_BIKE",
+       "E_RIGHT"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "E_CAR",
+       "E_BIKE",
+       "E_RIGHT"
+      ]
+     },
+     {
+      "dur": 1
+     },
+     {
+      "dur": 3,
+      "G": [
+       "TRAM"
+      ],
+      "g": [
+       "W_MAIN",
+       "W_BIKE"
+      ]
+     },
+     {
+      "dur": 21,
+      "G": [
+       "TRAM",
+       "P_SOUTH"
+      ],
+      "g": [
+       "W_MAIN",
+       "W_LEFT",
+       "W_BIKE"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "TRAM",
+       "W_MAIN",
+       "W_LEFT",
+       "W_BIKE"
+      ]
+     },
+     {
+      "dur": 1
+     }
+    ]
+   }
+  },
+  "1834967857": {
+   "_note": "Dark unless a tram comes (18 Dec 2026, note 56).",
+   "groups": {
+    "V": [
+     "172838924#3>172838924#4"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 90,
+      "O": [
+       "V"
+      ]
+     }
+    ]
+   }
+  },
+  "6832551638": {
+   "_note": "Dark unless a tram comes (18 Dec 2026, note 56).",
+   "groups": {
+    "V": [
+     "89038708#2>89038708#3"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 90,
+      "O": [
+       "V"
+      ]
+     }
+    ]
+   }
+  },
+  "6832551639": {
+   "_note": "Dark unless a tram comes (18 Dec 2026, note 56).",
+   "groups": {
+    "V": [
+     "89038711#0>89038711#1"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 90,
+      "O": [
+       "V"
+      ]
+     }
+    ]
+   }
+  },
+  "6832551640": {
+   "_note": "Dark unless a tram comes (18 Dec 2026, note 56).",
+   "groups": {
+    "V": [
+     "89038710#1>89038710#2"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 90,
+      "O": [
+       "V"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "model_overrides": {
+  "own_line_crossing_nodes": {
+   "loewenschule": [
+    "cluster_1033203135_1033203149_13338310166_13338310167_#22more"
+   ]
+  }
+ }
+}

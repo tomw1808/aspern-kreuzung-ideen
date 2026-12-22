@@ -1,0 +1,113 @@
+{
+ "crossings_not_mapped": {
+  ":k1b_x_sw_*": "the concept's two signalled half-crossings over the school arm around the wide middle island (Thomas note 64)"
+ },
+ "extends": "today",
+ "site_facts_changed": {
+  "main_junction_crossings": "on purpose: school-arm crossing c3 (23.6 m) is replaced by two short 6.4 m signalled half-crossings around one ~7 m wide protected middle island within the existing kerb-to-kerb width; c0 (13.1 m) and c1 (18.2 m) stay at their mapped lengths"
+ },
+ "title": "K1b Kompakte Kreuzung mit breiter Mittelinsel (erste Probe, angenähert)",
+ "description": "Compact rebuild of the school-arm mouth within today's 23.6 m kerb-to-kerb width (Thomas note 64, Hong Kong Chuk Yuen Road pattern): keeps all traffic lanes of today (2 southbound + 2 northbound + 2 m cycle lane on the school arm; unchanged NW and Siegesplatz arms), pulls the four car lanes cleanly together on either side of ONE wide protected middle island (~6.6 m perpendicular / ~7.0 m staggered depth x 6 m width, ~42 m2 for ~30 children), and splits the school-arm crossing into two short 6.4 m signalled halves with 100 % protected pedestrian greens meeting the 0.9 m/s clearance rule on every crossing.",
+ "drop_patches": [
+  "siegesplatz.con.xml",
+  "corrections.con.xml",
+  "true-crossings.edg.xml",
+  "true-crossings.con.xml"
+ ],
+ "bus_stops": {
+  "heldenplatz_5702": {
+   "lane": "85704885_1",
+   "startPos": "61.5",
+   "endPos": "74.5"
+  }
+ },
+ "model_overrides": {
+  "box_junctions": [
+   "siegesplatz_junction",
+   "k1b_x_sw_sb",
+   "k1b_x_sw_nb"
+  ],
+  "approaches": {
+   "sw_arm_north": {
+    "stop_edge": "-85704885"
+   }
+  },
+  "blocking_check": {
+   "signal": "k1b_x_sw_sb",
+   "crossing_group": "P",
+   "crossings": [
+    ":k1b_x_sw_sb_c0",
+    ":k1b_x_sw_nb_c0"
+   ],
+   "into_edge": "85704885",
+   "from_edge": "-85704885",
+   "slip_to_edge": "-449054471#0",
+   "arm_chain": [
+    "k1b_sw_sb_top",
+    "85704885",
+    "773655062",
+    "30154525#0"
+   ],
+   "through_lane": "85704885_2"
+  },
+  "pedestrian_demand_ASSUMED": {
+   "crossing_choice": {
+    "main_route": [
+     [
+      ":siegesplatz_junction_c1"
+     ],
+     [
+      ":k1b_x_sw_sb_c0",
+      ":k1b_x_sw_nb_c0"
+     ]
+    ]
+   }
+  },
+  "pt_bursts_ASSUMED": {
+   "stops": {
+    "heldenplatz_5702": {
+     "spawn": [
+      "85704885",
+      61.5,
+      74.5
+     ]
+    }
+   }
+  }
+ },
+ "base_model_overrides": {
+  "movements": {
+   "class_church_to_school": {
+    "walk": null,
+    "edges": [
+     "535349103#2",
+     "1188094589#2"
+    ]
+   },
+   "class_siegesplatz_to_school": {
+    "walk": null,
+    "edges": [
+     "1188094597#1",
+     "1188094589#2"
+    ],
+    "depart_pos_m": 12
+   },
+   "class_southwest_to_school": {
+    "walk": null,
+    "edges": [
+     "535349103#3",
+     "1188094589#2"
+    ],
+    "depart_pos_m": 2
+   }
+  }
+ },
+ "_assumptions": [
+  "First sample of K1b (Kompakte Kreuzung mit breiter Mittelinsel, Thomas note 64) on the corrected 18 Dec base (direct child of today). Everything below is ASSUMED until surveyed.",
+  "ASSUMED cross-section within today's real 23.65 m diagonal (~20.9 m perpendicular) kerb-to-kerb width at the school-arm mouth: 2 southbound car lanes (2 x 3.20 m = 6.40 m) hugging the west kerb, ONE wide protected middle island (~6.6 m perpendicular / ~7.0 m staggered depth x 6.0 m crossing width = ~42 m2, comfortably holding ~30 children at ~1.4 m2/child), 2 northbound car lanes (2 x 3.20 m = 6.40 m) pulled cleanly together on the east side, and the 2.0 m cycle path along the east kerb ending at se_cycle_path_end as today. Zero lane reduction anywhere on the junction.",
+  "ASSUMED staggered split crossings (Chuk Yuen Road pattern): west half k1b_x_sw_sb (6.40 m over southbound) slightly north of east half k1b_x_sw_nb (6.40 m over northbound), each 6 m wide with its own signal synced to the 135 s main-junction cycle.",
+  "ASSUMED 135 s conflict-free signal coordination (same cycle as today): Phase A (S_N 34 s; P_E 14 s protected + 22 s clearance >= 21 s for 18.2 m; west half k1b_x_sw_sb 22 s protected green + 13 s clearance), Phase B (E_S + S_E 30 s; P_N + CYC_N 15 s protected + 18 s clearance >= 15 s for 13.1 m), Phase C (N_E + E_N 56 s with 24 s unopposed N_S, then 16 s west half k1b_x_sw_sb + 51 s east half k1b_x_sw_nb overlapping in a green wave across the island, 10-14 s clearance >= 8 s for 6.4 m). Zero shared green between turning cars and any crossing; every crossing meets the 0.9 m/s clearance rule.",
+  "Unchanged from today: all traffic lane counts, merge_courtesy on the SW arm, bus stop 5702 position relative to Biberhaufenweg, Löwenschule 73 s signal and crossings, Biberhaufenweg police zebra + island + officer, Heustadelgasse zebra, BP station 26A bus stop + lane sign, and mapped footway widths.",
+  "What SUMO cannot show: informal shortcuts across the island or outside the crossings, the design trade-off of guardrails/railings on the island (guide children vs trap cyclists/visual clutter), driver red-light compliance, and crash outcomes."
+ ]
+}

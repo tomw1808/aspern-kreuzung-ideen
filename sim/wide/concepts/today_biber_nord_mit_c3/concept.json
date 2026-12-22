@@ -1,0 +1,124 @@
+{
+ "extends": "today",
+ "title": "Heute + Biberhaufenweg-Ampel Nord (mit c3, <=45 s)",
+ "description": "Extending today: keeps the main-junction south-arm crossing (:siegesplatz_junction_c3) intact and replaces only the lower police zebra with a shifted southbound bus stop heldenplatz_5702 (65.0-78.0 m) plus a demand-actuated synced north-arm crossing at 3562969299 (max wait <=45 s, 19 s clearance for 12.80 m crossing + 3 s all-red pre-signal buffer, selective northbound pre-signal before Langobardenstraße/Benjowskigasse).",
+ "crossings_not_mapped": {
+  ":3562969299_c0": "probe: new signalised Biberhaufenweg north-arm crossing"
+ },
+ "site_facts_changed": {
+  "police_zebra": "probe: lower police zebra removed, replaced by north-arm signalised crossing at 3562969299",
+  "stop_5702": "probe: heldenplatz_5702 shifted north to 65.0-78.0 m ahead of 3562969299"
+ },
+ "bus_stops": {
+  "heldenplatz_5702": {
+   "lane": "85704885_1",
+   "startPos": "65.0",
+   "endPos": "78.0"
+  }
+ },
+ "model_overrides": {
+  "counted_crossing_nodes": [
+   "13120839215",
+   "1033203180",
+   "cluster_1821317081_1976706810_31900571_7159337129_#1more",
+   "cluster_13522633411_13522633412_4964998329",
+   "13368083480",
+   "11032330375",
+   "3562969299"
+  ],
+  "pt_bursts_ASSUMED": {
+   "stops": {
+    "heldenplatz_5702": {
+     "spawn": [
+      "85704885",
+      65.0,
+      78.0
+     ]
+    }
+   }
+  },
+  "pedestrian_demand_ASSUMED": {
+   "crossing_choice": {
+    "southern_route": [
+     [
+      ":3562969299_c0"
+     ],
+     [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c3"
+     ],
+     [
+      ":cluster_13351099467_1821317132_1976707945_596140421_#4more_c6"
+     ]
+    ]
+   }
+  }
+ },
+ "behaviour": {
+  "crossings_on_call": [
+   {
+    "tls": [
+     "biber_north"
+    ],
+    "nodes": {
+     "biber_north": "3562969299"
+    },
+    "cars": "V",
+    "max_wait_s": 45,
+    "min_car_green_s": 25,
+    "sync_period_s": 135,
+    "sync_offsets": [
+     12,
+     57,
+     102
+    ]
+   }
+  ]
+ },
+ "signals": {
+  "police_zebra": null,
+  "biber_north": {
+   "_note": "ASSUMED demand-actuated synced crossing at 3562969299: 12 s ped green + 19 s clearance (12.80 m / 0.67 m/s = 19.0 s, covering slow children and late-green step-offs), 3 s amber + 3 s all-red (sealing the 20 m northbound pre-signal buffer), max wait <=45 s, selective northbound pre-signal via SHARED_SIGNALS.",
+   "is_light": true,
+   "groups": {
+    "V": [
+     "85704885>773655062"
+    ],
+    "P": [
+     ":3562969299_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 60,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 19
+     }
+    ]
+   }
+  }
+ },
+ "_assumptions": [
+  "Extending today: keeps :siegesplatz_junction_c3 intact and replaces only lower police_zebra with north-arm Biberhaufenweg light at 3562969299 (19 s clearance, 3 s all-red).",
+  "-30154525#0 northbound is single-lane: queued straight-through S->N cars at red pre-signal block turners behind them (honest geometry)."
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "extends": "today_biber_nord",
+ "title": "Probe: Heute + Biberhaufenweg-Ampel Nord (Festzeit 2x/135 s)",
+ "description": "Fixed-synced comparison (no button) to today_biber_nord: 2 pedestrian greens per 135 s cycle (67/68 s spacing, 12 s ped green + 16 s clearance).",
+ "behaviour": {
+  "crossings_on_call": []
+ },
+ "signals": {
+  "biber_north": {
+   "programs": {
+    "0": [
+     {
+      "dur": 12,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 16
+     },
+     {
+      "dur": 34,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 16
+     },
+     {
+      "dur": 23,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   },
+   "is_light": true,
+   "groups": {
+    "V": [
+     "85704885>773655062"
+    ],
+    "P": [
+     ":3562969299_c0"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,860 @@
+{
+ "crossings_not_mapped": {
+  ":k4_x_*": "the turbo roundabout's own signalled half-crossings, set back from the ring with middle islands"
+ },
+ "extends": "today",
+ "site_facts_changed": {
+  "main_junction_crossings": "on purpose: the main junction with its three crossings is replaced by a 44 m two-lane spiral turbo roundabout and six signalled half-crossings over middle islands"
+ },
+ "title": "K4b Turbokreisverkehr (erste Probe, angenähert)",
+ "description": "First sample of K4b (turbo roundabout on the corrected 18 Dec base): 44 m outer-diameter spiral two-lane turbo roundabout (largest clean fit clear of surrounding buildings) with 0.5 m raised kerbed lane dividers (no lane changes inside the ring; lanes chosen before entry), continuous outer turbo lane for Siegesplatz -> north-west without any merge, two-lane entries on all three arms and two-lane north-west exit into Aspernstraße, and six signalled half-crossings (6 m wide, 60 s cycle, 0.9 m/s clearance) set back from the circle over middle islands.",
+ "drop_patches": [
+  "siegesplatz.edg.xml",
+  "siegesplatz.con.xml",
+  "corrections.con.xml",
+  "three-general.con.xml",
+  "three-general.edg.xml",
+  "se-cycle-path-end.con.xml",
+  "true-crossings.nod.xml",
+  "true-crossings.edg.xml",
+  "true-crossings.con.xml"
+ ],
+ "behaviour": {
+  "merge_courtesy": null
+ },
+ "bus_stops": {
+  "heldenplatz_5702": {
+   "lane": "85704885_1",
+   "startPos": "12.0",
+   "endPos": "25.5"
+  }
+ },
+ "model_overrides": {
+  "centre_node": "k4_r_nw_in",
+  "box_junction": "k4_r_e_in",
+  "box_junctions": [
+   "k4_r_e_out",
+   "k4_r_e_in",
+   "k4_r_nw_out",
+   "k4_r_nw_in",
+   "k4_r_sw_out",
+   "k4_r_sw_in",
+   "k4_x_e_in",
+   "k4_x_e_out",
+   "k4_x_nw_in",
+   "k4_x_nw_out",
+   "k4_x_sw_out",
+   "k4_x_sw_in"
+  ],
+  "approaches": {
+   "aspernstrasse": {
+    "stop_edge": "k4_nw_entry"
+   },
+   "siegesplatz": {
+    "stop_edge": "k4_e_entry"
+   },
+   "sw_arm_north": {
+    "stop_edge": "k4_sw_entry"
+   }
+  },
+  "frontage": {
+   "sw_southbound": {
+    "edge": "k4_sw_arm",
+    "position_m": 6
+   },
+   "b3_eastbound": {
+    "edge": "-449054471#0",
+    "position_m": 18
+   }
+  },
+  "blocking_check": {
+   "signal": "k4_x_sw_out",
+   "crossing_group": "P",
+   "crossings": [
+    ":k4_x_sw_out_c0"
+   ],
+   "into_edge": "k4_sw_arm",
+   "from_edge": "-85704885",
+   "slip_to_edge": "-449054471#0",
+   "arm_chain": [
+    "k4_sw_arm",
+    "85704885",
+    "773655062",
+    "30154525#0"
+   ]
+  },
+  "bike_entry_ASSUMED": null,
+  "cycle_path_end_ASSUMED": {
+   "bike_south": {
+    "ride": [
+     "-56759735#2",
+     "-56759735#1"
+    ],
+    "walk_from": "56759735#1",
+    "walk_to": "535349103#3",
+    "ride_speed_ms": 5.0
+   }
+  },
+  "pedestrian_demand_ASSUMED": {
+   "crossing_choice": {
+    "main_route": [
+     [
+      ":k4_x_e_in_c0",
+      ":k4_x_e_out_c0"
+     ],
+     [
+      ":k4_x_sw_out_c0",
+      ":k4_x_sw_in_c0"
+     ]
+    ]
+   }
+  },
+  "pt_bursts_ASSUMED": {
+   "stops": {
+    "heldenplatz_5702": {
+     "spawn": [
+      "85704885",
+      7.0,
+      20.5
+     ]
+    }
+   }
+  }
+ },
+ "base_model_overrides": {
+  "movements": {
+   "church_to_school": {
+    "depart_pos_m": 48
+   },
+   "school_to_church": {
+    "arrival_pos_m": 50
+   },
+   "west_to_siegesplatz_north": {
+    "depart_pos_m": 52,
+    "arrival_pos_m": 8
+   },
+   "siegesplatz_north_to_west": {
+    "depart_pos_m": 8,
+    "arrival_pos_m": 52
+   },
+   "north_to_school": {
+    "depart_pos_m": 12
+   },
+   "school_to_north": {
+    "arrival_pos_m": 12
+   },
+   "southwest_to_school": {
+    "depart_pos_m": 2
+   },
+   "class_church_to_school": {
+    "walk": null,
+    "edges": [
+     "535349103#2",
+     "1188094589#2"
+    ]
+   },
+   "class_siegesplatz_to_school": {
+    "walk": null,
+    "edges": [
+     "1188094597#1",
+     "1188094589#2"
+    ],
+    "depart_pos_m": 12
+   },
+   "class_southwest_to_school": {
+    "walk": null,
+    "edges": [
+     "535349103#3",
+     "1188094589#2"
+    ],
+    "depart_pos_m": 2
+   }
+  }
+ },
+ "_assumptions": [
+  "First sample of K4b (Turbokreisverkehr) on the corrected 18 Dec base (direct child of today). Everything below is ASSUMED until a survey and a design office confirm it.",
+  "ASSUMED space fit: 44.0 m outer asphalt diameter (R_out = 22.0 m, centre 977.4,600.2) is the largest clean turbo fit clear of surrounding building facades (12.8 m to NE house, 13.3 m to W house, 14.1 m to SE school, 17.8 m to church). However, the 22 m ring + 2.5 m outer path crosses the existing west churchyard low wall (at 16.0-21.3 m W, taking ~6-8 m on the church/Löwe side) and intersects 4 existing trees (3 small school-forecourt trees at 22.2-24.2 m SE, 1 large 9 m tree at 24.5 m W). Turning path of 18 m articulated buses is not proven by a design tool.",
+  "ASSUMED spiral turbo lanes: 10.0 m green centre, 2.5 m mountable brick apron, 4.5 m inner lane, 0.5 m raised kerbed divider (changeLeft/Right=none inside the ring), 4.5 m outer spiral lane. Lanes are chosen before the crossings: E->NW uses the dedicated outer turbo lane with zero yielding and exits directly onto the 2-lane NW outbound arm (no merge); every other entry yields to at most one circulating lane.",
+  "ASSUMED speeds: 25 km/h (6.94 m/s) in the turbo ring, 30 km/h (8.33 m/s) on entries/exits; outer arms keep today's geometry speed rule. SUMO cannot prove drivers slow down on their own: desired speed is a model input.",
+  "ASSUMED crossings (answering Thomas's two-lane safety question): NO unprotected multi-lane crossings. All six half-crossings (6 m wide, 14 s walk green, 60 s cycle, +10 s green wave toward the school) are signalled and set back 12-25 m from the circle over middle islands (~4.5-5 m deep x 6 m wide, ~30 children). Clearances meet the 0.9 m/s rule on every half (8-9 s on 6.4 m two-lane halves, 5 s on 3.2-3.5 m one-lane halves).",
+  "ASSUMED bus stop 5702: bus bay beside the single southbound lane on 85704885 (30 s dwell, same departure priority as today); merge_courtesy off (no southbound car merge on SW arm).",
+  "Unchanged from today: demand, seeds, Löwenschule 73 s signal and crossings, Biberhaufenweg police zebra + island widths + officer, Heustadelgasse zebra, BP station 26A bus stop + lane sign."
+ ],
+ "signals": {
+  "siegesplatz_junction": null,
+  "k4_x_e_in": {
+   "groups": {
+    "V": [
+     "449054471#0>k4_e_entry"
+    ],
+    "P": [
+     ":k4_x_e_in_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 9
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 9
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     }
+    ]
+   }
+  },
+  "k4_x_e_out": {
+   "groups": {
+    "V": [
+     "k4_e_exit>-449054471#0"
+    ],
+    "P": [
+     ":k4_x_e_out_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 5,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 31,
+      "G": [
+       "V"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 5,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 31,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_nw_in": {
+   "groups": {
+    "V": [
+     "36504292#0>k4_nw_entry"
+    ],
+    "P": [
+     ":k4_x_nw_in_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 2,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 9
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 2,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 9
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 12,
+      "G": [
+       "P"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_nw_out": {
+   "groups": {
+    "V": [
+     "k4_nw_exit>-36504292#0"
+    ],
+    "P": [
+     ":k4_x_nw_out_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 8,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 9
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 6,
+      "G": [
+       "P"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 8,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 9
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 6,
+      "G": [
+       "P"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_sw_out": {
+   "groups": {
+    "V": [
+     "k4_sw_exit>k4_sw_arm"
+    ],
+    "P": [
+     ":k4_x_sw_out_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 25,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 11,
+      "G": [
+       "V"
+      ]
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 25,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 5
+     },
+     {
+      "dur": 11,
+      "G": [
+       "V"
+      ]
+     }
+    ]
+   }
+  },
+  "k4_x_sw_in": {
+   "groups": {
+    "V": [
+     "-85704885>k4_sw_entry"
+    ],
+    "P": [
+     ":k4_x_sw_in_c0"
+    ]
+   },
+   "programs": {
+    "0": [
+     {
+      "dur": 3
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 6
+     }
+    ],
+    "school_rush": [
+     {
+      "dur": 3
+     },
+     {
+      "dur": 32,
+      "G": [
+       "V"
+      ]
+     },
+     {
+      "dur": 3,
+      "y": [
+       "V"
+      ]
+     },
+     {
+      "dur": 2
+     },
+     {
+      "dur": 14,
+      "G": [
+       "P"
+      ]
+     },
+     {
+      "dur": 6
+     }
+    ]
+   }
+  }
+ },
+ "geometry_sketch": {
+  "_note": "ASSUMED coordinates (SUMO metres) for game3d/ render-only dressing of the 44 m spiral turbo roundabout",
+  "centre": [
+   977.4,
+   600.2
+  ],
+  "r_out_m": 22.0,
+  "r_outer_lane_m": 19.75,
+  "r_divider_m": 17.25,
+  "divider_width_m": 0.5,
+  "r_inner_lane_m": 14.75,
+  "lane_m": 4.5,
+  "apron_m": 2.5,
+  "r_green_m": 10.0,
+  "arms_deg": {
+   "e_out": -20,
+   "e_in": 28,
+   "nw_out": 72,
+   "nw_in": 126,
+   "sw_out": 218,
+   "sw_in": 272
+  },
+  "spiral_dividers": [
+   {
+    "name": "NE divider (E->NW outer vs SW->NW / E->SW inner)",
+    "points": [
+     [
+      992.63,
+      608.3
+     ],
+     [
+      991.47,
+      610.18
+     ],
+     [
+      990.08,
+      611.89
+     ],
+     [
+      988.49,
+      613.41
+     ],
+     [
+      986.71,
+      614.72
+     ],
+     [
+      984.78,
+      615.79
+     ],
+     [
+      982.73,
+      616.61
+     ]
+    ]
+   },
+   {
+    "name": "W divider (E->SW / NW->SW outer vs NW->E inner)",
+    "points": [
+     [
+      967.26,
+      614.16
+     ],
+     [
+      965.16,
+      612.35
+     ],
+     [
+      963.37,
+      610.24
+     ],
+     [
+      961.95,
+      607.87
+     ],
+     [
+      960.92,
+      605.3
+     ],
+     [
+      960.32,
+      602.6
+     ],
+     [
+      960.15,
+      599.84
+     ],
+     [
+      960.43,
+      597.09
+     ],
+     [
+      961.15,
+      594.41
+     ],
+     [
+      962.28,
+      591.89
+     ],
+     [
+      963.81,
+      589.58
+     ]
+    ]
+   },
+   {
+    "name": "SE divider (NW->E / SW->E outer vs SW->NW inner)",
+    "points": [
+     [
+      978.0,
+      582.96
+     ],
+     [
+      980.54,
+      583.24
+     ],
+     [
+      983.02,
+      583.89
+     ],
+     [
+      985.37,
+      584.9
+     ],
+     [
+      987.54,
+      586.24
+     ],
+     [
+      989.49,
+      587.9
+     ],
+     [
+      991.18,
+      589.82
+     ],
+     [
+      992.56,
+      591.97
+     ],
+     [
+      993.61,
+      594.3
+     ]
+    ]
+   }
+  ],
+  "islands": {
+   "east": {
+    "centre": [
+     1015.5,
+     601.2
+    ],
+    "width_m": 6.0,
+    "depth_m": 4.8
+   },
+   "nw": {
+    "centre": [
+     959.8,
+     649.0
+    ],
+    "width_m": 6.0,
+    "depth_m": 5.0
+   },
+   "sw": {
+    "centre": [
+     961.5,
+     559.3
+    ],
+    "width_m": 6.0,
+    "depth_m": 4.5
+   }
+  },
+  "crossings": {
+   "e_in": [
+    1016.0,
+    606.5
+   ],
+   "e_out": [
+    1015.0,
+    596.0
+   ],
+   "nw_in": [
+    954.5,
+    646.5
+   ],
+   "nw_out": [
+    965.0,
+    651.5
+   ],
+   "sw_out": [
+    956.0,
+    560.5
+   ],
+   "sw_in": [
+    965.0,
+    558.0
+   ]
+  },
+  "trees": [
+   {
+    "name": "Central island trees",
+    "points": [
+     [
+      977.4,
+      600.2
+     ],
+     [
+      973.4,
+      602.7
+     ],
+     [
+      981.4,
+      597.7
+     ]
+    ]
+   },
+   {
+    "name": "Outer verge trees (remaining forecourt corners)",
+    "points": [
+     [
+      988.0,
+      574.0
+     ],
+     [
+      1002.0,
+      580.0
+     ],
+     [
+      948.0,
+      628.0
+     ]
+    ]
+   }
+  ]
+ }
+}
