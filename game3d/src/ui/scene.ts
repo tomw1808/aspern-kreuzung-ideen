@@ -99,7 +99,7 @@ export class ScenarioView implements Layer {
     // a planted tree replaces whatever the register has within its crown's inner half
     const keep = list.filter((t) => !extra.some((e) => Math.hypot(e.x - t.x, e.y - t.y) < Math.max(2.5, e.d * 0.4)));
     const onPaved = lies(ground, ["pave", "walk", "plaza"]);
-    this.trees = new Trees([...keep, ...extra], stage.to, stage.quality === "high" ? 1 : 0.55, onPaved);
+    this.trees = new Trees([...keep, ...extra], stage.to, stage.quality === "high" ? 0.78 : 0.45, onPaved);
     this.group.add(this.trees.group);
     const lanes = net.lanes.filter((l) => l.k === "n" && l.cls & MOTOR);
     const nearRoad = (x: number, y: number): [number, number] => {
@@ -490,6 +490,30 @@ export class ScenarioView implements Layer {
 
   setSignals(states: string[]): void {
     this.signalHandle.update(states);
+  }
+
+  /** free non-shared GPU buffers, InstancedMeshes, and layer-owned labels when evicted from LRU cache */
+  dispose(): void {
+    this.trees.dispose();
+    const geos = new Set<THREE.BufferGeometry>();
+    this.group.traverse((obj) => {
+      if (obj instanceof THREE.InstancedMesh) {
+        if (obj.geometry) geos.add(obj.geometry);
+        obj.dispose();
+      } else if ((obj instanceof THREE.Mesh || obj instanceof THREE.Line || obj instanceof THREE.Points) && obj.geometry) {
+        geos.add(obj.geometry);
+      }
+    });
+    for (const g of geos) g.dispose();
+    this.stage.removeLayer(this);
+    this.prevVehFrame = null;
+    this.prevPedFrame = null;
+    this.prevVehIdx.clear();
+    this.prevSecIdx.clear();
+    this.prevPedIdx.clear();
+    this.prevSpeed.clear();
+    this.nextSpeed.clear();
+    this.lineCache.clear();
   }
 }
 

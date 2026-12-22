@@ -143,7 +143,14 @@
           </div>
         </aside>
         <div id="toast" role="status" hidden></div>
-        <div id="loading"><span></span><p>Die Kreuzung wird aufgebaut …</p></div>
+        <div id="loading" role="status" aria-live="polite">
+          <div class="loading-card">
+            <span class="loading-spin" aria-hidden="true"></span>
+            <p id="loading-step" class="loading-step">Stadtplan &amp; Gebäude werden geladen …</p>
+            <div class="loading-track" aria-hidden="true"><div id="loading-bar" style="width: 10%"></div></div>
+            <div id="loading-flavor" class="loading-flavor">Asperner Heldenplatz · 3D-Ansicht</div>
+          </div>
+        </div>
       </section>
 
       <section id="probleme" class="page">

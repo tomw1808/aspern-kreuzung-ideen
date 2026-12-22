@@ -37,7 +37,7 @@ export class Stage {
   readonly controls: OrbitControls;
   readonly quality: Quality;
   readonly calm: boolean; // the visitor asked for less motion
-  private readonly forcedQuality: boolean;
+  private readonly forcedHigh: boolean;
   private readonly softwareGl: boolean;
   private sky = new Sky();
   private sun = new THREE.DirectionalLight(0xffe2b8, 5.4);
@@ -53,9 +53,11 @@ export class Stage {
   fps = 0;
   private frames = 0;
   private fpsT = performance.now();
+  private resScale = 1.0;
   private adaptTier = 0;
   private lowFpsStreak = 0;
-  private veryLowFpsStreak = 0;
+  private shadowFrame = 0;
+  private shadowDirty = true;
   private viewW = 0;
   private viewH = 0;
   private readonly worldUp = new THREE.Vector3(0, 1, 0);
@@ -78,10 +80,13 @@ export class Stage {
   ) {
     this.calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const forced = new URLSearchParams(location.search).get("qualitaet");
-    this.forcedQuality = forced === "einfach" || forced === "hoch";
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    const forcedQuality = forced === "einfach" || forced === "hoch";
+    this.forcedHigh = forced === "hoch";
+    const mobileLike = matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+    const initialQuality: Quality = forced === "einfach" ? "low" : forced === "hoch" ? "high" : mobileLike ? "low" : "high";
+    this.renderer = new THREE.WebGLRenderer({ antialias: initialQuality === "high", powerPreference: "high-performance" });
     let softwareGl = false;
-    if (!this.forcedQuality) {
+    if (!forcedQuality) {
       try {
         const gl = this.renderer.getContext();
         const ext = gl.getExtension("WEBGL_debug_renderer_info");
@@ -92,23 +97,20 @@ export class Stage {
       }
     }
     this.softwareGl = softwareGl;
-    this.quality =
-      forced === "einfach"
-        ? "low"
-        : forced === "hoch"
-          ? "high"
-          : softwareGl || matchMedia("(max-width: 820px), (pointer: coarse)").matches
-            ? "low"
-            : "high";
+    this.quality = softwareGl ? "low" : initialQuality;
     setMaterialQuality(this.quality);
     const high = this.quality === "high";
-    this.renderer.setPixelRatio(softwareGl ? Math.min(devicePixelRatio, 1.0) : Math.min(devicePixelRatio, high ? 1.75 : 1.5));
+    const initW = container.clientWidth || 1280;
+    const initH = container.clientHeight || 720;
+    this.renderer.setPixelRatio(this.cappedPixelRatio(initW, initH, this.resScale));
     this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
-    this.renderer.shadowMap.enabled = !softwareGl;
+    this.renderer.shadowMap.enabled = high;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    if (high && !softwareGl) {
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = high;
+    if (high) {
       sunDirection(7.75 * 3600, this.sunDir, "summer");
       const env = buildSkyEnv(this.renderer, this.sunDir, "summer");
       this.envCache.set("summer", env);
@@ -119,7 +121,7 @@ export class Stage {
     this.renderer.domElement.setAttribute("aria-label", "3D-Ansicht der Kreuzung");
     this.scene.fog = new THREE.Fog(this.sky.haze, 130, 820);
     this.scene.add(this.sky.dome, this.hemi, this.sun, this.sun.target);
-    this.sun.castShadow = !softwareGl;
+    this.sun.castShadow = high;
     this.sun.shadow.mapSize.setScalar(high ? 2048 : 1024);
     this.sun.shadow.radius = 2.2;
     this.sun.shadow.bias = -0.0004;
@@ -172,6 +174,7 @@ export class Stage {
     const glow = p.windowGlow * Math.max(0, 1 - this.heatmapAlpha * 1.5);
     updateBuildingWindowGlow(glow);
     updateSchoolWindowGlow(glow);
+    this.shadowDirty = true;
   }
 
   setExplore(on: boolean): void {
@@ -306,6 +309,35 @@ export class Stage {
     this.camera.position.copy(this.controls.target).add(d.setLength(L));
   }
 
+  /** remove a scenario layer and its layer-owned 3D labels from the stage */
+  removeLayer(layer: Layer): void {
+    if (this.shown === layer) this.shown = null;
+    this.scene.remove(layer.group);
+    const kept: typeof this.labels = [];
+    for (const l of this.labels) {
+      if (l.layer === layer) l.el.remove();
+      else kept.push(l);
+    }
+    this.labels = kept;
+  }
+
+  private cappedPixelRatio(w: number, h: number, scaleMul: number): number {
+    const dpr = typeof devicePixelRatio === "number" ? devicePixelRatio : 1;
+    const high = this.quality === "high";
+    const maxPixels = high ? 2_100_000 : 1_050_000;
+    const maxPr = Math.min(dpr, high ? 1.5 : 0.85);
+    const budgetPr = Math.sqrt(maxPixels / Math.max(1, w * h));
+    return Math.max(0.5, Math.min(maxPr, budgetPr) * scaleMul);
+  }
+
+  private applyResolution(): void {
+    const w = this.viewW || this.container.clientWidth;
+    const h = this.viewH || this.container.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h, this.resScale));
+    this.renderer.setSize(w, h);
+  }
+
   private resize(): void {
     const w = this.container.clientWidth;
     const h = this.container.clientHeight;
@@ -314,6 +346,7 @@ export class Stage {
     this.viewH = h;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h, this.resScale));
     this.renderer.setSize(w, h);
     for (const l of this.labels) {
       l.halfWidth = 0;
@@ -410,13 +443,19 @@ export class Stage {
     this.light(clock);
     const w = this.viewW || this.container.clientWidth;
     const h = this.viewH || this.container.clientHeight;
+    const updateShadowThisFrame = this.renderer.shadowMap.enabled && (this.shadowDirty || right !== null || (++this.shadowFrame & 1) === 0);
+    if (updateShadowThisFrame) this.shadowDirty = false;
     const draw = (l: Layer, x0: number, x1: number) => {
       if (x1 - x0 < 1) return;
       // whatever was drawn before goes, also a state that is in neither layer any more
-      if (this.shown !== l) {
+      const switched = this.shown !== l;
+      if (switched) {
         if (this.shown) this.shown.group.visible = false;
         l.group.visible = true;
         this.shown = l;
+      }
+      if (this.renderer.shadowMap.enabled && (updateShadowThisFrame || switched)) {
+        this.renderer.shadowMap.needsUpdate = true;
       }
       l.prepare(this.camera);
       this.renderer.setScissor(x0, 0, x1 - x0, h);
@@ -457,33 +496,44 @@ export class Stage {
       this.fps = (this.frames * 1000) / (now - this.fpsT);
       this.frames = 0;
       this.fpsT = now;
-      if (!this.forcedQuality && !this.softwareGl) {
-        if (this.flying) {
+      if (!this.forcedHigh) {
+        if (this.flying && this.fps >= 18) {
           this.lowFpsStreak = 0;
-          this.veryLowFpsStreak = 0;
         } else if (this.adaptTier === 0) {
-          this.lowFpsStreak = this.fps < 24 ? this.lowFpsStreak + 1 : 0;
-          if (this.lowFpsStreak >= 3) {
+          this.lowFpsStreak = this.fps < 30 ? this.lowFpsStreak + 1 : 0;
+          if (this.lowFpsStreak >= 2) {
             this.adaptTier = 1;
             this.lowFpsStreak = 0;
-            this.veryLowFpsStreak = 0;
-            this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.0));
-            this.renderer.setSize(w, h);
-            if (this.sun.shadow.mapSize.x > 1024) {
+            this.resScale = 0.78;
+            this.applyResolution();
+            if (this.renderer.shadowMap.enabled && this.sun.shadow.mapSize.x > 1024) {
               this.sun.shadow.mapSize.setScalar(1024);
+              this.sun.shadow.map?.dispose();
+              this.sun.shadow.map = null;
+              this.shadowDirty = true;
+            }
+          }
+        } else if (this.adaptTier === 1) {
+          this.lowFpsStreak = this.fps < 24 ? this.lowFpsStreak + 1 : 0;
+          if (this.lowFpsStreak >= 2) {
+            this.adaptTier = 2;
+            this.lowFpsStreak = 0;
+            this.resScale = 0.68;
+            this.applyResolution();
+            if (this.renderer.shadowMap.enabled) {
+              this.renderer.shadowMap.enabled = false;
+              this.sun.castShadow = false;
               this.sun.shadow.map?.dispose();
               this.sun.shadow.map = null;
             }
           }
-        } else if (this.adaptTier === 1) {
-          this.veryLowFpsStreak = this.fps < 16 ? this.veryLowFpsStreak + 1 : 0;
-          if (this.veryLowFpsStreak >= 3) {
-            this.adaptTier = 2;
-            this.veryLowFpsStreak = 0;
-            this.renderer.shadowMap.enabled = false;
-            this.sun.castShadow = false;
-            this.sun.shadow.map?.dispose();
-            this.sun.shadow.map = null;
+        } else if (this.adaptTier === 2) {
+          this.lowFpsStreak = this.fps < 20 ? this.lowFpsStreak + 1 : 0;
+          if (this.lowFpsStreak >= 2) {
+            this.adaptTier = 3;
+            this.lowFpsStreak = 0;
+            this.resScale = 0.58;
+            this.applyResolution();
           }
         }
       }

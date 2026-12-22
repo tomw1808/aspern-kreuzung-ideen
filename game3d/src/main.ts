@@ -23,6 +23,78 @@ const HEATMAP_POSE: Pose = {
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const started = performance.now();
 
+const LOADING_FLAVORS = [
+  "Bäume am Siegesplatz werden gepflanzt …",
+  "Bus 26A & 92A fahren los …",
+  "Schultaschen werden gepackt …",
+  "Ampeln am Asperner Heldenplatz werden geschaltet …",
+  "Löwe von Aspern wird poliert …",
+];
+
+let stopLoadingTimer: (() => void) | null = null;
+
+function createBootLoader() {
+  const stepEl = document.getElementById("loading-step");
+  const barEl = document.getElementById("loading-bar");
+  const flavorEl = document.getElementById("loading-flavor");
+  let pct = 10;
+  let ceiling = 26;
+  let flavorIdx = 0;
+  let waitTimer: number | null = null;
+  let tickTimer: number | null = null;
+
+  const paint = (p: number) => {
+    pct = Math.max(pct, Math.min(100, p));
+    if (barEl) barEl.style.width = `${pct}%`;
+  };
+  const clear = () => {
+    if (waitTimer !== null) {
+      window.clearTimeout(waitTimer);
+      waitTimer = null;
+    }
+    if (tickTimer !== null) {
+      window.clearInterval(tickTimer);
+      tickTimer = null;
+    }
+  };
+  const arm = () => {
+    clear();
+    waitTimer = window.setTimeout(() => {
+      const nudge = () => {
+        if (pct < ceiling) paint(Math.min(ceiling, pct + 2));
+        if (flavorEl) {
+          flavorEl.textContent = LOADING_FLAVORS[flavorIdx % LOADING_FLAVORS.length];
+          flavorIdx++;
+        }
+      };
+      nudge();
+      tickTimer = window.setInterval(nudge, 1300);
+    }, 1100);
+  };
+  stopLoadingTimer = clear;
+  arm();
+
+  return {
+    step(nextPct: number, nextCeiling: number, text: string) {
+      ceiling = nextCeiling;
+      paint(nextPct);
+      if (stepEl) stepEl.textContent = text;
+      arm();
+    },
+    finish() {
+      clear();
+      paint(100);
+      if (stepEl) stepEl.textContent = "Los geht’s!";
+      if (flavorEl) flavorEl.textContent = "";
+      const root = document.getElementById("loading");
+      if (root) {
+        root.classList.add("done");
+        window.setTimeout(() => root.remove(), 750);
+      }
+    },
+  };
+}
+
 function clockString(beginClock: number, t: number, seconds = false): string {
   const s = Math.floor(beginClock + t);
   const two = (n: number) => String(n).padStart(2, "0");
@@ -31,8 +103,10 @@ function clockString(beginClock: number, t: number, seconds = false): string {
 const toSeconds = (hhmm: string) => Number(hhmm.slice(0, 2)) * 3600 + Number(hhmm.slice(3, 5)) * 60;
 
 async function main(): Promise<void> {
+  const loader = createBootLoader();
   const dataRoot = new URL("data/", document.baseURI).href;
   const [list, city] = await Promise.all([getJson<ScenarioList>(`${dataRoot}scenarios.json`), getJson<CityJson>(`${dataRoot}city.json`)]);
+  loader.step(30, 51, "Volksschule, Kirche & Häuser werden aufgebaut …");
   const today = reference(list);
   const params = new URLSearchParams(location.search);
   const stage = new Stage($("view"), list.origin);
@@ -49,19 +123,35 @@ async function main(): Promise<void> {
   stage.label("Benjowskigasse", 862, 626, 12, undefined, false, true);
   stage.label("Haberlandtgasse", 1096, 694, 12, undefined, false, true);
 
-  // ---- scenarios at work
+  // ---- scenarios at work (LRU cache of at most 3 loaded runtimes to bound GPU VRAM & worker RAM)
+  const MAX_LOADED = 3;
   const loaded = new Map<string, Promise<Runtime>>();
-  const ensure = (s: Scenario): Promise<Runtime> => {
-    let r = loaded.get(s.id);
-    if (!r) {
-      r = Runtime.load(s, stage, city, dataRoot);
-      loaded.set(s.id, r);
-      r.catch(() => loaded.delete(s.id));
-    }
-    return r;
-  };
   let active: Runtime;
   let other: Runtime | null = null; // drawn beside the active one: left of the divider
+  const evictOldest = (protectId?: string): void => {
+    if (loaded.size <= MAX_LOADED) return;
+    for (const [id, p] of loaded) {
+      if (loaded.size <= MAX_LOADED) break;
+      if (id === protectId || id === active?.scenario.id || id === other?.scenario.id) continue;
+      loaded.delete(id);
+      void p.then((rt) => rt.dispose()).catch(() => {});
+    }
+  };
+  const ensure = (s: Scenario): Promise<Runtime> => {
+    let r = loaded.get(s.id);
+    if (r) {
+      // refresh LRU recency
+      loaded.delete(s.id);
+      loaded.set(s.id, r);
+      return r;
+    }
+    r = Runtime.load(s, stage, city, dataRoot);
+    loaded.set(s.id, r);
+    r.then(() => evictOldest(s.id)).catch(() => {
+      if (loaded.get(s.id) === r) loaded.delete(s.id);
+    });
+    return r;
+  };
   let split = 0.5;
   let wipe: { t0: number; done: () => void } | null = null;
   let comparing = false;
@@ -74,6 +164,7 @@ async function main(): Promise<void> {
     k === "heatmap" ? HEATMAP_POSE : (s.cameras?.[k] ?? baseOf(list, s).cameras?.[k] ?? today.cameras![k]!);
   const first = fromAddress(list, location.search);
   const start = first.status === "simulated" ? first : today;
+  loader.step(55, 78, "Straßennetz, Ampeln & Bäume werden gesetzt …");
   active = await ensure(start);
   const begin = active.measure.beginClock;
   const t0 = toSeconds(list.from) - begin;
@@ -346,6 +437,7 @@ async function main(): Promise<void> {
       other?.run(false);
       other = null;
       divider.hidden = true;
+      evictOldest();
       return;
     }
     const ref = await ensure(today);
@@ -399,6 +491,7 @@ async function main(): Promise<void> {
       other = null;
       wipe = null;
       divider.hidden = true;
+      evictOldest();
     };
     active = next;
     if (zoomedOut) {
@@ -515,6 +608,7 @@ async function main(): Promise<void> {
   syncTransport = ws.syncTransport;
 
   // ---- go
+  loader.step(82, 96, "Schulweg-Morgen (07:40 Uhr) wird vorgespult …");
   await active.seek(t0);
   syncClock();
   active.onFrame = onFrame;
@@ -554,8 +648,7 @@ async function main(): Promise<void> {
     stage.render(other ? other.view : active.view, other ? active.view : null, split, begin + active.time);
     if (!firstFrame) {
       firstFrame = performance.now() - started;
-      $("loading").classList.add("done");
-      setTimeout(() => $("loading").remove(), 800);
+      loader.finish();
       if (SHOW_FIGURES) {
         // Defer background loading of all figures.json until after initial scene boot settles
         window.setTimeout(() => void hydrateAllFigures(), 1600);
@@ -630,6 +723,7 @@ async function main(): Promise<void> {
 }
 
 main().catch((e) => {
+  stopLoadingTimer?.();
   const el = document.querySelector("#loading p");
   if (el) el.textContent = `Die Ansicht konnte nicht geladen werden: ${e instanceof Error ? e.message : String(e)}`;
   console.error(e);

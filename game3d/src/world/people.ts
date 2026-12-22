@@ -36,8 +36,8 @@ function figure(h: number, parts: Seg[]): THREE.BufferGeometry {
   return g;
 }
 
-const cap = (r: number, y0: number, y1: number, x = 0, z = 0) => new THREE.CapsuleGeometry(r, Math.max(0.01, y1 - y0 - 2 * r), 2, 7).translate(x, (y0 + y1) / 2, z);
-const ball = (r: number, x: number, y: number, z = 0) => new THREE.SphereGeometry(r, 9, 7).translate(x, y, z);
+const cap = (r: number, y0: number, y1: number, x = 0, z = 0) => new THREE.CapsuleGeometry(r, Math.max(0.01, y1 - y0 - 2 * r), 1, 5).translate(x, (y0 + y1) / 2, z);
+const ball = (r: number, x: number, y: number, z = 0) => new THREE.SphereGeometry(r, 6, 5).translate(x, y, z);
 
 /** proportions for body height 1 (walking direction +x); children have larger heads */
 function person(
@@ -54,7 +54,7 @@ function person(
     { g: new THREE.CylinderGeometry(0.085, style === "coat" ? 0.125 : 0.1, neck - hip + (style === "coat" ? 0.12 : 0.02), 8).scale(0.78, 1, 1.12).translate(0, (neck + hip) / 2 - (style === "coat" ? 0.05 : 0), 0), k: 0xffffff, tint: 1 },
     { g: ball(0.09, 0, neck - 0.03).scale(0.8, 1, 1.2), k: 0xffffff, tint: 1 },
     // collar / hood roll at the neckline
-    { g: new THREE.TorusGeometry(0.068, 0.022, 6, 10).rotateX(Math.PI / 2).translate(-0.008, neck - 0.015, 0), k: 0xd8d8d8, tint: 1 },
+    { g: new THREE.TorusGeometry(0.068, 0.022, 4, 7).rotateX(Math.PI / 2).translate(-0.008, neck - 0.015, 0), k: 0xd8d8d8, tint: 1 },
     { g: ball(head, 0.005, 1 - head), k: 0xe0b595, tint: 0 },
     { g: ball(head * 1.07, -0.016, 1 - head * 0.86).scale(1, 1, 1), k: hair, tint: 0 },
   ];

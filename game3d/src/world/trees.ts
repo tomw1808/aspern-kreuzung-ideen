@@ -82,8 +82,8 @@ function crown(s: Shape, seed: number, share: number): { cards: THREE.BufferGeom
   cards.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
   cards.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   cards.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  // dark core, so the sky does not shine through the middle
-  const core = new THREE.IcosahedronGeometry(1, 2);
+  // dark core, so the sky does not shine through the middle (1-subdiv icosahedron: 20 tris vs 80)
+  const core = new THREE.IcosahedronGeometry(1, 1);
   const p = core.getAttribute("position");
   for (let i = 0; i < p.count; i++) {
     const t = (p.getY(i) + 1) / 2;
@@ -200,9 +200,12 @@ export function setTreesSeason(season: Season): void {
   applyTreesSeason(season);
 }
 
+const LEAF_CARD_RADIUS_SQ = 220 * 220;
+
 export class Trees {
   readonly group = new THREE.Group();
   private items: { x: number; z: number; h: number; r: number; keep: boolean; goal: number; now: number; sets: { fade: THREE.InstancedBufferAttribute; i: number }[] }[] = [];
+  private ownedCores: THREE.InstancedMesh[] = [];
 
   /** share: 1 = all leaf cards, less on phones; onPaved: places ASSUMED street-tree pits on paved footpaths/plazas */
   constructor(list: TreeJson[], to: (x: number, y: number) => [number, number], share: number, onPaved?: (x: number, y: number) => boolean) {
@@ -225,6 +228,7 @@ export class Trees {
     const S = new THREE.Vector3();
     const Y = new THREE.Vector3(0, 1, 0);
     const col = new THREE.Color();
+    const tmpCol = new THREE.Color();
     const bark = trunk();
     const pits: [number, number, number][] = [];
     for (const [name, s] of Object.entries(SHAPES)) {
@@ -234,48 +238,69 @@ export class Trees {
       let g = geoCache.get(key);
       if (!g) geoCache.set(key, (g = crown(s, name.length * 31 + 7, share)));
       const lMat = leafFor(s.leaf);
-      const make = (geo: THREE.BufferGeometry, mat: THREE.Material, castShadow = true) => {
-        const inst = new THREE.InstancedMesh(geo.clone(), mat, own.length);
+      const make = (geo: THREE.BufferGeometry, mat: THREE.Material, count: number, castShadow = true) => {
+        const inst = new THREE.InstancedMesh(geo.clone(), mat, count);
         inst.castShadow = castShadow;
         inst.receiveShadow = mat !== broadMat && mat !== fineMat && mat !== needleMat;
-        const fade = new THREE.InstancedBufferAttribute(new Float32Array(own.length).fill(1), 1);
+        const fade = new THREE.InstancedBufferAttribute(new Float32Array(count).fill(1), 1);
         inst.geometry.setAttribute("fade", fade);
         this.group.add(inst);
         return { inst, fade };
       };
-      // Alpha-tested leaf cards skip the shadow pass (core + trunk cast crisp non-shimmering shadows at 6-10x lower cost)
-      const cards = make(g.cards, lMat, false);
-      const core = make(g.solid, coreMat!, true);
+      // Only trees within 220 m of the junction get alpha-tested leaf cards; distant skyline trees keep solid core + trunk
+      const coords = own.map((t) => to(t.x, t.y));
+      let nearCount = 0;
+      for (let i = 0; i < coords.length; i++) {
+        const [x, z] = coords[i];
+        if (x * x + z * z < LEAF_CARD_RADIUS_SQ) nearCount++;
+      }
+      const cards = nearCount > 0 ? make(g.cards, lMat, nearCount, false) : null;
+      const core = make(g.solid, coreMat!, own.length, true);
       if (!s.needles) {
         deciduousCores.add(core.inst);
+        this.ownedCores.push(core.inst);
         if (getSeason() === "winter") core.inst.visible = false;
       }
-      const stem = make(bark, barkMat!);
+      const stem = make(bark, barkMat!, own.length, true);
+      let ci = 0;
       own.forEach((t, i) => {
-        const [x, z] = to(t.x, t.y);
+        const [x, z] = coords[i];
         const rnd = random(Math.round(t.x * 100) ^ Math.round(t.y * 7919));
         const turn = rnd() * 6.283;
         const r = t.d / 2;
+        const isNear = x * x + z * z < LEAF_CARD_RADIUS_SQ;
         P.set(x, 0, z);
         Q.setFromAxisAngle(Y, turn);
         M.compose(P, Q, S.set(r, t.h, r));
-        cards.inst.setMatrixAt(i, M);
         core.inst.setMatrixAt(i, M);
+        const k = s.tone[Math.floor(rnd() * s.tone.length)];
+        col.setHex(k).multiplyScalar(0.92 + rnd() * 0.22);
+        const sets: { fade: THREE.InstancedBufferAttribute; i: number }[] = [
+          { fade: core.fade, i },
+          { fade: stem.fade, i },
+        ];
+        if (cards && isNear) {
+          cards.inst.setMatrixAt(ci, M);
+          cards.inst.setColorAt(ci, tmpCol.copy(col).multiplyScalar(1.25));
+          sets.push({ fade: cards.fade, i: ci });
+          ci++;
+          core.inst.setColorAt(i, tmpCol.copy(col).multiplyScalar(0.62));
+        } else {
+          // Distant skyline tree without leaf cards: slightly fuller core tint so it blends naturally with near trees
+          core.inst.setColorAt(i, tmpCol.copy(col).multiplyScalar(0.88));
+        }
         const thick = 0.06 + t.h * 0.014;
         M.compose(P, Q, S.set(thick, t.h * (s.base + (1 - s.base) * 0.4), thick));
         stem.inst.setMatrixAt(i, M);
-        const k = s.tone[Math.floor(rnd() * s.tone.length)];
-        col.setHex(k).multiplyScalar(0.92 + rnd() * 0.22);
-        cards.inst.setColorAt(i, col.clone().multiplyScalar(1.25));
-        core.inst.setColorAt(i, col.clone().multiplyScalar(0.62));
-        this.items.push({ x, z, h: t.h, r, keep: !!t.hero, goal: 1, now: 1, sets: [cards, core, stem].map((q) => ({ fade: q.fade, i })) });
+        this.items.push({ x, z, h: t.h, r, keep: !!t.hero, goal: 1, now: 1, sets });
         if (onPaved && onPaved(t.x, t.y)) pits.push([x, z, Math.max(1.25, Math.min(1.85, thick * 7.5))]);
       });
-      for (const q of [cards, core, stem]) {
+      for (const q of cards ? [cards, core, stem] : [core, stem]) {
         q.inst.instanceMatrix.needsUpdate = true;
         q.inst.computeBoundingSphere();
       }
     }
+    bark.dispose();
     if (pits.length) {
       const pitGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
       const pitMat = new THREE.MeshLambertMaterial({ map: treePitTexture(), polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
@@ -319,5 +344,11 @@ export class Trees {
         q.fade.needsUpdate = true;
       }
     }
+  }
+
+  dispose(): void {
+    for (const core of this.ownedCores) deciduousCores.delete(core);
+    this.ownedCores.length = 0;
+    this.items.length = 0;
   }
 }

@@ -147,4 +147,15 @@ export class Runtime {
     this.view.setVehicles(this.prev, this.curr, alpha);
     this.view.setPeople(this.prev, this.curr, alpha);
   }
+
+  /** stop worker and free GPU buffers when evicted from the scenario LRU cache */
+  dispose(): void {
+    this.running = false;
+    this.onFrame = null;
+    const pending = this.waiting;
+    this.waiting = [];
+    for (const w of pending) w.done();
+    this.worker.terminate();
+    this.view.dispose();
+  }
 }

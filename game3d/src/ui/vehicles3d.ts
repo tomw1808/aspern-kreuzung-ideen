@@ -17,7 +17,6 @@ const ARCH: RGB = [0.09, 0.095, 0.105];
 const TRIM: RGB = [0.22, 0.23, 0.25];
 const WHITE: RGB = [1, 1, 1];
 const RIM: RGB = [0.56, 0.58, 0.6];
-const HUB: RGB = [0.24, 0.25, 0.27];
 const LAMP: RGB = [0.96, 0.94, 0.86];
 const TAIL: RGB = [0.64, 0.04, 0.03];
 const PLATE: RGB = [0.92, 0.93, 0.91];
@@ -100,10 +99,8 @@ class GeoBuilder {
     for (const x of xs) {
       for (const s of [-1, 1]) {
         const z = s * (w / 2 - 0.11);
-        this.add(new THREE.CylinderGeometry(r * 1.16, r * 1.16, 0.18, 12).rotateX(Math.PI / 2).translate(x, r * 1.04, s * (w / 2 - 0.14)), ARCH);
-        this.add(new THREE.CylinderGeometry(r, r, 0.24, 14).rotateX(Math.PI / 2).translate(x, r, z), TYRE);
-        this.add(new THREE.CylinderGeometry(r * 0.62, r * 0.62, 0.26, 10).rotateX(Math.PI / 2).translate(x, r, z), RIM);
-        this.add(new THREE.CylinderGeometry(r * 0.22, r * 0.22, 0.275, 8).rotateX(Math.PI / 2).translate(x, r, z), HUB);
+        this.add(new THREE.CylinderGeometry(r, r, 0.24, 10).rotateX(Math.PI / 2).translate(x, r, z), TYRE);
+        this.add(new THREE.CylinderGeometry(r * 0.62, r * 0.62, 0.26, 8).rotateX(Math.PI / 2).translate(x, r, z), RIM);
       }
     }
   }
@@ -143,7 +140,7 @@ export const CAR_TYPES: CarSpec[] = [
 /** side profile (x forward, y up) drawn out over the width with rounded edges */
 function slab(profile: [number, number][], width: number, round: number): THREE.BufferGeometry {
   const s = new THREE.Shape(profile.map(([x, y]) => new THREE.Vector2(x, y)));
-  const g = new THREE.ExtrudeGeometry(s, { depth: width - 2 * round, bevelEnabled: true, bevelThickness: round, bevelSize: round, bevelOffset: -round, bevelSegments: 2, curveSegments: 4 });
+  const g = new THREE.ExtrudeGeometry(s, { depth: width - 2 * round, bevelEnabled: true, bevelThickness: round, bevelSize: round, bevelOffset: -round, bevelSegments: 1, curveSegments: 2 });
   return g.translate(0, 0, -(width - 2 * round) / 2);
 }
 
