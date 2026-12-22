@@ -39,6 +39,7 @@ export class Stage {
   readonly calm: boolean; // the visitor asked for less motion
   private readonly forcedHigh: boolean;
   private readonly softwareGl: boolean;
+  private readonly mobileLike: boolean;
   private sky = new Sky();
   private sun = new THREE.DirectionalLight(0xffe2b8, 5.4);
   private hemi = new THREE.HemisphereLight(0xbcd4f2, 0x94946e, 1.6);
@@ -53,8 +54,8 @@ export class Stage {
   fps = 0;
   private frames = 0;
   private fpsT = performance.now();
-  private resScale = 1.0;
   private adaptTier = 0;
+  private warmupSamples = 0;
   private lowFpsStreak = 0;
   private shadowFrame = 0;
   private shadowDirty = true;
@@ -83,6 +84,7 @@ export class Stage {
     const forcedQuality = forced === "einfach" || forced === "hoch";
     this.forcedHigh = forced === "hoch";
     const mobileLike = matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+    this.mobileLike = mobileLike;
     const initialQuality: Quality = forced === "einfach" ? "low" : forced === "hoch" ? "high" : mobileLike ? "low" : "high";
     this.renderer = new THREE.WebGLRenderer({ antialias: initialQuality === "high", powerPreference: "high-performance" });
     let softwareGl = false;
@@ -102,7 +104,7 @@ export class Stage {
     const high = this.quality === "high";
     const initW = container.clientWidth || 1280;
     const initH = container.clientHeight || 720;
-    this.renderer.setPixelRatio(this.cappedPixelRatio(initW, initH, this.resScale));
+    this.renderer.setPixelRatio(this.cappedPixelRatio(initW, initH));
     this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
@@ -321,20 +323,27 @@ export class Stage {
     this.labels = kept;
   }
 
-  private cappedPixelRatio(w: number, h: number, scaleMul: number): number {
+  private cappedPixelRatio(w: number, h: number): number {
     const dpr = typeof devicePixelRatio === "number" ? devicePixelRatio : 1;
     const high = this.quality === "high";
-    const maxPixels = high ? 2_100_000 : 1_050_000;
-    const maxPr = Math.min(dpr, high ? 1.5 : 0.85);
+    // Tier 0 keeps full crisp Retina sharpness on fast GPUs & phones; only desktop low/software or stepped-down GPUs apply a pixel budget.
+    if (this.adaptTier === 0) {
+      if (high) return Math.min(dpr, 1.75);
+      if (this.mobileLike && !this.softwareGl) return Math.min(dpr, 1.5);
+      const budgetPr = Math.sqrt(1_050_000 / Math.max(1, w * h));
+      return Math.max(0.5, Math.min(Math.min(dpr, 0.85), budgetPr));
+    }
+    const maxPixels = this.adaptTier === 1 ? 2_100_000 : this.adaptTier === 2 ? 1_250_000 : 850_000;
+    const maxPr = Math.min(dpr, this.adaptTier === 1 ? 1.25 : 1.0);
     const budgetPr = Math.sqrt(maxPixels / Math.max(1, w * h));
-    return Math.max(0.5, Math.min(maxPr, budgetPr) * scaleMul);
+    return Math.max(0.5, Math.min(maxPr, budgetPr));
   }
 
   private applyResolution(): void {
     const w = this.viewW || this.container.clientWidth;
     const h = this.viewH || this.container.clientHeight;
     if (!w || !h) return;
-    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h, this.resScale));
+    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h));
     this.renderer.setSize(w, h);
   }
 
@@ -346,7 +355,7 @@ export class Stage {
     this.viewH = h;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h, this.resScale));
+    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h));
     this.renderer.setSize(w, h);
     for (const l of this.labels) {
       l.halfWidth = 0;
@@ -497,14 +506,15 @@ export class Stage {
       this.frames = 0;
       this.fpsT = now;
       if (!this.forcedHigh) {
-        if (this.flying && this.fps >= 18) {
+        if (this.warmupSamples < 2) {
+          this.warmupSamples++;
+        } else if (this.flying && this.fps >= 18) {
           this.lowFpsStreak = 0;
         } else if (this.adaptTier === 0) {
-          this.lowFpsStreak = this.fps < 30 ? this.lowFpsStreak + 1 : 0;
-          if (this.lowFpsStreak >= 2) {
+          this.lowFpsStreak = this.fps < 28 ? this.lowFpsStreak + 1 : 0;
+          if (this.lowFpsStreak >= 3) {
             this.adaptTier = 1;
             this.lowFpsStreak = 0;
-            this.resScale = 0.78;
             this.applyResolution();
             if (this.renderer.shadowMap.enabled && this.sun.shadow.mapSize.x > 1024) {
               this.sun.shadow.mapSize.setScalar(1024);
@@ -515,10 +525,9 @@ export class Stage {
           }
         } else if (this.adaptTier === 1) {
           this.lowFpsStreak = this.fps < 24 ? this.lowFpsStreak + 1 : 0;
-          if (this.lowFpsStreak >= 2) {
+          if (this.lowFpsStreak >= 3) {
             this.adaptTier = 2;
             this.lowFpsStreak = 0;
-            this.resScale = 0.68;
             this.applyResolution();
             if (this.renderer.shadowMap.enabled) {
               this.renderer.shadowMap.enabled = false;
@@ -529,10 +538,9 @@ export class Stage {
           }
         } else if (this.adaptTier === 2) {
           this.lowFpsStreak = this.fps < 20 ? this.lowFpsStreak + 1 : 0;
-          if (this.lowFpsStreak >= 2) {
+          if (this.lowFpsStreak >= 3) {
             this.adaptTier = 3;
             this.lowFpsStreak = 0;
-            this.resScale = 0.58;
             this.applyResolution();
           }
         }
