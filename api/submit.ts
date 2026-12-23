@@ -153,7 +153,7 @@ export async function POST(request: Request): Promise<Response> {
   }
   const prefix = kind === "daten" ? "[Daten]" : "[Idee]";
   const lines = [
-    "> Über das Webformular eingereicht (Status: noch nicht redaktionell geprüft).",
+    "> Über das Webformular eingereicht (Status: noch nicht ausgewertet).",
     "",
     `**Art:** ${kind === "daten" ? "Echte Daten / Beobachtung vor Ort" : "Idee für die Kreuzung"}`,
   ];

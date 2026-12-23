@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "cd game3d && npm ci && npm run build",
   "outputDirectory": "game3d/dist",
+  "rewrites": [
+    { "source": "/impressum", "destination": "/impressum/index.html" },
+    { "source": "/impressum/", "destination": "/impressum/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

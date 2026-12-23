@@ -168,7 +168,7 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
           </svg>
         </div>
         <h3>Vielen Dank! Ihr Beitrag ist unterwegs.</h3>
-        <p class="sf-done-note">${cfg.publicIssues ? "Wir sichten neue Einsendungen kurz manuell und prüfen jede Idee nach denselben Maßstäben." : "Ihr Beitrag ist bei uns eingegangen und wird kurz manuell gesichtet."}</p>
+        <p class="sf-done-note">${cfg.publicIssues ? "Ihr Beitrag ist jetzt direkt als öffentlicher Eintrag auf GitHub gespeichert. Wir schauen uns neue Ideen der Reihe nach an und prüfen sie nach denselben Maßstäben." : "Ihr Beitrag ist bei uns eingegangen. Wir schauen uns neue Ideen der Reihe nach an und prüfen sie nach denselben Maßstäben."}</p>
         <div class="sf-done-actions">
           ${issueUrl ? `<a class="cta sf-done-primary" href="${issueUrl}" target="_blank" rel="noopener noreferrer">Eintrag auf GitHub ansehen →</a>` : ""}
           <div class="sf-done-row">
@@ -212,7 +212,10 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
         </label>
         <input type="text" name="website" class="sf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         ${cfg.turnstileSiteKey ? '<div id="sf-turnstile" class="sf-turnstile"></div>' : ""}
-        <p class="sf-privacy">${cfg.publicIssues ? "Beiträge werden nach kurzer Prüfung als öffentlicher Eintrag auf GitHub geführt. Bitte keine privaten Daten (Name, E-Mail, Telefon) angeben." : "Ihr Beitrag wird zuerst intern gesichtet und danach anonymisiert in die Ideensammlung aufgenommen. Bitte keine sensiblen persönlichen Daten angeben."}</p>
+        <label class="sf-consent">
+          <input type="checkbox" name="consent" required />
+          <span>${cfg.publicIssues ? 'Mir ist bewusst, dass mein Beitrag direkt öffentlich auf GitHub erscheint und keine persönlichen Daten (Name, E-Mail, Telefon) enthalten soll. (<a href="impressum/#datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>)' : 'Ich bin einverstanden, dass mein Beitrag zur Auswertung gespeichert wird und keine sensiblen persönlichen Daten enthält. (<a href="impressum/#datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>)'}</span>
+        </label>
         <p id="sf-msg" class="sf-msg" role="status" hidden></p>
         <div class="sf-actions">
           <button type="submit" id="sf-send" class="cta modal-cta">Vorschlag absenden</button>
@@ -245,6 +248,10 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
       }
       if (details.length < 15) {
         showErr("Bitte beschreiben Sie Ihren Beitrag etwas genauer (mindestens 15 Zeichen).");
+        return;
+      }
+      if (!fd.get("consent")) {
+        showErr("Bitte bestätigen Sie kurz den Hinweis zur Veröffentlichung auf GitHub.");
         return;
       }
       if (cfg.turnstileSiteKey && !turnstileToken) {
