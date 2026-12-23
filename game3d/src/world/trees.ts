@@ -2,10 +2,10 @@
 // leaf cards around a dark core; several crown shapes by genus. Shown in leaf (June) by choice.
 
 import * as THREE from "three";
-import { barkTexture, botanicalLeafTexture, treePitTexture, type LeafKind } from "./foliage";
+import { barkTexture, botanicalLeafTexture, setFoliageSeason, treePitTexture, winterBranchTexture, type LeafKind } from "./foliage";
 import { KERB_H } from "./ground";
 import { getMaterialQuality, random } from "./materials";
-import { getSeason, type Season } from "./season";
+import { getSeason, seasonUniform, type Season } from "./season";
 
 export interface TreeJson {
   x: number;
@@ -28,13 +28,13 @@ interface Shape {
 
 const ball = (t: number) => Math.sqrt(Math.max(0, 1 - (2 * t - 1) ** 2));
 const SHAPES: Record<string, Shape> = {
-  round: { base: 0.26, cards: 70, size: 0.95, leaf: "broad", tone: [0x7c9b45, 0x6f9140, 0x87a34e], profile: (t) => ball(t * 0.92 + 0.06) },
-  dense: { base: 0.22, cards: 84, size: 0.85, leaf: "broad", tone: [0x55803a, 0x4d7838, 0x5f8a3f], profile: (t) => Math.max(0.2, ball(t * 0.85 + 0.12)) },
-  light: { base: 0.34, cards: 46, size: 0.85, leaf: "fine", tone: [0x9bb35a, 0x90ab54, 0xa5b864], profile: (t) => ball(t) },
-  oval: { base: 0.16, cards: 64, size: 0.95, leaf: "broad", tone: [0x6a8f41, 0x749647], profile: (t) => Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.08)) ** 0.7 },
-  small: { base: 0.36, cards: 40, size: 0.95, leaf: "fine", tone: [0x8aa653, 0x7a5a52, 0x93a95e], profile: (t) => ball(t) },
-  pine: { base: 0.42, cards: 56, size: 0.85, leaf: "needles", needles: true, tone: [0x4f6f45, 0x587648], profile: (t) => ball(t * 0.8 + 0.2) },
-  conifer: { base: 0.08, cards: 84, size: 0.8, leaf: "needles", needles: true, tone: [0x3f6040, 0x476a46], profile: (t) => 1.02 - t * 0.98 },
+  round: { base: 0.26, cards: 70, size: 0.95, leaf: "broad", tone: [0x678f3c, 0x4f7836, 0x7c9c44, 0x5b8242, 0x88a44c], profile: (t) => ball(t * 0.92 + 0.06) },
+  dense: { base: 0.22, cards: 84, size: 0.85, leaf: "broad", tone: [0x3f6b32, 0x365e2e, 0x4d7738, 0x2f542c], profile: (t) => Math.max(0.2, ball(t * 0.85 + 0.12)) },
+  light: { base: 0.34, cards: 46, size: 0.85, leaf: "fine", tone: [0x92ad4d, 0x7d9e48, 0xa2b658, 0x6f9142], profile: (t) => ball(t) },
+  oval: { base: 0.16, cards: 64, size: 0.95, leaf: "broad", tone: [0x547c38, 0x688f40, 0x476d34], profile: (t) => Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.08)) ** 0.7 },
+  small: { base: 0.36, cards: 40, size: 0.95, leaf: "fine", tone: [0x7e9d4a, 0x82554a, 0x8ea652, 0x5f8240], profile: (t) => ball(t) },
+  pine: { base: 0.42, cards: 56, size: 0.85, leaf: "needles", needles: true, tone: [0x3b5d3c, 0x466844, 0x335238], profile: (t) => ball(t * 0.8 + 0.2) },
+  conifer: { base: 0.08, cards: 84, size: 0.8, leaf: "needles", needles: true, tone: [0x2e4e35, 0x395b3d, 0x284531], profile: (t) => 1.02 - t * 0.98 },
 };
 
 const uniforms = { uTime: { value: 0 }, uSun: { value: new THREE.Vector3(0.8, 0.4, 0.1) } };
@@ -69,7 +69,8 @@ function crown(s: Shape, seed: number, share: number): { cards: THREE.BufferGeom
     v.copy(out).cross(u).normalize();
     u.addScaledVector(out, (rnd() - 0.5) * 1.1).normalize();
     const k = s.size * (0.42 + 0.28 * rnd()) * (s.needles ? Math.max(0.5, s.profile(t)) : 1) / Math.sqrt(share);
-    const shade = 0.62 + 0.38 * Math.min(1, t * 1.25) * (0.72 + 0.28 * Math.min(1, r * 1.3));
+    // Deep inner/underside crown shadow vs sunlit upper-outer foliage tips for sculptural tree volume
+    const shade = 0.34 + 0.66 * Math.pow(Math.min(1, t * 1.15), 0.85) * (0.58 + 0.42 * Math.min(1, r * 1.35));
     for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) {
       pos.push(c.x + (u.x * p + v.x * q) * k, s.base + (c.y + ((u.y * p + v.y * q) * k) / tall) * (1 - s.base), c.z + (u.z * p + v.z * q) * k);
       nor.push(out.x, out.y, out.z);
@@ -122,10 +123,12 @@ function trunk(): THREE.BufferGeometry {
 }
 
 /** per-tree fade: a tree that stands between the viewer and a crossing is left out, its shadow stays */
-function fading(m: THREE.Material, sway: boolean, cards = false, translucent = false): void {
+function fading(m: THREE.Material, sway: boolean, cards = false, translucent = false, winterDesat = 0.0): void {
+  m.customProgramCacheKey = () => `tree-fade|${sway}|${cards}|${translucent}|${winterDesat.toFixed(2)}`;
   m.onBeforeCompile = (s) => {
     s.uniforms.uTime = uniforms.uTime;
     s.uniforms.uSun = uniforms.uSun;
+    s.uniforms.uWinter = seasonUniform;
     s.vertexShader = s.vertexShader
       .replace("#include <common>", `#include <common>\nattribute float fade;\nvarying float vFade;\nuniform float uTime;${translucent ? "\nvarying vec3 vWorldPos;" : ""}`)
       .replace(
@@ -141,25 +144,36 @@ ${sway ? "float ph = instanceMatrix[3].x * 0.3 + instanceMatrix[3].z * 0.2;\ntra
       );
     }
     s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", `#include <common>\nvarying float vFade;${translucent ? "\nuniform vec3 uSun;\nvarying vec3 vWorldPos;" : ""}`)
+      .replace("#include <common>", `#include <common>\nvarying float vFade;\nuniform float uWinter;${translucent ? "\nuniform vec3 uSun;\nvarying vec3 vWorldPos;" : ""}`)
       .replace(
         "#include <clipping_planes_fragment>",
         `#include <clipping_planes_fragment>
 if (vFade < 0.99) { vec2 fp = mod(floor(gl_FragCoord.xy), 4.0); float th = mod(fp.x * 5.0 + fp.y * 7.0 + fp.x * fp.y * 3.0, 16.0) / 16.0; if (th + 0.02 >= vFade) discard; }`,
       );
+    if (winterDesat > 0) {
+      s.fragmentShader = s.fragmentShader.replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+if (uWinter > 0.001) {
+  float wLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 wTone = vec3(wLuma) * vec3(1.05, 0.94, 0.82);
+  diffuseColor.rgb = mix(diffuseColor.rgb, wTone, uWinter * ${winterDesat.toFixed(2)});
+}`,
+      );
+    }
     // a card seen edge-on would show as a streak: it thins out instead
     if (cards)
       s.fragmentShader = s.fragmentShader.replace(
         "#include <alphatest_fragment>",
         "vec3 cn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));\ndiffuseColor.a *= smoothstep(0.12, 0.42, abs(dot(cn, normalize(vViewPosition))));\n#include <alphatest_fragment>",
       );
-    // subtle backlit June-morning foliage translucency on high tier
+    // subtle backlit June-morning foliage translucency on high tier (greatly muted on bare winter branches)
     if (translucent) {
       s.fragmentShader = s.fragmentShader.replace(
         "#include <dithering_fragment>",
         `vec3 viewDirW = normalize(cameraPosition - vWorldPos);
-float backLit = pow(max(dot(-viewDirW, normalize(uSun)), 0.0), 3.0);
-gl_FragColor.rgb += diffuseColor.rgb * vec3(1.0, 0.92, 0.56) * backLit * 0.24;
+float backLit = pow(max(dot(-viewDirW, normalize(uSun)), 0.0), 2.6);
+gl_FragColor.rgb += diffuseColor.rgb * vec3(1.0, 0.90, 0.50) * backLit * 0.34 * (1.0 - uWinter * 0.90);
 #include <dithering_fragment>`,
       );
     }
@@ -177,21 +191,31 @@ const deciduousCores = new Set<THREE.InstancedMesh>();
 
 function applyTreesSeason(season: Season): void {
   const winter = season === "winter";
+  setFoliageSeason(season);
   if (broadMat) {
-    broadMat.alphaTest = winter ? 0.78 : 0.42;
-    broadMat.color.setHex(winter ? 0x8e8072 : 0xffffff);
+    if (typeof document !== "undefined") {
+      broadMat.map = winter ? winterBranchTexture("broad") : botanicalLeafTexture("broad");
+    }
+    broadMat.alphaTest = winter ? 0.30 : 0.42;
+    broadMat.color.setHex(winter ? 0x9b9085 : 0xffffff);
     broadMat.needsUpdate = true;
   }
   if (fineMat) {
-    fineMat.alphaTest = winter ? 0.76 : 0.4;
-    fineMat.color.setHex(winter ? 0x948779 : 0xffffff);
+    if (typeof document !== "undefined") {
+      fineMat.map = winter ? winterBranchTexture("fine") : botanicalLeafTexture("fine");
+    }
+    fineMat.alphaTest = winter ? 0.28 : 0.40;
+    fineMat.color.setHex(winter ? 0xa3988c : 0xffffff);
     fineMat.needsUpdate = true;
   }
   if (needleMat) {
-    needleMat.color.setHex(winter ? 0x8ea48f : 0xffffff);
+    needleMat.color.setHex(winter ? 0x7b887e : 0xffffff);
   }
   if (coreMat) {
-    coreMat.color.setHex(winter ? 0x627364 : 0x8a8f80);
+    coreMat.color.setHex(winter ? 0x5c665f : 0x8a8f80);
+  }
+  if (barkMat) {
+    barkMat.color.setHex(winter ? 0xb5afa8 : 0xffffff);
   }
   for (const core of deciduousCores) core.visible = !winter;
 }
@@ -217,8 +241,11 @@ export class Trees {
       needleMat = new THREE.MeshLambertMaterial({ map: botanicalLeafTexture("needles"), alphaTest: 0.42, side: THREE.DoubleSide, vertexColors: true });
       coreMat = new THREE.MeshLambertMaterial({ color: 0x8a8f80 });
       barkMat = new THREE.MeshLambertMaterial({ map: barkTexture() });
-      for (const m of [broadMat, fineMat, needleMat]) fading(m, true, true, high);
-      for (const m of [coreMat, barkMat]) fading(m, false);
+      fading(broadMat, true, true, high, 0.92);
+      fading(fineMat, true, true, high, 0.92);
+      fading(needleMat, true, true, high, 0.48);
+      fading(coreMat, false, false, false, 0.65);
+      fading(barkMat, false, false, false, 0.35);
       applyTreesSeason(getSeason());
     }
     const leafFor = (k: LeafKind) => (k === "needles" ? needleMat! : k === "fine" ? fineMat! : broadMat!);
@@ -274,20 +301,20 @@ export class Trees {
         M.compose(P, Q, S.set(r, t.h, r));
         core.inst.setMatrixAt(i, M);
         const k = s.tone[Math.floor(rnd() * s.tone.length)];
-        col.setHex(k).multiplyScalar(0.92 + rnd() * 0.22);
+        col.setHex(k).multiplyScalar(0.88 + rnd() * 0.26);
         const sets: { fade: THREE.InstancedBufferAttribute; i: number }[] = [
           { fade: core.fade, i },
           { fade: stem.fade, i },
         ];
         if (cards && isNear) {
           cards.inst.setMatrixAt(ci, M);
-          cards.inst.setColorAt(ci, tmpCol.copy(col).multiplyScalar(1.25));
+          cards.inst.setColorAt(ci, tmpCol.copy(col).multiplyScalar(1.22));
           sets.push({ fade: cards.fade, i: ci });
           ci++;
-          core.inst.setColorAt(i, tmpCol.copy(col).multiplyScalar(0.62));
+          core.inst.setColorAt(i, tmpCol.copy(col).multiplyScalar(0.44));
         } else {
-          // Distant skyline tree without leaf cards: slightly fuller core tint so it blends naturally with near trees
-          core.inst.setColorAt(i, tmpCol.copy(col).multiplyScalar(0.88));
+          // Distant skyline tree without leaf cards: fuller core tint so it blends naturally with near trees
+          core.inst.setColorAt(i, tmpCol.copy(col).multiplyScalar(0.82));
         }
         const thick = 0.06 + t.h * 0.014;
         M.compose(P, Q, S.set(thick, t.h * (s.base + (1 - s.base) * 0.4), thick));

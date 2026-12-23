@@ -41,8 +41,8 @@ export class Stage {
   private readonly softwareGl: boolean;
   private readonly mobileLike: boolean;
   private sky = new Sky();
-  private sun = new THREE.DirectionalLight(0xffe2b8, 5.4);
-  private hemi = new THREE.HemisphereLight(0xbcd4f2, 0x94946e, 1.6);
+  private sun = new THREE.DirectionalLight(0xffe0a8, SEASON_PRESETS.summer.sunIntensity);
+  private hemi = new THREE.HemisphereLight(SEASON_PRESETS.summer.hemiSky, SEASON_PRESETS.summer.hemiGround, SEASON_PRESETS.summer.hemiIntensity);
   private sunDir = new THREE.Vector3(0.8, 0.4, 0.1);
   private season: Season = "summer";
   private envCache = new Map<Season, THREE.Texture>();
@@ -107,7 +107,7 @@ export class Stage {
     this.renderer.setPixelRatio(this.cappedPixelRatio(initW, initH));
     this.renderer.setSize(container.clientWidth, container.clientHeight);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.0;
+    this.renderer.toneMappingExposure = SEASON_PRESETS.summer.exposure;
     this.renderer.shadowMap.enabled = high;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -121,7 +121,7 @@ export class Stage {
     }
     container.appendChild(this.renderer.domElement);
     this.renderer.domElement.setAttribute("aria-label", "3D-Ansicht der Kreuzung");
-    this.scene.fog = new THREE.Fog(this.sky.haze, 130, 820);
+    this.scene.fog = new THREE.Fog(this.sky.haze, SEASON_PRESETS.summer.fogNear, SEASON_PRESETS.summer.fogFar);
     this.scene.add(this.sky.dome, this.hemi, this.sun, this.sun.target);
     this.sun.castShadow = high;
     this.sun.shadow.mapSize.setScalar(high ? 2048 : 1024);
@@ -343,7 +343,8 @@ export class Stage {
     const w = this.viewW || this.container.clientWidth;
     const h = this.viewH || this.container.clientHeight;
     if (!w || !h) return;
-    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h));
+    const pr = this.cappedPixelRatio(w, h);
+    this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h);
   }
 
@@ -355,7 +356,8 @@ export class Stage {
     this.viewH = h;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(this.cappedPixelRatio(w, h));
+    const pr = this.cappedPixelRatio(w, h);
+    this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h);
     for (const l of this.labels) {
       l.halfWidth = 0;
@@ -368,13 +370,8 @@ export class Stage {
     sunDirection(clock, this.sunDir, this.season);
     this.sky.setSun(this.sunDir, this.calm ? 0 : performance.now() / 1000);
     setTreeSun(this.sunDir);
-    if (this.season === "winter") {
-      const [r, g, b] = SEASON_PRESETS.winter.sunColor;
-      this.sun.color.setRGB(r, g, b);
-    } else {
-      const warm = THREE.MathUtils.clamp((this.sunDir.y - 0.2) / 0.5, 0, 1);
-      this.sun.color.setRGB(1, 0.78 + 0.14 * warm, 0.52 + 0.28 * warm);
-    }
+    const [sr, sg, sb] = SEASON_PRESETS[this.season].sunColor;
+    this.sun.color.setRGB(sr, sg, sb);
     if (!this.sun.castShadow) {
       this.sun.target.position.set(this.controls.target.x, 0, this.controls.target.z);
       this.sun.position.copy(this.sun.target.position).addScaledVector(this.sunDir, 330);

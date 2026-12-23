@@ -3,12 +3,16 @@
 import * as THREE from "three";
 import { KERB_H } from "./ground";
 import { canvasTexture, random } from "./materials";
+import { getSeason, seasonUniform, type Season } from "./season";
 
 export type LeafKind = "broad" | "fine" | "needles";
 
 const leafTexCache = new Map<LeafKind, THREE.Texture>();
+const winterTexCache = new Map<"broad" | "fine", THREE.Texture>();
 let barkTex: THREE.Texture | null = null;
 let pitTex: THREE.Texture | null = null;
+let hedgeCoreMat: THREE.MeshLambertMaterial | null = null;
+let hedgeCardMat: THREE.MeshLambertMaterial | null = null;
 
 /** 512x512 botanical twig & leaf-cluster alpha texture per canopy type. */
 export function botanicalLeafTexture(kind: LeafKind): THREE.Texture {
@@ -101,6 +105,140 @@ export function botanicalLeafTexture(kind: LeafKind): THREE.Texture {
   );
   leafTexCache.set(kind, tex);
   return tex;
+}
+
+/** 512x512 bare winter twig network with ~10% sparse dry russet/taupe lingering leaves so winter canopies read open and airy. */
+export function winterBranchTexture(kind: "broad" | "fine"): THREE.Texture {
+  const cached = winterTexCache.get(kind);
+  if (cached) return cached;
+  const tex = canvasTexture(
+    512,
+    512,
+    (c) => {
+      c.clearRect(0, 0, 512, 512);
+      const rnd = random(kind === "fine" ? 211 : 173);
+      c.lineCap = "round";
+      c.lineJoin = "round";
+
+      const twigs = kind === "fine" ? 22 : 18;
+      const tips: [number, number][] = [];
+
+      // Primary bare limbs radiating outward with natural winter forks
+      for (let t = 0; t < twigs; t++) {
+        const a0 = (t / twigs) * 6.283 + (rnd() - 0.5) * 0.28;
+        const len1 = 128 + rnd() * 98;
+        const midA = a0 + (rnd() - 0.5) * 0.34;
+        const mx = 256 + Math.cos(midA) * len1 * 0.52;
+        const my = 256 + Math.sin(midA) * len1 * 0.52;
+        const ex = 256 + Math.cos(a0) * len1;
+        const ey = 256 + Math.sin(a0) * len1;
+
+        const tone = 132 + rnd() * 38;
+        c.strokeStyle = `rgba(${tone + 10},${tone + 2},${tone - 8},0.94)`;
+        c.lineWidth = (kind === "fine" ? 3.2 : 4.2) + rnd() * 1.6;
+        c.beginPath();
+        c.moveTo(256, 256);
+        c.quadraticCurveTo(mx, my, ex, ey);
+        c.stroke();
+
+        // 2-3 secondary twigs forking off each limb
+        const forks = 2 + (rnd() > 0.45 ? 1 : 0);
+        for (let f = 0; f < forks; f++) {
+          const frac = 0.32 + f * 0.28 + rnd() * 0.14;
+          const sx = 256 + (ex - 256) * frac + (mx - 256) * (0.22 * (1 - frac));
+          const sy = 256 + (ey - 256) * frac + (my - 256) * (0.22 * (1 - frac));
+          const side = (f % 2 === 0 ? 1 : -1) * (0.38 + rnd() * 0.48);
+          const fa = a0 + side;
+          const flen = 42 + rnd() * 56;
+          const fx = sx + Math.cos(fa) * flen;
+          const fy = sy + Math.sin(fa) * flen;
+          c.strokeStyle = `rgba(${tone + 16},${tone + 7},${tone - 4},0.9)`;
+          c.lineWidth = 1.6 + rnd() * 1.2;
+          c.beginPath();
+          c.moveTo(sx, sy);
+          c.lineTo(fx, fy);
+          c.stroke();
+          tips.push([fx, fy]);
+
+          // Delicate tertiary winter twiglets
+          if (rnd() > 0.35) {
+            const ta = fa + (rnd() > 0.5 ? 1 : -1) * (0.35 + rnd() * 0.45);
+            const tlen = 18 + rnd() * 28;
+            const tx = fx + Math.cos(ta) * tlen;
+            const ty = fy + Math.sin(ta) * tlen;
+            c.lineWidth = 1.1 + rnd() * 0.6;
+            c.beginPath();
+            c.moveTo(fx, fy);
+            c.lineTo(tx, ty);
+            c.stroke();
+            tips.push([tx, ty]);
+          }
+        }
+        tips.push([ex, ey]);
+      }
+
+      // Sparse dry lingering winter leaves (~70-85 tiny dry russet/taupe flecks vs ~1000 lush summer leaves)
+      const leafCount = kind === "fine" ? 82 : 68;
+      for (let i = 0; i < leafCount; i++) {
+        const [bx, by] = tips[Math.floor(rnd() * tips.length)];
+        const lx = bx + (rnd() - 0.5) * 34;
+        const ly = by + (rnd() - 0.5) * 34;
+        if (Math.hypot(lx - 256, ly - 256) > 236) continue;
+        const v = 148 + rnd() * 52;
+        const rx = (kind === "fine" ? 6.2 : 9.2) + rnd() * 3.8;
+        const ry = (kind === "fine" ? 2.6 : 4.4) + rnd() * 2.0;
+        c.save();
+        c.translate(lx, ly);
+        c.rotate(rnd() * 6.283);
+        c.fillStyle = `rgba(${Math.min(255, v * 1.06)},${Math.min(255, v * 0.93)},${Math.min(255, v * 0.78)},0.92)`;
+        c.beginPath();
+        c.moveTo(-rx, 0);
+        c.quadraticCurveTo(0, -ry, rx, 0);
+        c.quadraticCurveTo(0, ry, -rx, 0);
+        c.fill();
+        c.restore();
+      }
+    },
+    false,
+  );
+  winterTexCache.set(kind, tex);
+  return tex;
+}
+
+function patchHedgeWinter(mat: THREE.MeshLambertMaterial, desat: number): void {
+  const prev = mat.onBeforeCompile;
+  const prevKey = mat.customProgramCacheKey?.bind(mat);
+  mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|hedge-winter|${desat.toFixed(2)}`;
+  mat.onBeforeCompile = (s, r) => {
+    prev?.call(mat, s, r);
+    s.uniforms.uWinter = seasonUniform;
+    s.fragmentShader = s.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float uWinter;")
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+if (uWinter > 0.001) {
+  float hLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 hWinter = vec3(hLuma) * vec3(1.04, 0.94, 0.82);
+  diffuseColor.rgb = mix(diffuseColor.rgb, hWinter, uWinter * ${desat.toFixed(2)});
+}`,
+      );
+  };
+}
+
+export function setFoliageSeason(season: Season): void {
+  const winter = season === "winter";
+  if (hedgeCoreMat) {
+    hedgeCoreMat.color.setHex(winter ? 0x6c645a : 0xffffff);
+  }
+  if (hedgeCardMat) {
+    if (typeof document !== "undefined") {
+      hedgeCardMat.map = winter ? winterBranchTexture("broad") : botanicalLeafTexture("broad");
+    }
+    hedgeCardMat.alphaTest = winter ? 0.28 : 0.42;
+    hedgeCardMat.color.setHex(winter ? 0x9b9084 : 0xffffff);
+    hedgeCardMat.needsUpdate = true;
+  }
 }
 
 /** Vertical fissured bark texture for tree trunks. */
@@ -230,11 +368,26 @@ export function buildLayeredHedges(
     }
   });
 
+  if (!hedgeCoreMat) {
+    hedgeCoreMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    patchHedgeWinter(hedgeCoreMat, 0.88);
+  }
+  if (!hedgeCardMat) {
+    hedgeCardMat = new THREE.MeshLambertMaterial({
+      map: botanicalLeafTexture("broad"),
+      alphaTest: 0.42,
+      side: THREE.DoubleSide,
+      vertexColors: true,
+    });
+    patchHedgeWinter(hedgeCardMat, 0.9);
+    setFoliageSeason(getSeason());
+  }
+
   const cg = new THREE.BufferGeometry();
   cg.setAttribute("position", new THREE.Float32BufferAttribute(corePos, 3));
   cg.setAttribute("normal", new THREE.Float32BufferAttribute(coreNor, 3));
   cg.setAttribute("color", new THREE.Float32BufferAttribute(coreCol, 3));
-  const cm = new THREE.Mesh(cg, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const cm = new THREE.Mesh(cg, hedgeCoreMat);
   cm.castShadow = cm.receiveShadow = true;
   g.add(cm);
 
@@ -243,7 +396,7 @@ export function buildLayeredHedges(
   lg.setAttribute("normal", new THREE.Float32BufferAttribute(cardNor, 3));
   lg.setAttribute("uv", new THREE.Float32BufferAttribute(cardUv, 2));
   lg.setAttribute("color", new THREE.Float32BufferAttribute(cardCol, 3));
-  const lm = new THREE.Mesh(lg, new THREE.MeshLambertMaterial({ map: botanicalLeafTexture("broad"), alphaTest: 0.42, side: THREE.DoubleSide, vertexColors: true }));
+  const lm = new THREE.Mesh(lg, hedgeCardMat);
   lm.castShadow = true;
   g.add(lm);
 

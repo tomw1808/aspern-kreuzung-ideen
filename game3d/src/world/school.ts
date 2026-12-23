@@ -168,11 +168,11 @@ export function buildSchool(city: CityJson, to: To, onLoad?: (root: THREE.Object
     const m = new THREE.MeshLambertMaterial({
       vertexColors: true,
       map: bay(arch),
-      emissive: new THREE.Color(0xffc068),
+      emissive: new THREE.Color(0xffbe68),
       emissiveMap: bayEmissive(arch),
-      emissiveIntensity: getSeason() === "winter" ? 1.05 : 0,
+      emissiveIntensity: getSeason() === "winter" ? 0.55 : 0,
     });
-    schoolGlowMats.push({ mat: m, strength: 1.05 });
+    schoolGlowMats.push({ mat: m, strength: 0.55 });
     return m;
   };
   fallback.add(square.mesh(map(false)), arched.mesh(map(true)));
@@ -199,15 +199,16 @@ export function buildSchool(city: CityJson, to: To, onLoad?: (root: THREE.Object
             for (const mat of mats) {
               if (mat instanceof THREE.MeshStandardMaterial) {
                 const isGlass = mat.name === "glass" || mat.name === "glass_atrium" || mat.name === "glass_frosted";
-                mat.envMapIntensity = mat.name === "glass_atrium" ? 1.25 : mat.name === "glass" ? 1.1 : mat.name === "glass_frosted" ? 0.72 : 0.45;
+                mat.envMapIntensity = mat.name === "glass_atrium" ? 1.0 : mat.name === "glass" ? 0.9 : mat.name === "glass_frosted" ? 0.6 : 0.3;
+                if (!isGlass) mat.roughness = Math.max(mat.roughness, 0.9);
                 if (mat.name === "glass_atrium") {
                   mat.transparent = true;
                   mat.opacity = 0.72;
                   mat.depthWrite = false;
                 }
                 if (isGlass) {
-                  const strength = mat.name === "glass" ? 1.15 : mat.name === "glass_atrium" ? 0.92 : 0.52;
-                  mat.emissive = new THREE.Color(0xffbd60);
+                  const strength = mat.name === "glass" ? 0.46 : mat.name === "glass_atrium" ? 0.34 : 0.24;
+                  mat.emissive = new THREE.Color(0xffba62);
                   mat.emissiveIntensity = getSeason() === "winter" ? strength : 0;
                   schoolGlowMats.push({ mat, strength });
                 }

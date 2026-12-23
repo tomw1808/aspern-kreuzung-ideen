@@ -1,11 +1,11 @@
 // Houses from the city map (outline and block height), with simplified roofs, window rows, plinths and plaster colours.
 
 import * as THREE from "three";
-import { facadeEmissiveTexture, facadeTexture, type FacadeStyle } from "./facades";
-import { canvasTexture, random } from "./materials";
+import { facadeBumpTexture, facadeEmissiveTexture, facadeRoughnessTexture, facadeTexture, type FacadeStyle } from "./facades";
+import { canvasTexture, getMaterialQuality, random } from "./materials";
 import { getSeason } from "./season";
 
-const facadeMats: { mat: THREE.MeshLambertMaterial; strength: number }[] = [];
+const facadeMats: { mat: THREE.MeshLambertMaterial | THREE.MeshStandardMaterial; strength: number }[] = [];
 
 export function updateBuildingWindowGlow(winterAmount: number): void {
   for (const { mat, strength } of facadeMats) {
@@ -23,24 +23,53 @@ export interface CityJson {
 
 type To = (x: number, y: number) => [number, number];
 
-const PLASTER = [0xefe6d2, 0xe9d9b4, 0xf3efe6, 0xe3d2b8, 0xdcd8cf, 0xecd3b8, 0xd9dccb, 0xe8dfe0, 0xf0e2bd];
-const ROOF = [0x6a5a52, 0x8a5443, 0x75655c, 0x9a5b45, 0x5d5a5a, 0x7d4c40];
+const PLASTER = [0xf2e7cf, 0xe8d4a9, 0xf4efe4, 0xe5cfb0, 0xddd8cd, 0xeed0b2, 0xd8ddca, 0xe9dde0, 0xf2e1b6];
+const ROOF = [0x7c4c3c, 0x9b543f, 0x6c5950, 0xa85d44, 0x565455, 0x884c3b];
 
 function roofTexture(): THREE.Texture {
-  return canvasTexture(256, 256, (c) => {
+  return canvasTexture(512, 512, (c) => {
     c.fillStyle = "#ffffff";
-    c.fillRect(0, 0, 256, 256);
+    c.fillRect(0, 0, 512, 512);
     const rnd = random(23);
-    for (let j = 0; j < 16; j++) {
-      for (let i = -1; i < 16; i++) {
-        const v = 205 + rnd() * 50;
-        c.fillStyle = `rgb(${v},${v},${v})`;
-        c.fillRect(i * 16 + (j % 2) * 8 + 0.5, j * 16, 15, 15);
+    for (let j = 0; j < 24; j++) {
+      const rowH = 512 / 24;
+      const y = j * rowH;
+      for (let i = -1; i < 20; i++) {
+        const w = 512 / 20;
+        const x = i * w + (j % 2) * (w * 0.5);
+        const v = 188 + rnd() * 64;
+        const warm = (rnd() - 0.5) * 14;
+        c.fillStyle = `rgb(${Math.min(255, v + warm)},${v},${Math.max(0, v - warm * 0.8)})`;
+        c.fillRect(x + 0.8, y + 0.6, w - 1.6, rowH - 2.6);
       }
-      c.fillStyle = "rgba(0,0,0,0.35)";
-      c.fillRect(0, j * 16 + 14, 256, 2.4);
+      // Crisp overlapping tile course shadow
+      c.fillStyle = "rgba(18,14,12,0.42)";
+      c.fillRect(0, y + rowH - 3.2, 512, 3.2);
     }
   });
+}
+
+function roofBumpTexture(): THREE.CanvasTexture {
+  const el = document.createElement("canvas");
+  el.width = el.height = 256;
+  const c = el.getContext("2d")!;
+  c.fillStyle = "#b0b0b0";
+  c.fillRect(0, 0, 256, 256);
+  const rowH = 256 / 24;
+  for (let j = 0; j < 24; j++) {
+    const y = j * rowH;
+    c.fillStyle = "#303030";
+    c.fillRect(0, y + rowH - 2, 256, 2);
+    const w = 256 / 20;
+    for (let i = 0; i < 20; i++) {
+      c.fillStyle = "#585858";
+      c.fillRect(i * w + (j % 2) * (w * 0.5), y, 1, rowH);
+    }
+  }
+  const t = new THREE.CanvasTexture(el);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  return t;
 }
 
 function gravelTexture(): THREE.Texture {
@@ -62,15 +91,19 @@ export class Batch {
   uv: number[] = [];
   col: number[] = [];
 
-  /** triangle or quad (counter-clockwise from outside) with one flat normal */
-  face(p: [number, number, number][], uv: [number, number][], k: THREE.Color, low = 1): void {
+  /** triangle or quad (counter-clockwise from outside) with one flat normal and optional ground/eave vertex AO */
+  face(p: [number, number, number][], uv: [number, number][], k: THREE.Color, low = 1, topAo = 1): void {
     const a = new THREE.Vector3(...p[0]);
     const n = new THREE.Vector3(...p[1]).sub(a).cross(new THREE.Vector3(...p[2]).sub(a)).normalize();
+    let maxY = -Infinity;
+    for (const v of p) if (v[1] > maxY) maxY = v[1];
     for (const i of p.length === 4 ? [0, 1, 2, 0, 2, 3] : [0, 1, 2]) {
       this.pos.push(...p[i]);
       this.nor.push(n.x, n.y, n.z);
       this.uv.push(...uv[i]);
-      const f = p[i][1] < 0.4 ? low : 1;
+      const y = p[i][1];
+      let f = y < 1.1 ? low + (1 - low) * Math.max(0, y / 1.1) : 1;
+      if (topAo < 1 && maxY - y < 0.05) f *= topAo;
       this.col.push(k.r * f, k.g * f, k.b * f);
     }
   }
@@ -92,26 +125,40 @@ export class Builder {
   readonly altbau = new Batch();
   readonly siedlung = new Batch();
   readonly modern = new Batch();
+  readonly shop = new Batch();
   readonly schoolWindows = new Batch();
   readonly tiles = new Batch();
   readonly glass = new Batch();
   readonly gravel = new Batch();
 
   /** wall from p to q (outside on the right-hand side seen from above, x east / z south), base..top */
-  wall(p: [number, number], q: [number, number], base: number, top: number, k: THREE.Color, windows: FacadeStyle | null): void {
+  wall(p: [number, number], q: [number, number], base: number, top: number, k: THREE.Color, windows: FacadeStyle | null, shopGround = false, underEave = false): void {
     const L = Math.hypot(q[0] - p[0], q[1] - p[1]);
     if (L < 0.05 || top - base < 0.1) return;
+    const eaveAo = underEave ? 0.80 : 0.94;
+    const quad = (b: Batch, y0: number, y1: number, u: number, v: number, c: THREE.Color, topF = 1) =>
+      b.face([[p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]]], [[0, 0], [u, 0], [u, v], [0, v]], c, 0.72, topF);
+    if (shopGround && base < 0.1 && top > 6.2 && L >= 4.2 && windows && windows !== "school") {
+      const shopH = 3.45;
+      const shopBays = Math.max(1, Math.round(L / 4.2));
+      quad(this.shop, 0, shopH, shopBays, 1, k, 0.95);
+      const upperH = top - shopH;
+      const storeys = Math.max(1, Math.round(upperH / 3.1));
+      const bayW = windows === "modern" ? 3.6 : 2.9;
+      const bays = Math.max(1, Math.round(L / bayW));
+      const batch = windows === "altbau" ? this.altbau : windows === "modern" ? this.modern : this.siedlung;
+      quad(batch, shopH, top, bays, storeys, k, eaveAo);
+      return;
+    }
     const storeys = Math.max(1, Math.round((top - base) / 3.1));
     const bayW = windows === "school" ? 3.4 : windows === "modern" ? 3.6 : 2.9;
     const bays = Math.max(1, Math.round(L / bayW));
     const plinth = base < 0.1 && windows ? (windows === "altbau" ? 0.62 : 0.45) : 0;
-    const quad = (b: Batch, y0: number, y1: number, u: number, v: number, c: THREE.Color) =>
-      b.face([[p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [p[0], y1, p[1]]], [[0, 0], [u, 0], [u, v], [0, v]], c, 0.68);
-    if (plinth) quad(this.plain, 0, plinth, 1, 1, k.clone().multiplyScalar(0.62));
+    if (plinth) quad(this.plain, 0, plinth, 1, 1, k.clone().multiplyScalar(0.64));
     if (windows && L >= 2 && top - base > 2.3) {
       const batch = windows === "school" ? this.schoolWindows : windows === "altbau" ? this.altbau : windows === "modern" ? this.modern : this.siedlung;
-      quad(batch, base + plinth, top, bays, storeys, k);
-    } else quad(this.plain, base + plinth, top, 1, 1, k);
+      quad(batch, base + plinth, top, bays, storeys, k, eaveAo);
+    } else quad(this.plain, base + plinth, top, 1, 1, k, eaveAo);
   }
 
   flatTop(ring: THREE.Vector2[], holes: THREE.Vector2[][], y: number, k: THREE.Color, gravel = false): void {
@@ -153,15 +200,30 @@ export class Builder {
 
   build(group: THREE.Group): void {
     const base = { vertexColors: true } as const;
+    const high = getMaterialQuality() === "high";
     const add = (b: Batch, m: THREE.Material) => b.pos.length && group.add(b.mesh(m));
     const winMat = (style: FacadeStyle, strength: number) => {
-      const m = new THREE.MeshLambertMaterial({
-        ...base,
-        map: facadeTexture(style),
-        emissive: new THREE.Color(0xffbd66),
-        emissiveMap: facadeEmissiveTexture(style),
-        emissiveIntensity: getSeason() === "winter" ? strength : 0,
-      });
+      const m = high
+        ? new THREE.MeshStandardMaterial({
+            ...base,
+            map: facadeTexture(style),
+            roughness: 1.0,
+            roughnessMap: facadeRoughnessTexture(style),
+            bumpMap: facadeBumpTexture(style),
+            bumpScale: style === "altbau" || style === "shop" ? 0.045 : 0.032,
+            metalness: 0.06,
+            envMapIntensity: style === "shop" ? 1.15 : 0.95,
+            emissive: new THREE.Color(0xffbd66),
+            emissiveMap: facadeEmissiveTexture(style),
+            emissiveIntensity: getSeason() === "winter" ? strength : 0,
+          })
+        : new THREE.MeshLambertMaterial({
+            ...base,
+            map: facadeTexture(style),
+            emissive: new THREE.Color(0xffbd66),
+            emissiveMap: facadeEmissiveTexture(style),
+            emissiveIntensity: getSeason() === "winter" ? strength : 0,
+          });
       facadeMats.push({ mat: m, strength });
       return m;
     };
@@ -169,8 +231,14 @@ export class Builder {
     add(this.altbau, winMat("altbau", 0.72));
     add(this.siedlung, winMat("siedlung", 0.65));
     add(this.modern, winMat("modern", 0.68));
+    add(this.shop, winMat("shop", 0.92));
     add(this.schoolWindows, winMat("school", 0.95));
-    add(this.tiles, new THREE.MeshLambertMaterial({ ...base, map: roofTexture(), side: THREE.DoubleSide }));
+    add(
+      this.tiles,
+      high
+        ? new THREE.MeshStandardMaterial({ ...base, map: roofTexture(), bumpMap: roofBumpTexture(), bumpScale: 0.055, roughness: 0.78, metalness: 0.02, envMapIntensity: 0.55, side: THREE.DoubleSide })
+        : new THREE.MeshLambertMaterial({ ...base, map: roofTexture(), side: THREE.DoubleSide }),
+    );
     add(this.gravel, new THREE.MeshLambertMaterial({ ...base, map: gravelTexture(), side: THREE.DoubleSide }));
     add(this.glass, new THREE.MeshStandardMaterial({ ...base, roughness: 0.15, metalness: 0.4, side: THREE.DoubleSide }));
   }
@@ -217,6 +285,7 @@ export function buildBuildings(city: CityJson, to: To, skip: (x: number, y: numb
     }
     const houseStyle: FacadeStyle = b.roofed ? (blockHash % 3 === 0 ? "altbau" : "siedlung") : b.h > 11 ? "modern" : blockHash % 2 === 0 ? "siedlung" : "modern";
     const type: FacadeStyle | null = b.k === "school" ? "school" : b.k === "house" ? houseStyle : null;
+    const villageCore = b.k === "house" && b.h >= 6.8 && Math.hypot(mx - 983, my - 606) < 155 && blockHash % 2 === 0;
     rs.forEach((r, ri) => {
       // outside of the outline: the area on the left of p -> q in (x, z) is inside if the ring runs clockwise there
       const flip = THREE.ShapeUtils.isClockWise(r) === (ri === 0);
@@ -225,7 +294,7 @@ export function buildBuildings(city: CityJson, to: To, skip: (x: number, y: numb
         const q = r[(i + 1) % r.length];
         const base = b.b[ri]?.[i] ?? 0;
         const [s, e] = flip ? [p, q] : [q, p];
-        B.wall([s.x, s.y], [e.x, e.y], base, b.h, k, base < b.h - 2.4 ? type : null);
+        B.wall([s.x, s.y], [e.x, e.y], base, b.h, k, base < b.h - 2.4 ? type : null, villageCore && ri === 0, !!b.roofed);
       }
     });
     if (b.roofed) continue;

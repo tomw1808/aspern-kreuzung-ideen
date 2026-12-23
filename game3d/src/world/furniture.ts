@@ -133,10 +133,9 @@ export function buildWinterLamps(
     map: softLightPoolTexture(),
     color: 0xffc670,
     transparent: true,
-    opacity: 0.32,
+    opacity: 0.14,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    toneMapped: false,
   });
   const totalPools = kept.length + crossings.length;
   if (totalPools) {
@@ -166,8 +165,8 @@ export function buildWinterLamps(
       const on = v > 0.01;
       group.visible = on;
       if (on) {
-        headMat.opacity = Math.min(1, v * 0.98);
-        poolMat.opacity = v * 0.34;
+        headMat.opacity = Math.min(1, v * 0.92);
+        poolMat.opacity = v * 0.14;
       }
     },
   };

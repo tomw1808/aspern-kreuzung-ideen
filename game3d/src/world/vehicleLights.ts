@@ -80,10 +80,9 @@ export class VehicleLights {
       map: headlightConeTexture(),
       color: 0xfff0cc,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.14,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-      toneMapped: false,
     });
     this.coneMesh = make(MAX_CONES, 0xfff0cc, coneGeo, this.coneMat);
     this.coneMesh.renderOrder = 3;
@@ -113,8 +112,8 @@ export class VehicleLights {
     this.coneMesh.visible = on;
     this.cabinMesh.visible = on;
     if (on) {
-      this.coneMat.opacity = 0.28 * v;
-      this.cabinMat.opacity = 0.58 * v;
+      this.coneMat.opacity = 0.14 * v;
+      this.cabinMat.opacity = 0.48 * v;
     }
   }
 

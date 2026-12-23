@@ -92,8 +92,8 @@ export function applyClayFade(root: THREE.Object3D, uClay: { value: number }): v
         shader.fragmentShader = shader.fragmentShader
           .replace("#include <common>", "#include <common>\nuniform float uClay;")
           .replace(
-            "#include <color_fragment>",
-            "#include <color_fragment>\nif (uClay > 0.001) {\n  float cluma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));\n  vec3 clayCol = mix(vec3(0.76, 0.78, 0.79), vec3(0.93, 0.93, 0.91), clamp(cluma * 0.75 + 0.18, 0.0, 1.0));\n  diffuseColor.rgb = mix(diffuseColor.rgb, clayCol, uClay * 0.94);\n}",
+            "#include <alphatest_fragment>",
+            "if (uClay > 0.001) {\n  float cluma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));\n  vec3 clayCol = mix(vec3(0.76, 0.78, 0.79), vec3(0.93, 0.93, 0.91), clamp(cluma * 0.75 + 0.18, 0.0, 1.0));\n  diffuseColor.rgb = mix(diffuseColor.rgb, clayCol, uClay * 0.94);\n}\n#include <alphatest_fragment>",
           );
       };
       mat.needsUpdate = true;

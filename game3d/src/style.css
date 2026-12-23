@@ -31,7 +31,9 @@ button { font: inherit; cursor: pointer; }
 #hero.low #title .tag { margin-top: 8px; }
 #shade {
   position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(16, 28, 34, 0.44) 0, rgba(16, 28, 34, 0.14) 16%, rgba(16, 28, 34, 0) 28%, rgba(16, 28, 34, 0) 70%, rgba(16, 28, 34, 0.62) 100%);
+  background:
+    radial-gradient(ellipse 84% 78% at 50% 48%, transparent 58%, rgba(10, 18, 24, 0.22) 100%),
+    linear-gradient(180deg, rgba(16, 28, 34, 0.44) 0, rgba(16, 28, 34, 0.14) 16%, rgba(16, 28, 34, 0) 28%, rgba(16, 28, 34, 0) 70%, rgba(16, 28, 34, 0.62) 100%);
 }
 #title { position: absolute; left: clamp(18px, 4vw, 56px); top: clamp(18px, 4vh, 44px); max-width: 720px; pointer-events: none; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35); }
 #title h1 { margin: 0; font-family: var(--font-serif); font-optical-sizing: auto; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.04; font-weight: 700; letter-spacing: -0.015em; }
@@ -52,6 +54,9 @@ button { font: inherit; cursor: pointer; }
 .chip:hover { background: rgba(22, 32, 33, 0.92); }
 .chip[aria-pressed="true"] { background: #fff; color: var(--ink); }
 .chip.quiet { font-weight: 500; opacity: 0.9; }
+.tools-row { display: flex; align-items: center; gap: 8px; }
+.season-quick .seg-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; font-size: 13.5px; }
+.ico-season { flex: 0 0 auto; }
 .zoom { display: flex; gap: 6px; }
 .zoom .chip { width: 40px; padding: 0; }
 #dock { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(1080px, calc(100% - 28px)); text-align: center; }

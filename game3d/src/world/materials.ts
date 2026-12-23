@@ -1,7 +1,7 @@
 // Surfaces of the 3D view. Every texture is drawn here on a canvas: no image files, no third-party material.
 
 import * as THREE from "three";
-import { getSeason, type Season } from "./season";
+import { getSeason, seasonUniform, type Season } from "./season";
 import type { Quality } from "./stage";
 
 let matQuality: Quality = "high";
@@ -150,9 +150,33 @@ function tile(kind: string): THREE.CanvasTexture {
   });
 }
 
-/** slow brightness changes over many metres, so no texture repeats visibly */
-export function weathered(m: THREE.Material, amount: number): void {
+/** slow brightness changes over many metres, so no texture repeats visibly, plus seasonal brownish-grey winter shift */
+export function weathered(m: THREE.Material, amount: number, winterMode: "greenery" | "earth" | "hardscape" | "none" = "none"): void {
+  const winterSnippet =
+    winterMode === "greenery"
+      ? `if (uWinter > 0.001) {
+  float wLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 dryBrown = vec3(wLuma) * vec3(1.06, 0.95, 0.81);
+  vec3 frostGrey = vec3(wLuma) * vec3(0.96, 0.97, 0.99);
+  vec3 winterLawn = mix(dryBrown, frostGrey, smoothstep(0.45, 0.85, gn) * 0.48);
+  diffuseColor.rgb = mix(diffuseColor.rgb, winterLawn, uWinter * 0.85);
+}`
+      : winterMode === "earth"
+        ? `if (uWinter > 0.001) {
+  float wLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 dampSoil = vec3(wLuma) * vec3(1.02, 0.91, 0.78);
+  diffuseColor.rgb = mix(diffuseColor.rgb, dampSoil, uWinter * 0.88);
+}`
+        : winterMode === "hardscape"
+          ? `if (uWinter > 0.001) {
+  float wLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 coolGreyBrown = vec3(wLuma) * vec3(0.97, 0.95, 0.92);
+  diffuseColor.rgb = mix(diffuseColor.rgb, coolGreyBrown, uWinter * 0.28);
+}`
+          : "";
+  m.customProgramCacheKey = () => `weathered|${amount.toFixed(2)}|${winterMode}`;
   m.onBeforeCompile = (s) => {
+    s.uniforms.uWinter = seasonUniform;
     s.vertexShader = s.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec2 vGround;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGround = (modelMatrix * vec4(position, 1.0)).xz;");
@@ -160,6 +184,7 @@ export function weathered(m: THREE.Material, amount: number): void {
       .replace(
         "#include <common>",
         `#include <common>
+uniform float uWinter;
 varying vec2 vGround;
 float gHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float gNoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -169,7 +194,8 @@ float gNoise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 
         "#include <color_fragment>",
         `#include <color_fragment>
 float gn = gNoise(vGround * 0.055) * 0.6 + gNoise(vGround * 0.21 + 7.0) * 0.4;
-diffuseColor.rgb *= 1.0 + (gn - 0.5) * ${amount.toFixed(2)};`,
+diffuseColor.rgb *= 1.0 + (gn - 0.5) * ${amount.toFixed(2)};
+${winterSnippet}`,
       );
   };
 }
@@ -192,27 +218,27 @@ function applySurfaceSeason(kind: string, m: THREE.MeshLambertMaterial | THREE.M
   if (kind === "asphalt" || kind === "parking") {
     m.color.setHex(0x7c848e);
     if (m instanceof THREE.MeshStandardMaterial) {
-      m.roughness = 0.38;
-      m.envMapIntensity = 1.25;
+      m.roughness = 0.78;
+      m.envMapIntensity = 0.35;
     }
   } else if (kind === "bike") {
     m.color.setHex(0x8a8284);
     if (m instanceof THREE.MeshStandardMaterial) {
-      m.roughness = 0.44;
-      m.envMapIntensity = 0.95;
+      m.roughness = 0.80;
+      m.envMapIntensity = 0.32;
     }
   } else if (kind === "plaza" || kind === "brick" || kind === "walk" || kind === "pave" || kind === "yard" || kind === "kerb") {
     m.color.setHex(kind === "brick" ? 0xb4aba8 : 0xd2d8df);
     if (m instanceof THREE.MeshStandardMaterial) {
-      m.roughness = 0.52;
-      m.envMapIntensity = 0.85;
+      m.roughness = 0.82;
+      m.envMapIntensity = 0.32;
     }
   } else if (kind === "grass" || kind === "centre" || kind === "sport") {
-    m.color.setHex(0x9a937a);
+    m.color.setHex(0x8c8478);
   } else if (kind === "bed") {
-    m.color.setHex(0x827866);
+    m.color.setHex(0x70675b);
   } else if (kind === "field" || kind === "gravel" || kind === "path") {
-    m.color.setHex(0xa8a49c);
+    m.color.setHex(0x9a948b);
   }
 }
 
@@ -299,7 +325,13 @@ export function surface(kind: string): THREE.MeshLambertMaterial | THREE.MeshSta
     } else {
       m = new THREE.MeshLambertMaterial({ map });
     }
-    weathered(m, kind === "grass" || kind === "field" ? 0.5 : kind === "asphalt" ? 0.3 : 0.2);
+    const winterMode =
+      kind === "grass" || kind === "centre" || kind === "sport"
+        ? "greenery"
+        : kind === "bed" || kind === "field"
+          ? "earth"
+          : "hardscape";
+    weathered(m, kind === "grass" || kind === "field" ? 0.5 : kind === "asphalt" ? 0.3 : 0.2, winterMode);
     applySurfaceSeason(kind, m, getSeason());
     cache.set(kind, m);
   }

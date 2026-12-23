@@ -26,15 +26,15 @@ describe("season theme controller (Sommermorgen <-> Wintermorgen Dez.)", () => {
     off();
   });
 
-  it("places winter 07:45 sun at authentic low ESE dawn elevation (~10-12 deg) vs high June morning sun", () => {
+  it("places winter 07:45 sun at authentic low SE dawn elevation (~6-9 deg) vs high summer morning sun", () => {
     const t = 7.75 * 3600;
     const sum = sunDirectionForSeason(t, "summer", new THREE.Vector3());
     const win = sunDirectionForSeason(t, "winter", new THREE.Vector3());
     const sumDeg = THREE.MathUtils.radToDeg(Math.asin(sum.y));
     const winDeg = THREE.MathUtils.radToDeg(Math.asin(win.y));
     expect(sumDeg).toBeGreaterThan(22);
-    expect(winDeg).toBeGreaterThanOrEqual(9.5);
-    expect(winDeg).toBeLessThanOrEqual(13.0);
+    expect(winDeg).toBeGreaterThanOrEqual(6.0);
+    expect(winDeg).toBeLessThanOrEqual(9.5);
     expect(win.x).toBeGreaterThan(0.5); // rising in the east-southeast
     expect(win.z).toBeGreaterThan(0.2); // south of due east in Vienna December
   });

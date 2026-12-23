@@ -6,6 +6,7 @@ import { box, instances, merged, rod, shelter, softLightPoolTexture, stopPost } 
 import { pointInRing } from "./geom";
 import { KERB_H, type GroundJson } from "./ground";
 import { canvasTexture, random, surface } from "./materials";
+import { seasonUniform } from "./season";
 import type { Quality } from "./stage";
 import type { TreeJson } from "./trees";
 import type { ZipJson } from "./zip";
@@ -436,7 +437,34 @@ export function dressScene(d: DressingJson, ground: GroundJson, to: To, quality:
       plant(x + ox, y + oy, 0.82, 0.58);
     }
   }
-  if (spots.length) instances(g, tuft(), spots, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  // Shared tuft material: shrinks and shifts to dry brownish-grey winter stalks in Wintermorgen
+  const tuftMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  tuftMat.customProgramCacheKey = () => "tuft-winter";
+  tuftMat.onBeforeCompile = (s) => {
+    s.uniforms.uWinter = seasonUniform;
+    s.vertexShader = s.vertexShader
+      .replace("#include <common>", "#include <common>\nuniform float uWinter;")
+      .replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\ntransformed.y *= mix(1.0, 0.56, uWinter);\ntransformed.xz *= mix(1.0, 0.76, uWinter);",
+      );
+    s.fragmentShader = s.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float uWinter;")
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+if (uWinter > 0.001) {
+  float tLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 tWinter = vec3(tLuma) * vec3(1.04, 0.92, 0.78);
+  diffuseColor.rgb = mix(diffuseColor.rgb, tWinter, uWinter * 0.88);
+}`,
+      );
+  };
+  winterUpdaters.push((v) => {
+    tuftMat.color.setHex(v > 0.35 ? 0x8a8074 : 0xffffff);
+  });
+
+  if (spots.length) instances(g, tuft(), spots, tuftMat);
   if (blooms.length) {
     const m = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial(), blooms.length);
     blooms.forEach((b, i) => {
@@ -445,6 +473,9 @@ export function dressScene(d: DressingJson, ground: GroundJson, to: To, quality:
     });
     m.computeBoundingSphere();
     g.add(m);
+    winterUpdaters.push((v) => {
+      m.visible = v < 0.35;
+    });
   }
   const baseSpotCount = spots.length;
   const baseBloomCount = blooms.length;
@@ -481,7 +512,7 @@ export function dressScene(d: DressingJson, ground: GroundJson, to: To, quality:
   }
   // Re-instance any extra tufts/blooms planted by Schanigarten planter rails & Schwammstadt tree pits
   if (spots.length > baseSpotCount) {
-    instances(g, tuft(), spots.slice(baseSpotCount), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+    instances(g, tuft(), spots.slice(baseSpotCount), tuftMat);
   }
   if (blooms.length > baseBloomCount) {
     const extraB = blooms.slice(baseBloomCount);
@@ -493,6 +524,9 @@ export function dressScene(d: DressingJson, ground: GroundJson, to: To, quality:
     });
     m.computeBoundingSphere();
     g.add(m);
+    winterUpdaters.push((v) => {
+      m.visible = v < 0.35;
+    });
   }
   g.userData.setWinterStrength = (v: number) => {
     for (const fn of winterUpdaters) fn(v);
@@ -1126,10 +1160,9 @@ function buildBoulevardLamps(lamps: [number, number][], to: To): DressingHandle 
     map: softLightPoolTexture(),
     color: 0xffc872,
     transparent: true,
-    opacity: 0.54,
+    opacity: 0.20,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    toneMapped: false,
   });
   const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), poolMat, coords.length);
   pools.userData.noClay = true;
@@ -1145,8 +1178,8 @@ function buildBoulevardLamps(lamps: [number, number][], to: To): DressingHandle 
       const on = v > 0.01;
       glowGroup.visible = on;
       if (on) {
-        globeMat.opacity = Math.min(1, v * 0.98);
-        poolMat.opacity = v * 0.56;
+        globeMat.opacity = Math.min(1, v * 0.92);
+        poolMat.opacity = v * 0.20;
       }
     },
   };
