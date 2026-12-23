@@ -80,10 +80,30 @@ pip install -r sim/requirements.txt
 ├── sim/wide/                # Eclipse-SUMO-Weitraummodell (Netze, Patches, 5-Seed-Ergebnisse)
 ├── data/                    # Öffentliche Ausgangsdaten (Unfälle, Zählstellen, Quellen, OSM)
 ├── docs/                    # Methoden-Referenz und Sprachstil
+├── api/submit.ts            # Optionale Vercel-Serverless-API: Webformular -> GitHub Issue
+├── vercel.json              # Vercel-Build-Konfiguration (game3d/dist + /api/submit)
 ├── .github/workflows/       # Automatisches GitHub-Pages-Deployment (pages.yml)
 ├── AGENTS.md                # Leitfaden für eigene Kreuzungen (auch mit Coding-Agents)
 └── CONTRIBUTING.md          # Mitmachen: Ideen, echte Zähldaten & Pull Requests
 ```
+
+---
+
+## Hosting auf Vercel (inkl. Webformular ohne GitHub-Konto)
+
+Auf **GitHub Pages** öffnet „Idee oder Daten schicken“ direkt die GitHub-Issues. Wenn du das Repo zusätzlich auf **Vercel** verbindest (`vercel.json` ist fertig eingerichtet), schaltet sich im Modal automatisch das integrierte 3-Felder-Webformular (`/api/submit`) frei — ohne GitHub-Konto für Bürger:innen.
+
+Umgebungsvariablen in Vercel (*Project Settings → Environment Variables*):
+
+| Variable | Pflicht | Zweck |
+|---|---|---|
+| `GITHUB_TOKEN` | Ja | Fine-Grained PAT mit **ausschließlich** `Issues: Read and write` auf dem Ziel-Repo |
+| `GITHUB_REPO` | Optional | Standard: `tomw1808/aspern-kreuzung-ideen` (oder ein privates Triage-Repo wie `tomw1808/aspern-inbox`) |
+| `PUBLIC_ISSUES` | Optional | `false` setzen, falls an ein privates Triage-Repo gesendet wird (Standard: `true`) |
+| `TURNSTILE_SITE_KEY` | Optional | Cloudflare Turnstile Site Key (unsichtbarer Bot-Schutz im Formular) |
+| `TURNSTILE_SECRET_KEY` | Optional | Cloudflare Turnstile Secret Key (serverseitige Prüfung) |
+
+Jede Einsendung über das Formular wird automatisch bereinigt (kein rohes HTML, keine externen Bild-Embeds), per IP-Rate-Limit & Honeypot geschützt und mit dem Label **`eingereicht`** (plus `idee` oder `daten`) zur manuellen Sichtung angelegt.
 
 ---
 

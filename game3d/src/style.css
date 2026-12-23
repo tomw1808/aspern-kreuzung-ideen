@@ -389,6 +389,27 @@ details ul { padding-left: 20px; max-width: 52em; }
 .modal-action { margin-top: 4px; }
 .modal-status { margin: 0; padding: 13px 15px; background: var(--tint); border-radius: 14px; font-size: 15px; line-height: 1.48; color: var(--ink); display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
 .modal-cta { margin-top: 4px; }
+.submit-form { display: grid; gap: 12px; margin-top: 4px; }
+.sf-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sf-kind { position: relative; display: flex; align-items: center; justify-content: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 600 14.5px/1.2 var(--font-sans); color: var(--ink); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.sf-kind input { position: absolute; opacity: 0; pointer-events: none; }
+.sf-kind:has(input:checked) { border-color: var(--ink); background: var(--tint); }
+.sf-kind:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sf-field { display: grid; gap: 5px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.sf-field em { font-style: normal; color: #9e3b31; }
+.sf-field small { font-weight: 400; color: var(--soft); }
+.sf-field input, .sf-field textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink); font: 400 15px/1.45 var(--font-sans); resize: vertical; }
+.sf-field input:focus, .sf-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.sf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sf-turnstile { min-height: 65px; }
+.sf-privacy { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--soft); }
+.sf-msg { margin: 0; padding: 10px 13px; border-radius: 11px; font-size: 14px; line-height: 1.45; }
+.sf-msg.ok { background: #e8f3eb; color: #1b4d2a; border: 1px solid #bfd9c6; }
+.sf-msg.err { background: #fbecea; color: #7e221b; border: 1px solid #e9c1bc; }
+.sf-msg a { color: inherit; font-weight: 600; }
+.sf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.sf-gh-link { font-size: 13.5px; color: var(--soft); text-decoration: none; }
+.sf-gh-link:hover { color: var(--ink); text-decoration: underline; }
 #foot { padding: 30px max(20px, calc((100% - 1080px) / 2)) 46px; font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); }
 #foot p { margin: 0 0 8px; max-width: 70em; }
 #foot a { color: inherit; }

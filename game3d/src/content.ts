@@ -88,17 +88,186 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
   const closeBtn = document.getElementById("submit-modal-close") as HTMLButtonElement;
   const action = $("submit-modal-action");
   const url = issuesUrl.trim();
-  action.innerHTML = url
+  const fallbackHtml = url
     ? `<a class="cta modal-cta" href="${url}" target="_blank" rel="noopener noreferrer">Auf GitHub einreichen →</a>`
     : `<p class="modal-status"><span class="tag plain">In Vorbereitung</span> Ein öffentliches GitHub-Projekt zum Einreichen und Mitverfolgen von Ideen und Daten ist in Vorbereitung.</p>`;
+  action.innerHTML = fallbackHtml;
+
+  interface SubmitConfig {
+    enabled: boolean;
+    turnstileSiteKey: string;
+    publicIssues: boolean;
+  }
+  interface TurnstileApi {
+    render(el: HTMLElement, opts: { sitekey: string; theme?: string; callback?: (t: string) => void; "expired-callback"?: () => void }): string;
+    reset(id?: string): void;
+  }
+  let probed = false;
+  let modalOpenedAt = 0;
+  let turnstileToken = "";
+  let turnstileWidgetId: string | null = null;
+
+  const loadTurnstile = (siteKey: string, slot: HTMLElement) => {
+    const mount = () => {
+      const ts = (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+      if (!ts || turnstileWidgetId) return;
+      turnstileWidgetId = ts.render(slot, {
+        sitekey: siteKey,
+        theme: "light",
+        callback: (t) => {
+          turnstileToken = t;
+        },
+        "expired-callback": () => {
+          turnstileToken = "";
+        },
+      });
+    };
+    if ((window as unknown as { turnstile?: TurnstileApi }).turnstile) {
+      mount();
+      return;
+    }
+    const existing = document.querySelector<HTMLScriptElement>('script[data-turnstile="1"]');
+    if (existing) {
+      existing.addEventListener("load", mount, { once: true });
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.defer = true;
+    s.dataset.turnstile = "1";
+    s.addEventListener("load", mount, { once: true });
+    document.head.appendChild(s);
+  };
+
+  const renderForm = (cfg: SubmitConfig) => {
+    action.innerHTML = `
+      <form id="submit-form" class="submit-form" novalidate>
+        <div class="sf-kinds" role="radiogroup" aria-label="Art der Einsendung">
+          <label class="sf-kind"><input type="radio" name="kind" value="idee" checked /><span>💡 Neue Idee</span></label>
+          <label class="sf-kind"><input type="radio" name="kind" value="daten" /><span>📊 Echte Daten</span></label>
+        </div>
+        <label class="sf-field">
+          <span>Kurztitel <em aria-hidden="true">*</em></span>
+          <input type="text" name="title" required minlength="5" maxlength="120" placeholder="z. B. Eigene Ampelphase oder Bus 97A bis zum Gymnasium" />
+        </label>
+        <label class="sf-field">
+          <span>Wo genau? <small>(optional)</small></span>
+          <input type="text" name="location" maxlength="160" placeholder="z. B. Asperner Heldenplatz, Biberhaufenweg, Siegesplatz" />
+        </label>
+        <label class="sf-field">
+          <span>Beschreibung <em aria-hidden="true">*</em></span>
+          <textarea name="details" rows="4" required minlength="15" maxlength="2000" placeholder="Was soll sich ändern oder was haben Sie vor Ort beobachtet / gezählt?"></textarea>
+        </label>
+        <input type="text" name="website" class="sf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        ${cfg.turnstileSiteKey ? '<div id="sf-turnstile" class="sf-turnstile"></div>' : ""}
+        <p class="sf-privacy">${cfg.publicIssues ? "Beiträge werden nach kurzer Prüfung als öffentlicher Eintrag auf GitHub geführt. Bitte keine privaten Daten (Name, E-Mail, Telefon) angeben." : "Ihr Beitrag wird zuerst intern gesichtet und danach anonymisiert in die Ideensammlung aufgenommen. Bitte keine sensiblen persönlichen Daten angeben."}</p>
+        <p id="sf-msg" class="sf-msg" role="status" hidden></p>
+        <div class="sf-actions">
+          <button type="submit" id="sf-send" class="cta modal-cta">Vorschlag absenden</button>
+          ${url ? `<a class="sf-gh-link" href="${url}" target="_blank" rel="noopener noreferrer">Oder direkt auf GitHub →</a>` : ""}
+        </div>
+      </form>`;
+    if (cfg.turnstileSiteKey) {
+      const slot = document.getElementById("sf-turnstile");
+      if (slot) loadTurnstile(cfg.turnstileSiteKey, slot);
+    }
+    const form = document.getElementById("submit-form") as HTMLFormElement;
+    const msg = document.getElementById("sf-msg") as HTMLParagraphElement;
+    const sendBtn = document.getElementById("sf-send") as HTMLButtonElement;
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(form);
+      const kind = fd.get("kind") === "daten" ? "daten" : "idee";
+      const title = String(fd.get("title") ?? "").trim();
+      const location = String(fd.get("location") ?? "").trim();
+      const details = String(fd.get("details") ?? "").trim();
+      const website = String(fd.get("website") ?? "");
+      const showMsg = (text: string, ok: boolean, linkUrl?: string | null) => {
+        msg.hidden = false;
+        msg.className = `sf-msg ${ok ? "ok" : "err"}`;
+        msg.textContent = text;
+        if (ok && linkUrl) {
+          const a = document.createElement("a");
+          a.href = linkUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = " Eintrag auf GitHub ansehen →";
+          msg.appendChild(a);
+        }
+      };
+      if (title.length < 5) {
+        showMsg("Bitte geben Sie einen kurzen Titel ein (mindestens 5 Zeichen).", false);
+        return;
+      }
+      if (details.length < 15) {
+        showMsg("Bitte beschreiben Sie Ihren Beitrag etwas genauer (mindestens 15 Zeichen).", false);
+        return;
+      }
+      if (cfg.turnstileSiteKey && !turnstileToken) {
+        showMsg("Bitte kurz warten, bis die Sicherheitsprüfung abgeschlossen ist.", false);
+        return;
+      }
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Wird gesendet …";
+      msg.hidden = true;
+      try {
+        const res = await fetch("/api/submit", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ kind, title, location, details, website, openedAt: modalOpenedAt, turnstileToken }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; issueUrl?: string | null };
+        if (!res.ok || !data.ok) {
+          showMsg(data.error || "Senden fehlgeschlagen. Bitte später erneut versuchen.", false);
+        } else {
+          form.reset();
+          modalOpenedAt = Date.now();
+          turnstileToken = "";
+          if (turnstileWidgetId) (window as unknown as { turnstile?: TurnstileApi }).turnstile?.reset(turnstileWidgetId);
+          showMsg("Vielen Dank! Ihr Beitrag ist eingegangen.", true, data.issueUrl);
+        }
+      } catch {
+        showMsg("Netzwerkfehler beim Senden. Bitte später erneut versuchen.", false);
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Vorschlag absenden";
+      }
+    });
+  };
+
+  const probeSubmitApi = async () => {
+    if (probed) return;
+    probed = true;
+    try {
+      const ctrl = new AbortController();
+      const timer = window.setTimeout(() => ctrl.abort(), 2500);
+      const res = await fetch("/api/submit", { signal: ctrl.signal });
+      window.clearTimeout(timer);
+      if (!res.ok) return;
+      const cfg = (await res.json()) as Partial<SubmitConfig>;
+      if (cfg && cfg.enabled) {
+        renderForm({
+          enabled: true,
+          turnstileSiteKey: typeof cfg.turnstileSiteKey === "string" ? cfg.turnstileSiteKey : "",
+          publicIssues: cfg.publicIssues !== false,
+        });
+      }
+    } catch {
+      // Static hosting (e.g. GitHub Pages): keep clean GitHub Issues button silently
+    }
+  };
+
   const closeModal = () => {
     if (modal.hidden) return;
     modal.hidden = true;
     btn.focus();
   };
   btn.addEventListener("click", () => {
+    modalOpenedAt = Date.now();
     modal.hidden = false;
     closeBtn.focus();
+    void probeSubmitApi();
   });
   closeBtn.addEventListener("click", closeModal);
   modal.addEventListener("click", (ev) => {
