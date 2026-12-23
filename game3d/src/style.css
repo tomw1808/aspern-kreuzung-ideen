@@ -410,6 +410,33 @@ details ul { padding-left: 20px; max-width: 52em; }
 .sf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .sf-gh-link { font-size: 13.5px; color: var(--soft); text-decoration: none; }
 .sf-gh-link:hover { color: var(--ink); text-decoration: underline; }
+.sf-done { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 6px 6px; gap: 10px; }
+.sf-done h3 { margin: 4px 0 0; font: 600 22px/1.25 var(--font-serif); color: var(--ink); }
+.sf-done-note { margin: 0 0 6px; max-width: 38ch; font-size: 15px; line-height: 1.5; color: var(--soft); }
+.sf-mail-anim { color: var(--ink); }
+.sf-mail-ring { fill: var(--tint); stroke: var(--line); }
+.sf-mail-plane { transform-origin: 36px 36px; animation: sf-plane-fly 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sf-mail-badge { transform-origin: 53px 51px; animation: sf-badge-pop 0.42s 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes sf-plane-fly {
+  0% { opacity: 0; transform: translate(-18px, 14px) scale(0.72) rotate(-14deg); }
+  65% { opacity: 1; transform: translate(3px, -3px) scale(1.04) rotate(2deg); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }
+}
+@keyframes sf-badge-pop {
+  0% { opacity: 0; transform: scale(0.3); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-mail-plane, .sf-mail-badge { animation: none; }
+}
+.sf-done-actions { display: grid; gap: 10px; width: 100%; margin-top: 4px; }
+.sf-done-primary { justify-self: center; }
+.sf-done-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sf-btn-secondary, .sf-btn-ghost { padding: 10px 16px; border-radius: 12px; font: 600 14.5px/1.2 var(--font-sans); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.sf-btn-secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.sf-btn-secondary:hover { background: var(--tint); border-color: var(--ink); }
+.sf-btn-ghost { background: transparent; color: var(--soft); border: 1px solid transparent; }
+.sf-btn-ghost:hover { color: var(--ink); background: rgba(20, 30, 31, 0.05); }
 #foot { padding: 30px max(20px, calc((100% - 1080px) / 2)) 46px; font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); }
 #foot p { margin: 0 0 8px; max-width: 70em; }
 #foot a { color: inherit; }

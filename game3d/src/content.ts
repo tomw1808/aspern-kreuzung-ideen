@@ -85,6 +85,8 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
   line.hidden = true;
   line.textContent = "";
   const modal = $("submit-modal");
+  const modalIntro = modal.querySelector<HTMLElement>(".modal-intro");
+  const modalList = modal.querySelector<HTMLElement>(".modal-list");
   const closeBtn = document.getElementById("submit-modal-close") as HTMLButtonElement;
   const action = $("submit-modal-action");
   const url = issuesUrl.trim();
@@ -103,14 +105,21 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
     reset(id?: string): void;
   }
   let probed = false;
+  let activeCfg: SubmitConfig | null = null;
+  let showingDone = false;
   let modalOpenedAt = 0;
   let turnstileToken = "";
   let turnstileWidgetId: string | null = null;
 
+  const setIntroVisible = (show: boolean) => {
+    if (modalIntro) modalIntro.hidden = !show;
+    if (modalList) modalList.hidden = !show;
+  };
+
   const loadTurnstile = (siteKey: string, slot: HTMLElement) => {
     const mount = () => {
       const ts = (window as unknown as { turnstile?: TurnstileApi }).turnstile;
-      if (!ts || turnstileWidgetId) return;
+      if (!ts) return;
       turnstileWidgetId = ts.render(slot, {
         sitekey: siteKey,
         theme: "light",
@@ -140,7 +149,49 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
     document.head.appendChild(s);
   };
 
+  const renderSuccess = (cfg: SubmitConfig, issueUrl?: string | null) => {
+    showingDone = true;
+    setIntroVisible(false);
+    action.innerHTML = `
+      <div class="sf-done" role="status" aria-live="polite">
+        <div class="sf-mail-anim" aria-hidden="true">
+          <svg class="sf-mail-svg" viewBox="0 0 72 72" width="72" height="72" fill="none">
+            <circle class="sf-mail-ring" cx="36" cy="36" r="32" stroke="currentColor" stroke-width="2" />
+            <g class="sf-mail-plane">
+              <path d="M19 35.5L52 21L41.5 51.5L34.5 39.5L19 35.5Z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M52 21L34.5 39.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <g class="sf-mail-badge">
+              <circle cx="53" cy="51" r="10.5" fill="#2d6a4f" />
+              <path d="M48.5 51.2L51.6 54.3L57.8 48" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+        <h3>Vielen Dank! Ihr Beitrag ist unterwegs.</h3>
+        <p class="sf-done-note">${cfg.publicIssues ? "Wir sichten neue Einsendungen kurz manuell und prüfen jede Idee nach denselben Maßstäben." : "Ihr Beitrag ist bei uns eingegangen und wird kurz manuell gesichtet."}</p>
+        <div class="sf-done-actions">
+          ${issueUrl ? `<a class="cta sf-done-primary" href="${issueUrl}" target="_blank" rel="noopener noreferrer">Eintrag auf GitHub ansehen →</a>` : ""}
+          <div class="sf-done-row">
+            <button type="button" id="sf-another" class="sf-btn-secondary">Noch eine Idee einsenden</button>
+            <button type="button" id="sf-close-done" class="sf-btn-ghost">Schließen</button>
+          </div>
+        </div>
+      </div>`;
+    const anotherBtn = document.getElementById("sf-another") as HTMLButtonElement | null;
+    const closeDoneBtn = document.getElementById("sf-close-done") as HTMLButtonElement | null;
+    anotherBtn?.addEventListener("click", () => {
+      modalOpenedAt = Date.now();
+      renderForm(cfg);
+    });
+    closeDoneBtn?.addEventListener("click", closeModal);
+    (anotherBtn ?? closeDoneBtn)?.focus();
+  };
+
   const renderForm = (cfg: SubmitConfig) => {
+    showingDone = false;
+    turnstileToken = "";
+    turnstileWidgetId = null;
+    setIntroVisible(true);
     action.innerHTML = `
       <form id="submit-form" class="submit-form" novalidate>
         <div class="sf-kinds" role="radiogroup" aria-label="Art der Einsendung">
@@ -183,29 +234,21 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
       const location = String(fd.get("location") ?? "").trim();
       const details = String(fd.get("details") ?? "").trim();
       const website = String(fd.get("website") ?? "");
-      const showMsg = (text: string, ok: boolean, linkUrl?: string | null) => {
+      const showErr = (text: string) => {
         msg.hidden = false;
-        msg.className = `sf-msg ${ok ? "ok" : "err"}`;
+        msg.className = "sf-msg err";
         msg.textContent = text;
-        if (ok && linkUrl) {
-          const a = document.createElement("a");
-          a.href = linkUrl;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = " Eintrag auf GitHub ansehen →";
-          msg.appendChild(a);
-        }
       };
       if (title.length < 5) {
-        showMsg("Bitte geben Sie einen kurzen Titel ein (mindestens 5 Zeichen).", false);
+        showErr("Bitte geben Sie einen kurzen Titel ein (mindestens 5 Zeichen).");
         return;
       }
       if (details.length < 15) {
-        showMsg("Bitte beschreiben Sie Ihren Beitrag etwas genauer (mindestens 15 Zeichen).", false);
+        showErr("Bitte beschreiben Sie Ihren Beitrag etwas genauer (mindestens 15 Zeichen).");
         return;
       }
       if (cfg.turnstileSiteKey && !turnstileToken) {
-        showMsg("Bitte kurz warten, bis die Sicherheitsprüfung abgeschlossen ist.", false);
+        showErr("Bitte kurz warten, bis die Sicherheitsprüfung abgeschlossen ist.");
         return;
       }
       sendBtn.disabled = true;
@@ -219,17 +262,14 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
         });
         const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; issueUrl?: string | null };
         if (!res.ok || !data.ok) {
-          showMsg(data.error || "Senden fehlgeschlagen. Bitte später erneut versuchen.", false);
+          showErr(data.error || "Senden fehlgeschlagen. Bitte später erneut versuchen.");
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Vorschlag absenden";
         } else {
-          form.reset();
-          modalOpenedAt = Date.now();
-          turnstileToken = "";
-          if (turnstileWidgetId) (window as unknown as { turnstile?: TurnstileApi }).turnstile?.reset(turnstileWidgetId);
-          showMsg("Vielen Dank! Ihr Beitrag ist eingegangen.", true, data.issueUrl);
+          renderSuccess(cfg, data.issueUrl);
         }
       } catch {
-        showMsg("Netzwerkfehler beim Senden. Bitte später erneut versuchen.", false);
-      } finally {
+        showErr("Netzwerkfehler beim Senden. Bitte später erneut versuchen.");
         sendBtn.disabled = false;
         sendBtn.textContent = "Vorschlag absenden";
       }
@@ -247,11 +287,12 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
       if (!res.ok) return;
       const cfg = (await res.json()) as Partial<SubmitConfig>;
       if (cfg && cfg.enabled) {
-        renderForm({
+        activeCfg = {
           enabled: true,
           turnstileSiteKey: typeof cfg.turnstileSiteKey === "string" ? cfg.turnstileSiteKey : "",
           publicIssues: cfg.publicIssues !== false,
-        });
+        };
+        renderForm(activeCfg);
       }
     } catch {
       // Static hosting (e.g. GitHub Pages): keep clean GitHub Issues button silently
@@ -265,6 +306,7 @@ export function showContent(issuesUrl: string, at: (view: View) => void, show: (
   };
   btn.addEventListener("click", () => {
     modalOpenedAt = Date.now();
+    if (showingDone && activeCfg) renderForm(activeCfg);
     modal.hidden = false;
     closeBtn.focus();
     void probeSubmitApi();

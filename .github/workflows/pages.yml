@@ -1,4 +1,4 @@
-name: Deploy 3D Showcase to GitHub Pages
+name: Redirect GitHub Pages to Vercel
 
 on:
   push:
@@ -18,23 +18,32 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: game3d/package-lock.json
-
-      - name: Install dependencies
-        working-directory: game3d
-        run: npm ci
-
-      - name: Build static site
-        working-directory: game3d
-        run: npm run build
+      - name: Generate redirect page
+        run: |
+          mkdir -p pages-redirect
+          cat <<'EOF' > pages-redirect/index.html
+          <!doctype html>
+          <html lang="de">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1" />
+              <title>Weiterleitung – Sicher über den Asperner Heldenplatz</title>
+              <link rel="canonical" href="https://aspern-kreuzung-ideen.vercel.app/" />
+              <meta http-equiv="refresh" content="0; url=https://aspern-kreuzung-ideen.vercel.app/" />
+              <script>
+                location.replace("https://aspern-kreuzung-ideen.vercel.app/" + location.search + location.hash);
+              </script>
+              <style>
+                body { font-family: system-ui, -apple-system, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #faf7f0; color: #1a2425; padding: 24px; text-align: center; }
+                a { color: #1b4d2a; font-weight: 600; }
+              </style>
+            </head>
+            <body>
+              <p>Weiterleitung zur 3D-Simulation: <a href="https://aspern-kreuzung-ideen.vercel.app/">aspern-kreuzung-ideen.vercel.app</a></p>
+            </body>
+          </html>
+          EOF
+          cp pages-redirect/index.html pages-redirect/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -42,7 +51,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: game3d/dist
+          path: pages-redirect
 
   deploy:
     environment:

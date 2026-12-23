@@ -2,7 +2,7 @@
 
 Interaktive 3D-Verkehrssimulation und offene Datengrundlage für einen sichereren Schulweg rund um die Volksschule am **Asperner Heldenplatz / Biberhaufenweg / Siegesplatz** in Wien-Donaustadt.
 
-🌐 **Live-Demo (GitHub Pages):** https://tomw1808.github.io/aspern-kreuzung-ideen/  
+🌐 **Live-Demo:** https://aspern-kreuzung-ideen.vercel.app/  
 💡 **Idee oder Zähldaten einreichen:** [GitHub Issues](https://github.com/tomw1808/aspern-kreuzung-ideen/issues)
 
 ---
